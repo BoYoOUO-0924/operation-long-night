@@ -38,6 +38,7 @@ public class LnAi {
         MinecraftForge.EVENT_BUS.addListener(this::onJoin);
         MinecraftForge.EVENT_BUS.addListener(CombatEvents::onAttack);
         MinecraftForge.EVENT_BUS.addListener(CombatEvents::onDeath);
+        MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST, CombatEvents::onHurt);
         MinecraftForge.EVENT_BUS.addListener(Heal::onTick);
         MinecraftForge.EVENT_BUS.addListener(HudCommand::register);
         MinecraftForge.EVENT_BUS.addListener(KitCommand::register);

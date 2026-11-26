@@ -35,6 +35,15 @@ final class CombatEvents {
         if (!a.isEmpty() && a.equals(v)) e.setCanceled(true);       // 同陣營：子彈穿過、不受傷
     }
 
+    /** 玩家受傷：把攻擊者的位置送給他，畫受擊方向 */
+    static void onHurt(net.minecraftforge.event.entity.living.LivingHurtEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        Entity s = shooter(e.getSource().getEntity(), e.getSource().getDirectEntity());
+        net.minecraft.world.phys.Vec3 from = s != null && s != p ? s.position() : e.getSource().getSourcePosition();
+        if (from == null) return;
+        Net.to(p, new Net.HitDir(from.x, from.z));
+    }
+
     static void onDeath(LivingDeathEvent e) {
         LivingEntity victim = e.getEntity();
         if (!(victim.level() instanceof ServerLevel level)) return;

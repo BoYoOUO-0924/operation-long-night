@@ -529,14 +529,26 @@ for yy in range(ly + 1, ly + H_L):
                 b.blocks[(lx + dx, yy, lz + dz)] = band
             elif d < 2.6:
                 b.blocks[(lx + dx, yy, lz + dz)] = "air"
-# 螺旋樓梯（繞中心柱）
-SPIRAL = [(1, 0, "east"), (1, 1, "south"), (0, 1, "south"), (-1, 1, "west"), (-1, 0, "west"), (-1, -1, "north"), (0, -1, "north"), (1, -1, "east")]
+# 螺旋樓梯（繞中心柱）：填滿中心柱到外牆（約 2 格寬），每 30° 一階、每階半格高（不用跳），一圈升 6 格
+RING = [(dx, dz) for dx in range(-2, 3) for dz in range(-2, 3) if 0 < math.hypot(dx, dz) < 2.6]
+def sector(dx, dz):
+    return int(((math.degrees(math.atan2(dz, dx)) - 165) % 360) // 30)   # 從西側入口開始，逆著角度往上
 for yy in range(ly + 1, ly + H_L):
     b.blocks[(lx, yy, lz)] = "polished_andesite"
-    dx, dz, f = SPIRAL[(yy - ly) % 8]
-    b.blocks[(lx + dx, yy, lz + dz)] = f"stone_brick_stairs[facing={f}]"
+STEPS = 2 * H_L                                  # 最後一階剛好和燈室地板齊平
+for k in range(1, STEPS + 1):
+    surf2 = k                                    # 站立面高度（半格為單位，相對 ly + 1）
+    y = ly + 1 + (surf2 - 1) // 2
+    blk = "polished_andesite" if surf2 % 2 == 0 else "smooth_stone_slab[type=bottom]"
+    for (dx, dz) in RING:
+        if sector(dx, dz) == (k - 1) % 12:
+            b.blocks[(lx + dx, y, lz + dz)] = blk
 b.box(lx - 3, ly + H_L, lz - 3, lx + 3, ly + H_L, lz + 3, "polished_andesite")    # 燈室地板
-b.box(lx - 1, ly + H_L, lz - 1, lx + 1, ly + H_L, lz + 1, "air")
+for k in range(1, STEPS + 1):                   # 最後幾階頭頂的燈室地板挖開，才不會撞頭
+    if ly + 1 + k / 2 >= ly + H_L - 1.5 and ly + 1 + (k - 1) // 2 < ly + H_L:
+        for (dx, dz) in RING:
+            if sector(dx, dz) == (k - 1) % 12:
+                b.blocks[(lx + dx, ly + H_L, lz + dz)] = "air"
 for dx in range(-3, 4):
     for dz in range(-3, 4):
         if max(abs(dx), abs(dz)) == 3:

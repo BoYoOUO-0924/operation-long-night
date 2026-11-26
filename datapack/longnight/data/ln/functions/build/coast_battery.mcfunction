@@ -964,19 +964,19 @@ setblock ~102 ~104 ~1460 white_concrete
 fill ~103 ~104 ~1460 ~104 ~104 ~1460 air
 setblock ~96 ~104 ~1461 air
 setblock ~97 ~104 ~1461 white_concrete
-fill ~98 ~104 ~1461 ~102 ~104 ~1461 air
+setblock ~98 ~104 ~1461 polished_andesite
+fill ~99 ~104 ~1461 ~102 ~104 ~1461 air
 setblock ~103 ~104 ~1461 white_concrete
 setblock ~104 ~104 ~1461 air
-fill ~96 ~104 ~1462 ~99 ~104 ~1462 air
+fill ~96 ~104 ~1462 ~97 ~104 ~1462 air
+fill ~98 ~104 ~1462 ~99 ~104 ~1462 smooth_stone_slab[type=bottom]
 setblock ~100 ~104 ~1462 polished_andesite
 fill ~101 ~104 ~1462 ~102 ~104 ~1462 air
 setblock ~103 ~104 ~1462 white_concrete
 setblock ~104 ~104 ~1462 air
 setblock ~96 ~104 ~1463 air
 setblock ~97 ~104 ~1463 white_concrete
-fill ~98 ~104 ~1463 ~100 ~104 ~1463 air
-setblock ~101 ~104 ~1463 stone_brick_stairs[facing=south]
-setblock ~102 ~104 ~1463 air
+fill ~98 ~104 ~1463 ~102 ~104 ~1463 air
 setblock ~103 ~104 ~1463 white_concrete
 setblock ~104 ~104 ~1463 air
 fill ~96 ~104 ~1464 ~97 ~104 ~1464 air
@@ -1017,12 +1017,17 @@ fill ~99 ~105 ~1459 ~101 ~105 ~1459 white_concrete
 fill ~102 ~105 ~1459 ~104 ~105 ~1459 air
 fill ~96 ~105 ~1460 ~97 ~105 ~1460 air
 setblock ~98 ~105 ~1460 white_concrete
-fill ~99 ~105 ~1460 ~101 ~105 ~1460 air
+setblock ~99 ~105 ~1460 smooth_stone_slab[type=bottom]
+setblock ~100 ~105 ~1460 polished_andesite
+setblock ~101 ~105 ~1460 air
 setblock ~102 ~105 ~1460 white_concrete
 fill ~103 ~105 ~1460 ~104 ~105 ~1460 air
 setblock ~96 ~105 ~1461 air
 setblock ~97 ~105 ~1461 white_concrete
-fill ~98 ~105 ~1461 ~102 ~105 ~1461 air
+setblock ~98 ~105 ~1461 air
+setblock ~99 ~105 ~1461 smooth_stone_slab[type=bottom]
+setblock ~100 ~105 ~1461 polished_andesite
+fill ~101 ~105 ~1461 ~102 ~105 ~1461 air
 setblock ~103 ~105 ~1461 white_concrete
 setblock ~104 ~105 ~1461 air
 fill ~96 ~105 ~1462 ~99 ~105 ~1462 air
@@ -1032,9 +1037,7 @@ setblock ~103 ~105 ~1462 white_concrete
 setblock ~104 ~105 ~1462 air
 setblock ~96 ~105 ~1463 air
 setblock ~97 ~105 ~1463 white_concrete
-fill ~98 ~105 ~1463 ~99 ~105 ~1463 air
-setblock ~100 ~105 ~1463 stone_brick_stairs[facing=south]
-fill ~101 ~105 ~1463 ~102 ~105 ~1463 air
+fill ~98 ~105 ~1463 ~102 ~105 ~1463 air
 setblock ~103 ~105 ~1463 white_concrete
 setblock ~104 ~105 ~1463 air
 fill ~96 ~105 ~1464 ~97 ~105 ~1464 air
@@ -1081,12 +1084,14 @@ fill ~99 ~106 ~1459 ~101 ~106 ~1459 white_concrete
 fill ~102 ~106 ~1459 ~104 ~106 ~1459 air
 fill ~96 ~106 ~1460 ~97 ~106 ~1460 air
 setblock ~98 ~106 ~1460 white_concrete
-fill ~99 ~106 ~1460 ~101 ~106 ~1460 air
+fill ~99 ~106 ~1460 ~100 ~106 ~1460 air
+setblock ~101 ~106 ~1460 smooth_stone_slab[type=bottom]
 setblock ~102 ~106 ~1460 white_concrete
 fill ~103 ~106 ~1460 ~104 ~106 ~1460 air
 setblock ~96 ~106 ~1461 air
 setblock ~97 ~106 ~1461 white_concrete
-fill ~98 ~106 ~1461 ~102 ~106 ~1461 air
+fill ~98 ~106 ~1461 ~100 ~106 ~1461 air
+fill ~101 ~106 ~1461 ~102 ~106 ~1461 polished_andesite
 setblock ~103 ~106 ~1461 white_concrete
 setblock ~104 ~106 ~1461 air
 setblock ~96 ~106 ~1462 air
@@ -1098,9 +1103,7 @@ setblock ~103 ~106 ~1462 white_concrete
 setblock ~104 ~106 ~1462 air
 setblock ~96 ~106 ~1463 air
 setblock ~97 ~106 ~1463 white_concrete
-setblock ~98 ~106 ~1463 air
-setblock ~99 ~106 ~1463 stone_brick_stairs[facing=west]
-fill ~100 ~106 ~1463 ~102 ~106 ~1463 air
+fill ~98 ~106 ~1463 ~102 ~106 ~1463 air
 setblock ~103 ~106 ~1463 white_concrete
 setblock ~104 ~106 ~1463 air
 fill ~96 ~106 ~1464 ~97 ~106 ~1464 air
@@ -1166,15 +1169,15 @@ setblock ~103 ~107 ~1461 white_concrete
 setblock ~104 ~107 ~1461 air
 setblock ~96 ~107 ~1462 air
 setblock ~97 ~107 ~1462 white_concrete
-setblock ~98 ~107 ~1462 air
-setblock ~99 ~107 ~1462 stone_brick_stairs[facing=west]
+fill ~98 ~107 ~1462 ~99 ~107 ~1462 air
 setblock ~100 ~107 ~1462 polished_andesite
-fill ~101 ~107 ~1462 ~102 ~107 ~1462 air
+fill ~101 ~107 ~1462 ~102 ~107 ~1462 smooth_stone_slab[type=bottom]
 setblock ~103 ~107 ~1462 white_concrete
 setblock ~104 ~107 ~1462 air
 setblock ~96 ~107 ~1463 air
 setblock ~97 ~107 ~1463 white_concrete
-fill ~98 ~107 ~1463 ~102 ~107 ~1463 air
+fill ~98 ~107 ~1463 ~101 ~107 ~1463 air
+setblock ~102 ~107 ~1463 polished_andesite
 setblock ~103 ~107 ~1463 white_concrete
 setblock ~104 ~107 ~1463 air
 fill ~96 ~107 ~1464 ~97 ~107 ~1464 air
@@ -1245,9 +1248,7 @@ setblock ~102 ~108 ~1460 white_concrete
 fill ~103 ~108 ~1460 ~104 ~108 ~1460 air
 setblock ~96 ~108 ~1461 air
 setblock ~97 ~108 ~1461 white_concrete
-setblock ~98 ~108 ~1461 air
-setblock ~99 ~108 ~1461 stone_brick_stairs[facing=north]
-fill ~100 ~108 ~1461 ~102 ~108 ~1461 air
+fill ~98 ~108 ~1461 ~102 ~108 ~1461 air
 setblock ~103 ~108 ~1461 white_concrete
 setblock ~104 ~108 ~1461 air
 setblock ~96 ~108 ~1462 air
@@ -1259,12 +1260,17 @@ setblock ~103 ~108 ~1462 white_concrete
 setblock ~104 ~108 ~1462 air
 setblock ~96 ~108 ~1463 air
 setblock ~97 ~108 ~1463 white_concrete
-fill ~98 ~108 ~1463 ~102 ~108 ~1463 air
+fill ~98 ~108 ~1463 ~99 ~108 ~1463 air
+setblock ~100 ~108 ~1463 polished_andesite
+setblock ~101 ~108 ~1463 smooth_stone_slab[type=bottom]
+setblock ~102 ~108 ~1463 air
 setblock ~103 ~108 ~1463 white_concrete
 setblock ~104 ~108 ~1463 air
 fill ~96 ~108 ~1464 ~97 ~108 ~1464 air
 setblock ~98 ~108 ~1464 white_concrete
-fill ~99 ~108 ~1464 ~101 ~108 ~1464 air
+setblock ~99 ~108 ~1464 air
+setblock ~100 ~108 ~1464 polished_andesite
+setblock ~101 ~108 ~1464 smooth_stone_slab[type=bottom]
 setblock ~102 ~108 ~1464 white_concrete
 fill ~103 ~108 ~1464 ~104 ~108 ~1464 air
 fill ~96 ~108 ~1465 ~98 ~108 ~1465 air
@@ -1336,9 +1342,7 @@ setblock ~102 ~109 ~1460 red_concrete
 fill ~103 ~109 ~1460 ~104 ~109 ~1460 air
 setblock ~96 ~109 ~1461 air
 setblock ~97 ~109 ~1461 red_concrete
-fill ~98 ~109 ~1461 ~99 ~109 ~1461 air
-setblock ~100 ~109 ~1461 stone_brick_stairs[facing=north]
-fill ~101 ~109 ~1461 ~102 ~109 ~1461 air
+fill ~98 ~109 ~1461 ~102 ~109 ~1461 air
 setblock ~103 ~109 ~1461 red_concrete
 setblock ~104 ~109 ~1461 air
 setblock ~96 ~109 ~1462 air
@@ -1350,12 +1354,14 @@ setblock ~103 ~109 ~1462 red_concrete
 setblock ~104 ~109 ~1462 air
 setblock ~96 ~109 ~1463 air
 setblock ~97 ~109 ~1463 red_concrete
-fill ~98 ~109 ~1463 ~102 ~109 ~1463 air
+fill ~98 ~109 ~1463 ~99 ~109 ~1463 polished_andesite
+fill ~100 ~109 ~1463 ~102 ~109 ~1463 air
 setblock ~103 ~109 ~1463 red_concrete
 setblock ~104 ~109 ~1463 air
 fill ~96 ~109 ~1464 ~97 ~109 ~1464 air
 setblock ~98 ~109 ~1464 red_concrete
-fill ~99 ~109 ~1464 ~101 ~109 ~1464 air
+setblock ~99 ~109 ~1464 smooth_stone_slab[type=bottom]
+fill ~100 ~109 ~1464 ~101 ~109 ~1464 air
 setblock ~102 ~109 ~1464 red_concrete
 fill ~103 ~109 ~1464 ~104 ~109 ~1464 air
 fill ~96 ~109 ~1465 ~98 ~109 ~1465 air
@@ -1431,14 +1437,13 @@ setblock ~102 ~110 ~1460 red_concrete
 fill ~103 ~110 ~1460 ~104 ~110 ~1460 air
 setblock ~96 ~110 ~1461 air
 setblock ~97 ~110 ~1461 red_concrete
-fill ~98 ~110 ~1461 ~100 ~110 ~1461 air
-setblock ~101 ~110 ~1461 stone_brick_stairs[facing=east]
-setblock ~102 ~110 ~1461 air
+setblock ~98 ~110 ~1461 polished_andesite
+fill ~99 ~110 ~1461 ~102 ~110 ~1461 air
 setblock ~103 ~110 ~1461 red_concrete
 setblock ~104 ~110 ~1461 air
 setblock ~96 ~110 ~1462 air
 setblock ~97 ~110 ~1462 red_concrete
-fill ~98 ~110 ~1462 ~99 ~110 ~1462 air
+fill ~98 ~110 ~1462 ~99 ~110 ~1462 smooth_stone_slab[type=bottom]
 setblock ~100 ~110 ~1462 polished_andesite
 fill ~101 ~110 ~1462 ~102 ~110 ~1462 air
 setblock ~103 ~110 ~1462 red_concrete
@@ -1505,20 +1510,24 @@ fill ~99 ~111 ~1459 ~101 ~111 ~1459 calcite
 fill ~102 ~111 ~1459 ~104 ~111 ~1459 air
 fill ~96 ~111 ~1460 ~97 ~111 ~1460 air
 setblock ~98 ~111 ~1460 calcite
-fill ~99 ~111 ~1460 ~101 ~111 ~1460 air
+setblock ~99 ~111 ~1460 smooth_stone_slab[type=bottom]
+setblock ~100 ~111 ~1460 polished_andesite
+setblock ~101 ~111 ~1460 air
 setblock ~102 ~111 ~1460 calcite
 fill ~103 ~111 ~1460 ~104 ~111 ~1460 air
 setblock ~96 ~111 ~1461 air
 setblock ~97 ~111 ~1461 calcite
-fill ~98 ~111 ~1461 ~102 ~111 ~1461 air
+setblock ~98 ~111 ~1461 air
+setblock ~99 ~111 ~1461 smooth_stone_slab[type=bottom]
+setblock ~100 ~111 ~1461 polished_andesite
+fill ~101 ~111 ~1461 ~102 ~111 ~1461 air
 setblock ~103 ~111 ~1461 calcite
 setblock ~104 ~111 ~1461 air
 setblock ~96 ~111 ~1462 air
 setblock ~97 ~111 ~1462 calcite
 fill ~98 ~111 ~1462 ~99 ~111 ~1462 air
 setblock ~100 ~111 ~1462 polished_andesite
-setblock ~101 ~111 ~1462 stone_brick_stairs[facing=east]
-setblock ~102 ~111 ~1462 air
+fill ~101 ~111 ~1462 ~102 ~111 ~1462 air
 setblock ~103 ~111 ~1462 calcite
 setblock ~104 ~111 ~1462 air
 setblock ~96 ~111 ~1463 air
@@ -1579,12 +1588,14 @@ fill ~99 ~112 ~1459 ~101 ~112 ~1459 light_gray_concrete
 fill ~102 ~112 ~1459 ~104 ~112 ~1459 air
 fill ~96 ~112 ~1460 ~97 ~112 ~1460 air
 setblock ~98 ~112 ~1460 light_gray_concrete
-fill ~99 ~112 ~1460 ~101 ~112 ~1460 air
+fill ~99 ~112 ~1460 ~100 ~112 ~1460 air
+setblock ~101 ~112 ~1460 smooth_stone_slab[type=bottom]
 setblock ~102 ~112 ~1460 light_gray_concrete
 fill ~103 ~112 ~1460 ~104 ~112 ~1460 air
 setblock ~96 ~112 ~1461 air
 setblock ~97 ~112 ~1461 light_gray_concrete
-fill ~98 ~112 ~1461 ~102 ~112 ~1461 air
+fill ~98 ~112 ~1461 ~100 ~112 ~1461 air
+fill ~101 ~112 ~1461 ~102 ~112 ~1461 polished_andesite
 setblock ~103 ~112 ~1461 light_gray_concrete
 setblock ~104 ~112 ~1461 air
 setblock ~96 ~112 ~1462 air
@@ -1596,9 +1607,7 @@ setblock ~103 ~112 ~1462 light_gray_concrete
 setblock ~104 ~112 ~1462 air
 setblock ~96 ~112 ~1463 air
 setblock ~97 ~112 ~1463 light_gray_concrete
-fill ~98 ~112 ~1463 ~100 ~112 ~1463 air
-setblock ~101 ~112 ~1463 stone_brick_stairs[facing=south]
-setblock ~102 ~112 ~1463 air
+fill ~98 ~112 ~1463 ~102 ~112 ~1463 air
 setblock ~103 ~112 ~1463 light_gray_concrete
 setblock ~104 ~112 ~1463 air
 fill ~96 ~112 ~1464 ~97 ~112 ~1464 air
@@ -1661,14 +1670,13 @@ setblock ~96 ~113 ~1462 air
 setblock ~97 ~113 ~1462 white_concrete
 fill ~98 ~113 ~1462 ~99 ~113 ~1462 air
 setblock ~100 ~113 ~1462 polished_andesite
-fill ~101 ~113 ~1462 ~102 ~113 ~1462 air
+fill ~101 ~113 ~1462 ~102 ~113 ~1462 smooth_stone_slab[type=bottom]
 setblock ~103 ~113 ~1462 white_concrete
 setblock ~104 ~113 ~1462 air
 setblock ~96 ~113 ~1463 air
 setblock ~97 ~113 ~1463 white_concrete
-fill ~98 ~113 ~1463 ~99 ~113 ~1463 air
-setblock ~100 ~113 ~1463 stone_brick_stairs[facing=south]
-fill ~101 ~113 ~1463 ~102 ~113 ~1463 air
+fill ~98 ~113 ~1463 ~101 ~113 ~1463 air
+setblock ~102 ~113 ~1463 polished_andesite
 setblock ~103 ~113 ~1463 white_concrete
 setblock ~104 ~113 ~1463 air
 fill ~96 ~113 ~1464 ~97 ~113 ~1464 air
@@ -1726,14 +1734,17 @@ setblock ~103 ~114 ~1462 white_concrete
 setblock ~104 ~114 ~1462 air
 setblock ~96 ~114 ~1463 air
 setblock ~97 ~114 ~1463 white_concrete
-setblock ~98 ~114 ~1463 air
-setblock ~99 ~114 ~1463 stone_brick_stairs[facing=west]
-fill ~100 ~114 ~1463 ~102 ~114 ~1463 air
+fill ~98 ~114 ~1463 ~99 ~114 ~1463 air
+setblock ~100 ~114 ~1463 polished_andesite
+setblock ~101 ~114 ~1463 smooth_stone_slab[type=bottom]
+setblock ~102 ~114 ~1463 air
 setblock ~103 ~114 ~1463 white_concrete
 setblock ~104 ~114 ~1463 air
 fill ~96 ~114 ~1464 ~97 ~114 ~1464 air
 setblock ~98 ~114 ~1464 white_concrete
-fill ~99 ~114 ~1464 ~101 ~114 ~1464 air
+setblock ~99 ~114 ~1464 air
+setblock ~100 ~114 ~1464 polished_andesite
+setblock ~101 ~114 ~1464 smooth_stone_slab[type=bottom]
 setblock ~102 ~114 ~1464 white_concrete
 fill ~103 ~114 ~1464 ~104 ~114 ~1464 air
 fill ~96 ~114 ~1465 ~98 ~114 ~1465 air
@@ -1779,20 +1790,21 @@ setblock ~103 ~115 ~1461 white_concrete
 setblock ~104 ~115 ~1461 air
 setblock ~96 ~115 ~1462 air
 setblock ~97 ~115 ~1462 white_concrete
-setblock ~98 ~115 ~1462 air
-setblock ~99 ~115 ~1462 stone_brick_stairs[facing=west]
+fill ~98 ~115 ~1462 ~99 ~115 ~1462 air
 setblock ~100 ~115 ~1462 polished_andesite
 fill ~101 ~115 ~1462 ~102 ~115 ~1462 air
 setblock ~103 ~115 ~1462 white_concrete
 setblock ~104 ~115 ~1462 air
 setblock ~96 ~115 ~1463 air
 setblock ~97 ~115 ~1463 white_concrete
-fill ~98 ~115 ~1463 ~102 ~115 ~1463 air
+fill ~98 ~115 ~1463 ~99 ~115 ~1463 polished_andesite
+fill ~100 ~115 ~1463 ~102 ~115 ~1463 air
 setblock ~103 ~115 ~1463 white_concrete
 setblock ~104 ~115 ~1463 air
 fill ~96 ~115 ~1464 ~97 ~115 ~1464 air
 setblock ~98 ~115 ~1464 white_concrete
-fill ~99 ~115 ~1464 ~101 ~115 ~1464 air
+setblock ~99 ~115 ~1464 smooth_stone_slab[type=bottom]
+fill ~100 ~115 ~1464 ~101 ~115 ~1464 air
 setblock ~102 ~115 ~1464 white_concrete
 fill ~103 ~115 ~1464 ~104 ~115 ~1464 air
 fill ~96 ~115 ~1465 ~98 ~115 ~1465 air
@@ -1824,12 +1836,11 @@ setblock ~98 ~116 ~1460 white_concrete
 fill ~99 ~116 ~1460 ~101 ~116 ~1460 air
 setblock ~102 ~116 ~1460 white_concrete
 setblock ~97 ~116 ~1461 white_concrete
-setblock ~98 ~116 ~1461 air
-setblock ~99 ~116 ~1461 stone_brick_stairs[facing=north]
-fill ~100 ~116 ~1461 ~102 ~116 ~1461 air
+setblock ~98 ~116 ~1461 polished_andesite
+fill ~99 ~116 ~1461 ~102 ~116 ~1461 air
 setblock ~103 ~116 ~1461 white_concrete
 setblock ~97 ~116 ~1462 white_concrete
-fill ~98 ~116 ~1462 ~99 ~116 ~1462 air
+fill ~98 ~116 ~1462 ~99 ~116 ~1462 smooth_stone_slab[type=bottom]
 setblock ~100 ~116 ~1462 polished_andesite
 fill ~101 ~116 ~1462 ~102 ~116 ~1462 air
 setblock ~103 ~116 ~1462 white_concrete
@@ -1864,11 +1875,14 @@ fill ~28 ~117 ~1371 ~30 ~117 ~1371 iron_bars
 setblock ~21 ~117 ~1378 cobweb
 fill ~99 ~117 ~1459 ~101 ~117 ~1459 red_concrete
 setblock ~98 ~117 ~1460 red_concrete
-fill ~99 ~117 ~1460 ~101 ~117 ~1460 air
+setblock ~99 ~117 ~1460 smooth_stone_slab[type=bottom]
+setblock ~100 ~117 ~1460 polished_andesite
+setblock ~101 ~117 ~1460 air
 setblock ~102 ~117 ~1460 red_concrete
 setblock ~97 ~117 ~1461 red_concrete
-fill ~98 ~117 ~1461 ~99 ~117 ~1461 air
-setblock ~100 ~117 ~1461 stone_brick_stairs[facing=north]
+setblock ~98 ~117 ~1461 air
+setblock ~99 ~117 ~1461 smooth_stone_slab[type=bottom]
+setblock ~100 ~117 ~1461 polished_andesite
 fill ~101 ~117 ~1461 ~102 ~117 ~1461 air
 setblock ~103 ~117 ~1461 red_concrete
 setblock ~97 ~117 ~1462 red_concrete
@@ -1931,12 +1945,12 @@ setblock ~19 ~118 ~1378 cobweb
 setblock ~20 ~118 ~1378 iron_bars
 fill ~99 ~118 ~1459 ~101 ~118 ~1459 red_concrete
 setblock ~98 ~118 ~1460 red_concrete
-fill ~99 ~118 ~1460 ~101 ~118 ~1460 air
+fill ~99 ~118 ~1460 ~100 ~118 ~1460 air
+setblock ~101 ~118 ~1460 smooth_stone_slab[type=bottom]
 setblock ~102 ~118 ~1460 red_concrete
 setblock ~97 ~118 ~1461 red_concrete
 fill ~98 ~118 ~1461 ~100 ~118 ~1461 air
-setblock ~101 ~118 ~1461 stone_brick_stairs[facing=east]
-setblock ~102 ~118 ~1461 air
+fill ~101 ~118 ~1461 ~102 ~118 ~1461 polished_andesite
 setblock ~103 ~118 ~1461 red_concrete
 setblock ~97 ~118 ~1462 red_concrete
 fill ~98 ~118 ~1462 ~99 ~118 ~1462 air
@@ -2021,11 +2035,11 @@ setblock ~103 ~119 ~1461 white_concrete
 setblock ~97 ~119 ~1462 white_concrete
 fill ~98 ~119 ~1462 ~99 ~119 ~1462 air
 setblock ~100 ~119 ~1462 polished_andesite
-setblock ~101 ~119 ~1462 stone_brick_stairs[facing=east]
-setblock ~102 ~119 ~1462 air
+fill ~101 ~119 ~1462 ~102 ~119 ~1462 smooth_stone_slab[type=bottom]
 setblock ~103 ~119 ~1462 white_concrete
 setblock ~97 ~119 ~1463 white_concrete
-fill ~98 ~119 ~1463 ~102 ~119 ~1463 air
+fill ~98 ~119 ~1463 ~101 ~119 ~1463 air
+setblock ~102 ~119 ~1463 polished_andesite
 setblock ~103 ~119 ~1463 white_concrete
 setblock ~98 ~119 ~1464 white_concrete
 fill ~99 ~119 ~1464 ~101 ~119 ~1464 air
@@ -2151,12 +2165,15 @@ setblock ~100 ~120 ~1462 polished_andesite
 fill ~101 ~120 ~1462 ~102 ~120 ~1462 air
 setblock ~103 ~120 ~1462 white_concrete
 setblock ~97 ~120 ~1463 white_concrete
-fill ~98 ~120 ~1463 ~100 ~120 ~1463 air
-setblock ~101 ~120 ~1463 stone_brick_stairs[facing=south]
+fill ~98 ~120 ~1463 ~99 ~120 ~1463 air
+setblock ~100 ~120 ~1463 polished_andesite
+setblock ~101 ~120 ~1463 smooth_stone_slab[type=bottom]
 setblock ~102 ~120 ~1463 air
 setblock ~103 ~120 ~1463 white_concrete
 setblock ~98 ~120 ~1464 white_concrete
-fill ~99 ~120 ~1464 ~101 ~120 ~1464 air
+setblock ~99 ~120 ~1464 air
+setblock ~100 ~120 ~1464 polished_andesite
+setblock ~101 ~120 ~1464 smooth_stone_slab[type=bottom]
 setblock ~102 ~120 ~1464 white_concrete
 fill ~99 ~120 ~1465 ~101 ~120 ~1465 white_concrete
 fill ~19 ~121 ~1263 ~25 ~121 ~1263 air
@@ -2291,12 +2308,12 @@ setblock ~100 ~121 ~1462 polished_andesite
 fill ~101 ~121 ~1462 ~102 ~121 ~1462 air
 setblock ~103 ~121 ~1462 white_concrete_powder
 setblock ~97 ~121 ~1463 white_concrete_powder
-fill ~98 ~121 ~1463 ~99 ~121 ~1463 air
-setblock ~100 ~121 ~1463 stone_brick_stairs[facing=south]
-fill ~101 ~121 ~1463 ~102 ~121 ~1463 air
+fill ~98 ~121 ~1463 ~99 ~121 ~1463 polished_andesite
+fill ~100 ~121 ~1463 ~102 ~121 ~1463 air
 setblock ~103 ~121 ~1463 white_concrete_powder
 setblock ~98 ~121 ~1464 white_concrete_powder
-fill ~99 ~121 ~1464 ~101 ~121 ~1464 air
+setblock ~99 ~121 ~1464 smooth_stone_slab[type=bottom]
+fill ~100 ~121 ~1464 ~101 ~121 ~1464 air
 setblock ~102 ~121 ~1464 white_concrete_powder
 fill ~99 ~121 ~1465 ~101 ~121 ~1465 white_concrete_powder
 fill ~19 ~122 ~1263 ~25 ~122 ~1263 air
@@ -2461,17 +2478,16 @@ setblock ~98 ~122 ~1460 white_concrete_powder
 fill ~99 ~122 ~1460 ~101 ~122 ~1460 air
 setblock ~102 ~122 ~1460 white_concrete_powder
 setblock ~97 ~122 ~1461 white_concrete_powder
-fill ~98 ~122 ~1461 ~102 ~122 ~1461 air
+setblock ~98 ~122 ~1461 polished_andesite
+fill ~99 ~122 ~1461 ~102 ~122 ~1461 air
 setblock ~103 ~122 ~1461 white_concrete_powder
 setblock ~97 ~122 ~1462 white_concrete_powder
-fill ~98 ~122 ~1462 ~99 ~122 ~1462 air
+fill ~98 ~122 ~1462 ~99 ~122 ~1462 smooth_stone_slab[type=bottom]
 setblock ~100 ~122 ~1462 polished_andesite
 fill ~101 ~122 ~1462 ~102 ~122 ~1462 air
 setblock ~103 ~122 ~1462 white_concrete_powder
 setblock ~97 ~122 ~1463 white_concrete_powder
-setblock ~98 ~122 ~1463 air
-setblock ~99 ~122 ~1463 stone_brick_stairs[facing=west]
-fill ~100 ~122 ~1463 ~102 ~122 ~1463 air
+fill ~98 ~122 ~1463 ~102 ~122 ~1463 air
 setblock ~103 ~122 ~1463 white_concrete_powder
 setblock ~98 ~122 ~1464 white_concrete_powder
 fill ~99 ~122 ~1464 ~101 ~122 ~1464 air
@@ -2756,14 +2772,18 @@ fill ~33 ~123 ~1346 ~34 ~123 ~1346 light_gray_concrete
 setblock ~18 ~123 ~1371 iron_bars
 fill ~99 ~123 ~1459 ~101 ~123 ~1459 white_concrete
 setblock ~98 ~123 ~1460 white_concrete
-fill ~99 ~123 ~1460 ~101 ~123 ~1460 air
+setblock ~99 ~123 ~1460 smooth_stone_slab[type=bottom]
+setblock ~100 ~123 ~1460 polished_andesite
+setblock ~101 ~123 ~1460 air
 setblock ~102 ~123 ~1460 white_concrete
 setblock ~97 ~123 ~1461 white_concrete
-fill ~98 ~123 ~1461 ~102 ~123 ~1461 air
+setblock ~98 ~123 ~1461 air
+setblock ~99 ~123 ~1461 smooth_stone_slab[type=bottom]
+setblock ~100 ~123 ~1461 polished_andesite
+fill ~101 ~123 ~1461 ~102 ~123 ~1461 air
 setblock ~103 ~123 ~1461 white_concrete
 setblock ~97 ~123 ~1462 white_concrete
-setblock ~98 ~123 ~1462 air
-setblock ~99 ~123 ~1462 stone_brick_stairs[facing=west]
+fill ~98 ~123 ~1462 ~99 ~123 ~1462 air
 setblock ~100 ~123 ~1462 polished_andesite
 fill ~101 ~123 ~1462 ~102 ~123 ~1462 air
 setblock ~103 ~123 ~1462 white_concrete
@@ -3147,12 +3167,12 @@ setblock ~8 ~124 ~1349 iron_bars
 setblock ~8 ~124 ~1350 iron_bars
 fill ~99 ~124 ~1459 ~101 ~124 ~1459 white_concrete
 setblock ~98 ~124 ~1460 white_concrete
-fill ~99 ~124 ~1460 ~101 ~124 ~1460 air
+fill ~99 ~124 ~1460 ~100 ~124 ~1460 air
+setblock ~101 ~124 ~1460 smooth_stone_slab[type=bottom]
 setblock ~102 ~124 ~1460 white_concrete
 setblock ~97 ~124 ~1461 white_concrete
-setblock ~98 ~124 ~1461 air
-setblock ~99 ~124 ~1461 stone_brick_stairs[facing=north]
-fill ~100 ~124 ~1461 ~102 ~124 ~1461 air
+fill ~98 ~124 ~1461 ~100 ~124 ~1461 air
+fill ~101 ~124 ~1461 ~102 ~124 ~1461 polished_andesite
 setblock ~103 ~124 ~1461 white_concrete
 setblock ~97 ~124 ~1462 white_concrete
 fill ~98 ~124 ~1462 ~99 ~124 ~1462 air
@@ -3466,16 +3486,14 @@ fill ~28 ~125 ~1346 ~32 ~125 ~1346 light_gray_concrete
 setblock ~33 ~125 ~1346 tuff
 setblock ~34 ~125 ~1346 light_gray_concrete
 fill ~97 ~125 ~1459 ~103 ~125 ~1459 polished_andesite
-fill ~97 ~125 ~1460 ~103 ~125 ~1460 polished_andesite
+fill ~97 ~125 ~1460 ~98 ~125 ~1460 polished_andesite
+fill ~99 ~125 ~1460 ~101 ~125 ~1460 air
+fill ~102 ~125 ~1460 ~103 ~125 ~1460 polished_andesite
 fill ~97 ~125 ~1461 ~98 ~125 ~1461 polished_andesite
-fill ~99 ~125 ~1461 ~101 ~125 ~1461 air
-fill ~102 ~125 ~1461 ~103 ~125 ~1461 polished_andesite
-fill ~97 ~125 ~1462 ~98 ~125 ~1462 polished_andesite
-fill ~99 ~125 ~1462 ~101 ~125 ~1462 air
-fill ~102 ~125 ~1462 ~103 ~125 ~1462 polished_andesite
-fill ~97 ~125 ~1463 ~98 ~125 ~1463 polished_andesite
-fill ~99 ~125 ~1463 ~101 ~125 ~1463 air
-fill ~102 ~125 ~1463 ~103 ~125 ~1463 polished_andesite
+fill ~99 ~125 ~1461 ~102 ~125 ~1461 air
+setblock ~103 ~125 ~1461 polished_andesite
+fill ~97 ~125 ~1462 ~103 ~125 ~1462 polished_andesite
+fill ~97 ~125 ~1463 ~103 ~125 ~1463 polished_andesite
 fill ~97 ~125 ~1464 ~103 ~125 ~1464 polished_andesite
 fill ~97 ~125 ~1465 ~103 ~125 ~1465 polished_andesite
 setblock ~26 ~126 ~1286 andesite

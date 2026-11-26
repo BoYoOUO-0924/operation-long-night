@@ -131,6 +131,7 @@ public final class Hud {
             e.registerBelowAll("ln_mates", (gui, g, pt, w, h) -> { if (active()) MateMarkers.draw(g, w, h, pt); });
             e.registerAboveAll("ln_title", (gui, g, pt, w, h) -> TitleCard.draw(g, w, h, pt));
             e.registerAboveAll("ln_say", (gui, g, pt, w, h) -> DialogSubs.draw(g, w, h, pt));
+            e.registerAboveAll("ln_hit", (gui, g, pt, w, h) -> { if (active()) HitIndicator.draw(g, w, h, pt); });
         }
     }
 

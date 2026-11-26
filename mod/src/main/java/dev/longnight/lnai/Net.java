@@ -202,6 +202,18 @@ public final class Net {
         }
     }
 
+    /** 伺服器 → 玩家：被打中了，攻擊來自 (x, z)（畫準星外圈的受擊方向弧形） */
+    public record HitDir(double x, double z) {
+        void write(FriendlyByteBuf b) { b.writeDouble(x); b.writeDouble(z); }
+
+        static HitDir read(FriendlyByteBuf b) { return new HitDir(b.readDouble(), b.readDouble()); }
+
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> dev.longnight.lnai.client.HitIndicator.add(x, z));
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
     static void register() {
         int id = 0;
         CH.messageBuilder(Action.class, id++, NetworkDirection.PLAY_TO_SERVER)
@@ -230,6 +242,8 @@ public final class Net {
                 .encoder(RefitOpen::write).decoder(RefitOpen::read).consumerMainThread((m, c) -> m.handle(c)).add();
         CH.messageBuilder(RefitMsg.class, id++, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(RefitMsg::write).decoder(RefitMsg::read).consumerMainThread((m, c) -> m.handle(c)).add();
+        CH.messageBuilder(HitDir.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(HitDir::write).decoder(HitDir::read).consumerMainThread((m, c) -> m.handle(c)).add();
     }
 
     /** 送給看得到這個實體的所有玩家（含實體自己，如果它是玩家） */
