@@ -21,7 +21,8 @@ import net.minecraftforge.registries.ForgeRegistries;
  * 玩家端（client 套件）：介面（血量、護甲、隊友、目標、物品欄）、5 醫療／4 投擲的短按長按輪盤、投擲拋物線、字型。
  *
  * NPC 命令（ForgeData）：
- *   ln_side "red"/"blue"、ln_squad、ln_wp [I;x,y,z]、ln_wpr、ln_speed、ln_hunt、ln_follow 1b、ln_slot
+ *   ln_side "red"/"blue"、ln_squad、ln_wp [I;x,y,z]、ln_wpr、ln_speed、ln_hunt、ln_follow 1b、ln_slot、
+ *   ln_rush 1b（交戰中也直奔 ln_wp）
  */
 @Mod(LnAi.MODID)
 public class LnAi {
@@ -64,6 +65,7 @@ public class LnAi {
         if (!TACZ_NPC.equals(ForgeRegistries.ENTITY_TYPES.getKey(mob.getType()))) return;
         AttributeInstance range = mob.getAttribute(Attributes.FOLLOW_RANGE);
         if (range != null && range.getBaseValue() < 64) range.setBaseValue(64);   // 尋路距離加長，才會繞遠路
+        mob.goalSelector.addGoal(0, new RushGoal(mob));
         mob.goalSelector.addGoal(3, new ChaseGoal(mob));
         mob.goalSelector.addGoal(4, new OrderMoveGoal(mob));
         mob.goalSelector.addGoal(5, new FollowPlayerGoal(mob));

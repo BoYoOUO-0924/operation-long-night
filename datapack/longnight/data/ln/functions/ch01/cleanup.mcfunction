@@ -17,4 +17,3 @@ lnhud objective @a
 lnhud waypoint @a clear
 gamerule naturalRegeneration true
 schedule clear ln:ch01/to_lobby
-schedule clear ln:ch01/sniper_down

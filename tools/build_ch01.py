@@ -201,13 +201,13 @@ def squad(route, goal=None, hunt=24, callout=True):
 # 導演（雷達階段）：輪流從 5 個出生點派兵，往最近的玩家搜索
 director = ["scoreboard players add #dt ln 1"]
 for i, route in enumerate(ROUTE_NAMES):
-    director.append(f"execute if score #dt ln matches 500.. if score #alive ln < #max ln if score #route ln matches {i} run function {NS}/sq/{route}")
+    director.append(f"execute if score #dt ln >= #dti ln if score #alive ln < #max ln if score #route ln matches {i} run function {NS}/sq/{route}")
 director += [
     "execute as @e[tag=ln_fresh] run data merge entity @s {ForgeData:{ln_hunt:64}}",
     "tag @e[tag=ln_fresh] remove ln_fresh",
-    "execute if score #dt ln matches 500.. if score #alive ln < #max ln run scoreboard players add #route ln 1",
+    "execute if score #dt ln >= #dti ln if score #alive ln < #max ln run scoreboard players add #route ln 1",
     f"execute if score #route ln matches {len(ROUTE_NAMES)}.. run scoreboard players set #route ln 0",
-    "execute if score #dt ln matches 500.. run scoreboard players set #dt ln 0",
+    "execute if score #dt ln >= #dti ln run scoreboard players set #dt ln 0",
 ]
 fn("director", director)
 
@@ -313,8 +313,7 @@ fn("cleanup", [
     "lnhud waypoint @a clear",
     "gamerule naturalRegeneration true",
     f"schedule clear {NS}/to_lobby",
-    f"schedule clear {NS}/sniper_down",
-])
+    ])
 fn("loadout", [
     f"lnkit restore {P} m4a1 glock_17",
     f"item replace entity {P} hotbar.2 with superbwarfare:knife",
@@ -576,13 +575,20 @@ fn("gate_open", [
     f"function {NS}/to_s4",
 ])
 
-# ---- 4 三座雷達（倒數 12 分鐘；失敗重設 5 分鐘）
+# ---- 4 三座雷達（倒數 9 分鐘；失敗重設 5 分鐘）
+# 三座各有不同玩法：
+#   A 北崖：裝 C4 後武裝皮卡從西邊台地衝上來＋迫擊砲，守 25 秒
+#   B 中央：沙包陣地有守軍和機槍巢，清空才能裝 C4，守 15 秒
+#   C 燈塔：白鴉標出頂樓狙擊手，玩家自己打掉；裝 C4 後守樓梯口 20 秒
+# 共通：敵人在 C4 旁 3 秒就會拆掉（要重裝）；每次裝 C4 會派一名發光的拆彈兵直奔 C4；每炸一座，敵軍警戒升一級
 RADARS = {"a": (A["c4_a"], A["radar_a_box"], [A["radar_a"]]),
           "b": (A["c4_b"], A["radar_b_box"], [A["radar_b"]]),
           "c": (A["c4_c"], A["radar_c_box"], [A["radar_c"]])}
 NAMES = {"a": "北崖雷達", "b": "中央雷達", "c": "燈塔雷達"}
 NEAREST = {"a": "plateau_north", "b": "plateau_west", "c": "south_cape"}
-FULL = 12 * 60 * TPS
+FUSE = {"a": 25, "b": 15, "c": 20}
+DEFUSE = 3 * TPS
+FULL = 9 * 60 * TPS
 RETRY = 5 * 60 * TPS
 
 
@@ -594,35 +600,78 @@ def radar_wp():
     return out
 
 
-arm = []
-for r, (c4, bx, _) in RADARS.items():
-    arm += [f"execute unless score #r{r} ln matches 2 run {button(f'c1_c4{r}', c4, 1.6, 1.8)}",
-            f"execute unless score #r{r} ln matches 2 run {label(f'c1_lbl{r}', c4, NAMES[r] + '：安裝 C4（右鍵）', dy=2.4)}",
-            f"execute unless score #r{r} ln matches 2 run scoreboard players set #r{r} ln 0"]
-fn("arm", ["kill @e[tag=c1_c4a]", "kill @e[tag=c1_c4b]", "kill @e[tag=c1_c4c]", "kill @e[tag=c1_lbla]", "kill @e[tag=c1_lblb]", "kill @e[tag=c1_lblc]", *arm])
-SNIPER = A["lighthouse_sniper"]
-fn("to_s4", [
-    *goto(4),
-    f"function {NS}/arm",
-    "execute unless score #count ln matches 0.. run scoreboard players set #count ln 0",
-    "execute store result score #players ln if entity @a[gamemode=adventure]",
-    "execute if score #players ln matches ..0 run scoreboard players set #players ln 1",
+# 警戒等級：最多同時在場 = 人數×3＋5＋已炸座數×3；派兵間隔 25 → 19 → 13 秒
+fn("alert", [
     "scoreboard players operation #max ln = #players ln",
     "scoreboard players set #k ln 3",
     "scoreboard players operation #max ln *= #k ln",
     "scoreboard players add #max ln 5",
+    "scoreboard players operation #k ln *= #count ln",
+    "scoreboard players operation #max ln += #k ln",
+    "scoreboard players set #dti ln 500",
+    "scoreboard players set #k ln 120",
+    "scoreboard players operation #k ln *= #count ln",
+    "scoreboard players operation #dti ln -= #k ln",
+])
+
+# B 的守軍：機槍巢一挺＋沙包內 3～5 人（依人數），守在原地，清空才能裝 C4
+GARB = [(16, 1316, "red_support"), (22, 1316, "red_assault"), (28, 1322, "red_cqb"), (22, 1329, "red_assault"),
+        (17, 1326, "red_cqb"), (27, 1328, "red_assault")]
+garb = ["kill @e[tag=c1_garb]", "scoreboard players set #gb ln 0"]
+for i, (x, z, tpl) in enumerate(GARB):
+    y = surf(x, z)
+    cmd = (f'summon tacznpcs:npc {x} {y} {z} {{template:"{tpl}",PersistenceRequired:1b,Tags:["ln","ln_enemy","c1_garb","ln_dress"],'
+           f'ForgeData:{{ln_side:"red",ln_hunt:20,ln_wp:[I;{x},{y},{z}],ln_wpr:{1 if i == 0 else 3}}}}}')
+    if i == 4:
+        cmd = f"execute if score #players ln matches 2.. run {cmd}"
+    if i == 5:
+        cmd = f"execute if score #players ln matches 3.. run {cmd}"
+    garb.append(cmd)
+garb += ["team join ln_red @e[tag=c1_garb]", DRESS_LATER]
+fn("garrison_b", garb)
+
+SNIPER = A["lighthouse_sniper"]
+SNIPER_CMD = (f"summon tacznpcs:npc {xyz(SNIPER)} "
+              f'{{template:"red_sniper",PersistenceRequired:1b,Tags:["ln","ln_enemy","c1_sniper","ln_dress"],ForgeData:{{ln_side:"red",ln_hunt:64,ln_wp:[I;{SNIPER[0]},{SNIPER[1]},{SNIPER[2]}],ln_wpr:1}}}}')
+LOCKED_B = label("c1_lblb", RADARS["b"][0], "中央雷達：先清空守軍", "#E06050", dy=2.4)
+
+arm = ["kill @e[tag=c1_c4a]", "kill @e[tag=c1_c4b]", "kill @e[tag=c1_c4c]", "kill @e[tag=c1_lbla]", "kill @e[tag=c1_lblb]", "kill @e[tag=c1_lblc]",
+       f"function {NS}/unsap"]
+for r, (c4, bx, _) in RADARS.items():
+    lbl = LOCKED_B if r == "b" else label(f"c1_lbl{r}", c4, NAMES[r] + "：安裝 C4（右鍵）", dy=2.4)
+    arm += [f"execute unless score #r{r} ln matches 2 run {button(f'c1_c4{r}', c4, 1.6, 1.8)}",
+            f"execute unless score #r{r} ln matches 2 run {lbl}",
+            f"execute unless score #r{r} ln matches 2 run kill @e[tag=c1_c4vis_{r}]",
+            f"execute unless score #r{r} ln matches 2 run scoreboard players set #p{r} ln 0",
+            f"execute unless score #r{r} ln matches 2 run scoreboard players set #r{r} ln 0"]
+arm += [
+    f"execute unless score #rb ln matches 2 run function {NS}/garrison_b",
+    f"execute unless score #rc ln matches 2 unless score #near_c ln matches 2 unless entity @e[tag=c1_sniper] run {SNIPER_CMD}",
+    "team join ln_red @e[tag=c1_sniper]",
+    "execute if score #near_c ln matches 1 run effect give @e[tag=c1_sniper] glowing infinite 0 true",
+    # 皮卡、迫擊砲
+    "kill @e[tag=c1_tech]", "scoreboard players set #c1tp ln 0", "scoreboard players set #mort ln 0", "kill @e[tag=ln_mortar]",
+    DRESS_LATER,
+]
+fn("arm", arm)
+fn("unsap", ["execute as @e[tag=c1_sapper] run data merge entity @s {ForgeData:{ln_rush:0b,ln_hunt:48,ln_speed:1.0f}}",
+             "effect clear @e[tag=c1_sapper] glowing", "tag @e[tag=c1_sapper] remove c1_sapper"])
+
+fn("to_s4", [
+    *goto(4),
+    "execute unless score #count ln matches 0.. run scoreboard players set #count ln 0",
+    "execute store result score #players ln if entity @a[gamemode=adventure]",
+    "execute if score #players ln matches ..0 run scoreboard players set #players ln 1",
+    f"function {NS}/arm",
+    f"function {NS}/alert",
     "scoreboard players set #dt ln 300",
     "scoreboard players set #route ln 0",
-    f"execute unless score #rc ln matches 2 unless entity @e[tag=c1_sniper] run summon tacznpcs:npc {xyz(SNIPER)} "
-    f'{{template:"red_sniper",PersistenceRequired:1b,Tags:["ln","ln_enemy","c1_sniper","ln_dress"],ForgeData:{{ln_side:"red",ln_hunt:64,ln_wp:[I;{SNIPER[0]},{SNIPER[1]},{SNIPER[2]}],ln_wpr:1}}}}',
-    "team join ln_red @e[tag=c1_sniper]",
-    DRESS_LATER,
     f"bossbar set ln:obj max {FULL}",
     "bossbar set ln:obj color red",
     *radar_wp(),
     "lnhud music @a ch05_battle 40",
     "execute unless score #near_b ln matches 1 run scoreboard players set #near_b ln 0",
-    "execute unless score #near_c ln matches 1 run scoreboard players set #near_c ln 0",
+    "execute unless score #near_c ln matches 1.. run scoreboard players set #near_c ln 0",
 ])
 dialogue("radars")
 min_json = jtext([{"text": "艦隊進入射程倒數  ", "color": "red"}, {"score": {"name": "#mm", "objective": "ln"}, "color": "white"},
@@ -648,10 +697,17 @@ s4 = [
     # 敵人
     "execute store result score #alive ln if entity @e[tag=ln_enemy]",
     f"function {NS}/director",
-    # 接近台詞
+    # B：接近時說明要先清守軍；守軍清空 → 可以裝 C4
     f"execute if score #near_b ln matches 0 positioned {xyz(A['radar_b'])} if entity {P.replace(']', ',distance=..30]')} run function {NS}/near_b",
-    f"execute if score #near_c ln matches 0 positioned {xyz(A['lighthouse_door'])} if entity {P.replace(']', ',distance=..40]')} run function {NS}/near_c",
-    # 安裝／倒數／引爆
+    f"execute if score #gb ln matches 0 unless score #rb ln matches 2 unless entity @e[tag=c1_garb] run function {NS}/b_clear",
+    # C：接近燈塔時白鴉標出狙擊手；狙擊手倒下 → 上樓
+    f"execute if score #near_c ln matches 0 if entity @e[tag=c1_sniper] positioned {xyz(A['lighthouse_door'])} if entity {P.replace(']', ',distance=..40]')} run function {NS}/near_c",
+    f"execute if score #near_c ln matches 0..1 unless score #rc ln matches 2 unless entity @e[tag=c1_sniper] run function {NS}/sniper_dead",
+    # A：皮卡、迫擊砲
+    f"execute if score #c1tp ln matches 1.. run function {NS}/drive",
+    "execute if score #mort ln matches 1.. run function ln:ch05/ev/mortar_tick",
+    "execute if score #mort ln matches ..0 if entity @e[tag=ln_mortar] run function ln:ch05/ev/mortar_tick",
+    # 安裝／倒數／拆除／引爆
     *[f"execute as @e[tag=c1_c4{r}] if data entity @s interaction run function {NS}/plant_{r}" for r in RADARS],
     *[f"execute if score #r{r} ln matches 1 run function {NS}/fuse_{r}" for r in RADARS],
     f"execute if score #count ln matches 3.. run scoreboard players add #endt ln 1",
@@ -659,24 +715,84 @@ s4 = [
 ]
 fn("s4", s4)
 fn("near_b", ["scoreboard players set #near_b ln 1", event("evt_near_b")])
-fn("near_c", ["scoreboard players set #near_c ln 1", event("evt_near_c"), f"schedule function {NS}/sniper_down 100t replace"])
-fn("sniper_down", ["execute as @e[tag=c1_sniper] at @s run particle minecraft:crit ~ ~1.6 ~ 0.2 0.2 0.2 0.2 20 force @a",
-                   "playsound minecraft:entity.firework_rocket.blast master @a 100 120 1460 4 0.5",
-                   "kill @e[tag=c1_sniper]"])
+fn("b_clear", ["scoreboard players set #gb ln 1", "kill @e[tag=c1_lblb]",
+               label("c1_lblb", RADARS["b"][0], NAMES["b"] + "：安裝 C4（右鍵）", dy=2.4),
+               f"playsound minecraft:block.note_block.chime master @a {xyz(RADARS['b'][0])} 2 1.2",
+               event("evt_b_clear")])
+fn("near_c", ["scoreboard players set #near_c ln 1", event("evt_near_c"),
+              "effect give @e[tag=c1_sniper] glowing infinite 0 true",
+              "execute as @a at @s run playsound lnai:sfx.scanner_pulse master @s ~ ~ ~ 0.5 1.3"])
+fn("sniper_dead", ["scoreboard players set #near_c ln 2", event("evt_sniper_down")])
+
+# A 的武裝皮卡：從西邊台地沿路開到雷達 A 西南側，槍手下車
+TRUCK_WP = [(6, 1334), (12, 1318), (19, 1305), (24, 1297)]
+TRUCK_PATH = []
+for (x0, z0), (x1, z1) in zip(TRUCK_WP, TRUCK_WP[1:]):
+    n = max(1, round(math.hypot(x1 - x0, z1 - z0) / 3))
+    for k in range(n):
+        x, z = round(x0 + (x1 - x0) * k / n), round(z0 + (z1 - z0) * k / n)
+        TRUCK_PATH.append((x, surf(x, z), z))
+TRUCK_PATH.append((TRUCK_WP[-1][0], surf(*TRUCK_WP[-1]), TRUCK_WP[-1][1]))
+t0 = TRUCK_PATH[0]
+fn("truck", [
+    f'summon superbwarfare:sodayo_pick_up_hmg {t0[0]} {t0[1]} {t0[2]} {{Rotation:[-150f,0f],Tags:["ln","c1_tech"]}}',
+    *[f'summon tacznpcs:npc {t0[0]} {t0[1] + 2} {t0[2]} {{template:"{tpl}",PersistenceRequired:1b,Tags:["ln","ln_enemy","c1_techgun","ln_dress"],ForgeData:{{ln_side:"red",ln_hunt:64}}}}'
+      for tpl in ("red_support", "red_assault")],
+    "execute as @e[tag=c1_techgun] run ride @s mount @e[tag=c1_tech,limit=1]",
+    "team join ln_red @e[tag=c1_techgun]",
+    DRESS_LATER,
+    "scoreboard players set #c1tp ln 1",
+    "scoreboard players set #c1tpt ln 0",
+    "scoreboard players set #mort ln 5",
+    "scoreboard players set #mt ln 0",
+])
+drive = []
+for i, (x, y, z) in enumerate(TRUCK_PATH[1:], start=1):
+    drive.append(f"execute if score #c1tp ln matches {i} as @e[tag=c1_tech] at @s facing {x} {y + 0.2} {z} run tp @s ^ ^ ^0.2")   # 約 10 秒開到
+    drive.append(f"execute if score #c1tp ln matches {i} as @e[tag=c1_tech] at @s positioned {x} {y} {z} if entity @s[distance=..1.5] run scoreboard players add #c1tp ln 1")
+drive += ["scoreboard players add #c1tpt ln 1",
+          f"execute if score #c1tp ln matches {len(TRUCK_PATH)}.. run function {NS}/truck_stop",
+          f"execute if score #c1tpt ln matches 600.. run function {NS}/truck_stop"]
+fn("drive", drive)
+fn("truck_stop", [
+    "scoreboard players set #c1tp ln 0",
+    "execute as @e[tag=c1_techgun] run ride @s dismount",
+    f"execute as @e[tag=c1_techgun] run data merge entity @s {wp(RADARS['a'][0], 3, 64)}",
+    event("evt_truck_stop"),
+])
+
 for i, (r, (c4, bx, _)) in enumerate(RADARS.items()):
+    lock = [f"execute if score #gb ln matches 0 run title @a actionbar {jtext({'text': '守軍還在！先清空中央陣地才能裝 C4', 'color': '#E06050'})}",
+            f"execute if score #gb ln matches 0 run playsound minecraft:block.note_block.bass master @a {xyz(c4)} 1.5 0.6"] if r == "b" else []
+    ok = "if score #gb ln matches 1 " if r == "b" else ""
     fn(f"plant_{r}", [
         "data remove entity @s interaction",
-        f"execute if score #r{r} ln matches 0 run function {NS}/plant_{r}_go",
+        *lock,
+        f"execute if score #r{r} ln matches 0 {ok}run function {NS}/plant_{r}_go",
     ])
+    first = [event(f"evt_plant_{r}"), *squad(NEAREST[r], goal=(c4[0], c4[1], c4[2]), hunt=48)]
+    if r == "a":
+        first.append(f"function {NS}/truck")
+    fn(f"plant_{r}_first", [f"scoreboard players set #p{r} ln 1", *first])
     fn(f"plant_{r}_go", [
         f"scoreboard players set #r{r} ln 1",
-        f"scoreboard players set #f{r} ln 300",
+        f"scoreboard players set #f{r} ln {FUSE[r] * TPS}",
+        f"scoreboard players set #d{r} ln 0",
         f"kill @e[tag=c1_lbl{r}]",
         f"playsound minecraft:block.note_block.bit master @a {xyz(c4)} 2 1.6",
-        event(f"evt_plant_{r}"),
-        *squad(NEAREST[r], goal=(c4[0], c4[1], c4[2]), hunt=48),
+        f"execute if score #p{r} ln matches 1 run title @a actionbar {jtext({'text': NAMES[r] + '：C4 重新裝好了', 'color': '#F0A040'})}",
+        f"execute if score #p{r} ln matches 0 run function {NS}/plant_{r}_first",
+        f"function {NS}/sapper_{r}",
         f"summon block_display {c4[0] + 0.3} {c4[1] + 1} {c4[2] + 0.3} " + '{Tags:["ln","c1_c4vis_' + r + '"],block_state:{Name:"minecraft:tnt"},'
         "transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.4f,0.3f,0.4f]},brightness:{sky:15,block:15}}",
+    ])
+    # 拆彈兵：離 C4 最近的一名敵人（不含守軍、狙擊手），發光、不理會交戰直奔 C4
+    fn(f"sapper_{r}", [
+        f"execute positioned {xyz(c4)} as @e[tag=ln_enemy,tag=!c1_garb,tag=!c1_sniper,tag=!c1_sapper,sort=nearest,limit=1] run tag @s add c1_sapper_new",
+        f"execute as @e[tag=c1_sapper_new] run data merge entity @s {{ForgeData:{{ln_rush:1b,ln_hunt:0,ln_speed:1.5f,ln_wp:[I;{c4[0]},{c4[1]},{c4[2]}],ln_wpr:1}}}}",
+        "effect give @e[tag=c1_sapper_new] glowing infinite 0 true",
+        "tag @e[tag=c1_sapper_new] add c1_sapper",
+        "tag @e[tag=c1_sapper_new] remove c1_sapper_new",
     ])
     fn(f"fuse_{r}", [
         f"scoreboard players remove #f{r} ln 1",
@@ -684,11 +800,37 @@ for i, (r, (c4, bx, _)) in enumerate(RADARS.items()):
         "scoreboard players operation #fs ln /= #c20 ln",
         f"scoreboard players operation #fm ln = #f{r} ln",
         "scoreboard players operation #fm ln %= #c20 ln",
-        f"execute if score #fm ln matches 0 run playsound minecraft:block.note_block.bit master @a {xyz(c4)} 2 1.9",
-        f"execute if score #fm ln matches 0 positioned {xyz(c4)} run title @a[distance=..48] actionbar "
+        # 拆除判定：任何敵人在 C4 旁 2.5 格內連續 3 秒
+        f"execute positioned {xyz(c4)} if entity @e[tag=ln_enemy,distance=..2.5] run scoreboard players add #d{r} ln 1",
+        f"execute positioned {xyz(c4)} unless entity @e[tag=ln_enemy,distance=..2.5] run scoreboard players set #d{r} ln 0",
+        f"execute if score #d{r} ln matches 1 if score #dw ln matches 0 run function {NS}/defuse_warn",
+        f"execute if score #d{r} ln matches 1.. run particle minecraft:electric_spark {c4[0] + 0.5} {c4[1] + 1.2} {c4[2] + 0.5} 0.3 0.3 0.3 0.1 3 force @a",
+        f"execute if score #d{r} ln matches 1.. if score #fm ln matches 0 run playsound minecraft:block.note_block.bass master @a {xyz(c4)} 2 0.5",
+        f"execute if score #d{r} ln matches 1.. if score #fm ln matches 0 positioned {xyz(c4)} run title @a[distance=..64] actionbar "
+        + jtext({"text": f"⚠ 敵人正在拆除{NAMES[r]}的 C4！", "color": "#FF5050"}),
+        f"execute if score #d{r} ln matches 0 if score #fm ln matches 0 run playsound minecraft:block.note_block.bit master @a {xyz(c4)} 2 1.9",
+        f"execute if score #d{r} ln matches 0 if score #fm ln matches 0 positioned {xyz(c4)} run title @a[distance=..48] actionbar "
         + jtext([{"text": NAMES[r] + "  C4 引爆倒數 ", "color": "#F0A040"}, {"score": {"name": "#fs", "objective": "ln"}, "color": "white"}, {"text": " 秒", "color": "#F0A040"}]),
         f"particle minecraft:dust 1 0 0 1.2 {c4[0] + 0.5} {c4[1] + 1.2} {c4[2] + 0.5} 0.1 0.1 0.1 0 2 force @a",
+        # 拆彈兵被打掉了 → 每 8 秒再派一個
+        f"scoreboard players operation #fk ln = #f{r} ln",
+        "scoreboard players set #k ln 160",
+        "scoreboard players operation #fk ln %= #k ln",
+        f"execute if score #fk ln matches 0 unless entity @e[tag=c1_sapper] run function {NS}/sapper_{r}",
+        f"execute if score #d{r} ln matches {DEFUSE}.. run function {NS}/defuse_{r}",
         f"execute if score #f{r} ln matches ..0 run function {NS}/boom_{r}",
+    ])
+    fn(f"defuse_{r}", [
+        f"scoreboard players set #r{r} ln 0",
+        f"scoreboard players set #d{r} ln 0",
+        f"scoreboard players set #f{r} ln {FUSE[r] * TPS}",
+        f"kill @e[tag=c1_c4vis_{r}]",
+        f"function {NS}/unsap",
+        label(f"c1_lbl{r}", c4, NAMES[r] + "：重新安裝 C4（右鍵）", "#FF7050", dy=2.4),
+        f"particle minecraft:electric_spark {c4[0] + 0.5} {c4[1] + 1} {c4[2] + 0.5} 0.4 0.4 0.4 0.3 40 force @a",
+        f"playsound minecraft:block.beacon.deactivate master @a {xyz(c4)} 3 1.4",
+        f"title @a actionbar {jtext({'text': NAMES[r] + '的 C4 被拆掉了！回去重裝', 'color': '#FF5050'})}",
+        event("evt_defused"),
     ])
     x1, y1, z1, x2, y2, z2 = bx
     extra = []
@@ -698,6 +840,7 @@ for i, (r, (c4, bx, _)) in enumerate(RADARS.items()):
     fn(f"boom_{r}", [
         f"scoreboard players set #r{r} ln 2",
         f"kill @e[tag=c1_c4{r}]", f"kill @e[tag=c1_c4vis_{r}]", f"kill @e[tag=c1_lbl{r}]",
+        f"function {NS}/unsap",
         *boom(((x1 + x2) // 2, y1 + 4, (z1 + z2) // 2)),
         *boom(((x1 + x2) // 2, y2 - 3, (z1 + z2) // 2), big=False),
         f"fill {x1} {y1} {z1} {x2} {y2} {z2} air",
@@ -710,18 +853,19 @@ for i, (r, (c4, bx, _)) in enumerate(RADARS.items()):
         f"execute positioned {(x1 + x2) // 2} {y1} {(z1 + z2) // 2} run kill @e[tag=ln_enemy,distance=..6]",
         "lnhud tint @a 70FFE0B0 20 flash",
         "scoreboard players add #count ln 1",
+        f"function {NS}/alert",
         event(f"evt_boom_{r}"),
         f"execute if score #count ln matches 1 run {event('evt_count_1')}",
         f"execute if score #count ln matches 2 run {event('evt_count_2')}",
         f"execute if score #count ln matches 3 run {event('evt_count_3')}",
         *radar_wp(),
     ])
+fn("defuse_warn", ["scoreboard players set #dw ln 1", event("evt_defusing")])
 fn("fail", [
     "scoreboard players add #fail ln 1",
     event("evt_fail"),
     "kill @e[tag=ln_enemy]",
     f"scoreboard players set #tl ln {RETRY}",
-    *[f"execute if score #r{r} ln matches 1 run kill @e[tag=c1_c4vis_{r}]" for r in RADARS],
     f"function {NS}/arm",
     "scoreboard players set #dt ln 0",
 ])
@@ -819,7 +963,7 @@ fn("tick", [
     "scoreboard players add #t ln 1",
     *[f"execute if score #stage ln matches {i} run function {NS}/s{i}" for i in (1, 2, 3, 4, 5, 9)],
 ])
-# 雷達階段第一次進入時才設定 12 分鐘；失敗重來時不會再被蓋掉
+# 雷達階段第一次進入時才設定 9 分鐘；失敗重來時不會再被蓋掉
 files["to_s4"] = files["to_s4"].replace(
     "execute unless score #count ln matches 0.. run scoreboard players set #count ln 0",
     "execute unless score #count ln matches 0.. run scoreboard players set #count ln 0\n"
@@ -828,7 +972,7 @@ files["start"] = files["start"].replace("scoreboard players set #run ln 1",
                                         "scoreboard players set #run ln 1\nscoreboard players reset #count ln\nscoreboard players reset #tl ln\n"
                                         "scoreboard players set #fail ln 0\nscoreboard players set #endt ln 0\n"
                                         "scoreboard players reset #near_b ln\nscoreboard players reset #near_c ln\n"
-                                        "scoreboard players reset #ra ln\nscoreboard players reset #rb ln\nscoreboard players reset #rc ln")
+                                        "scoreboard players reset #ra ln\nscoreboard players reset #rb ln\nscoreboard players reset #rc ln\nscoreboard players set #dw ln 0")
 
 # ================================================================== 寫檔
 if OUT.exists():

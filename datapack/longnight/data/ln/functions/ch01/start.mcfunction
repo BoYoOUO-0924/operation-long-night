@@ -66,6 +66,7 @@ scoreboard players reset #near_c ln
 scoreboard players reset #ra ln
 scoreboard players reset #rb ln
 scoreboard players reset #rc ln
+scoreboard players set #dw ln 0
 scoreboard players set #stage ln 9
 scoreboard players set #t ln 0
 lnhud tint @a 00000000 30

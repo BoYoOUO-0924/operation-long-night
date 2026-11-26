@@ -15,7 +15,12 @@ execute if score #tl ln matches ..0 if score #count ln matches ..2 run function 
 execute store result score #alive ln if entity @e[tag=ln_enemy]
 function ln:ch01/director
 execute if score #near_b ln matches 0 positioned 22 127 1322 if entity @a[gamemode=adventure,distance=..30] run function ln:ch01/near_b
-execute if score #near_c ln matches 0 positioned 96 104 1462 if entity @a[gamemode=adventure,distance=..40] run function ln:ch01/near_c
+execute if score #gb ln matches 0 unless score #rb ln matches 2 unless entity @e[tag=c1_garb] run function ln:ch01/b_clear
+execute if score #near_c ln matches 0 if entity @e[tag=c1_sniper] positioned 96 104 1462 if entity @a[gamemode=adventure,distance=..40] run function ln:ch01/near_c
+execute if score #near_c ln matches 0..1 unless score #rc ln matches 2 unless entity @e[tag=c1_sniper] run function ln:ch01/sniper_dead
+execute if score #c1tp ln matches 1.. run function ln:ch01/drive
+execute if score #mort ln matches 1.. run function ln:ch05/ev/mortar_tick
+execute if score #mort ln matches ..0 if entity @e[tag=ln_mortar] run function ln:ch05/ev/mortar_tick
 execute as @e[tag=c1_c4a] if data entity @s interaction run function ln:ch01/plant_a
 execute as @e[tag=c1_c4b] if data entity @s interaction run function ln:ch01/plant_b
 execute as @e[tag=c1_c4c] if data entity @s interaction run function ln:ch01/plant_c

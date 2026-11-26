@@ -1,0 +1,2 @@
+# 由 tools/build_ch01.py 自動產生，請勿手動修改
+lnhud say @a 7FC8D8 105 "白鴉" 好槍法。上樓梯, 動作快。
