@@ -11,3 +11,4 @@ execute if score #stage ln matches 3 run function ln:ch01/to_s3
 execute if score #stage ln matches 4 run tp @a[gamemode=adventure] 49 110 1369
 execute if score #stage ln matches 4 if score #tl ln matches ..3600 run scoreboard players set #tl ln 3600
 execute if score #stage ln matches 4 run function ln:ch01/to_s4
+execute if score #stage ln matches 5 run function ln:ch01/retreat_fail

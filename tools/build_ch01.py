@@ -870,16 +870,34 @@ fn("fail", [
     "scoreboard players set #dt ln 0",
 ])
 
+# 全隊倒地：清敵人，從目前階段開頭重來（雷達階段倒數不重設，但至少留 3 分鐘）
+REFILL = [f"clear {P}", f"function {NS}/loadout", f"effect give {P} instant_health 1 9 true",
+          f"tellraw @a {jtext({'text': '[長夜] 補給已重新發放。', 'color': 'gray'})}"]
+
 # ---- 5 撤離：艦隊打擊 → 山體異變 → 守夜人 → 懸崖觀測站
 STRIKES = [(22, 1300), (30, 1330), (12, 1340), (40, 1290), (18, 1318), (36, 1350), (50, 1372), (8, 1310), (28, 1280), (60, 1400),
            (66, 1430), (98, 1450), (44, 1386), (14, 1296), (34, 1312)]
 OBS = A["observation_post"]
 CRACK = A["mountain_crack"]
+# 撤離：艦隊開火後倒數 100 秒（山體崩塌）；守夜人出聲後敵軍從後方反撲；落石、身後爆裂一路逼著往前
+RETREAT = 100 * TPS
+RETRY5 = 75 * TPS
+CHASE_ROUTES = ["gate_inside", "south_cape", "plateau_west", "shelf_south"]   # 都在觀測站南邊＝玩家身後
+RETRY_POS = (A["radar_b"][0], A["radar_b"][1], A["radar_b"][2] - 9)
 fn("to_s5", [
     *goto(5),
     "scoreboard players set #endt ln 0",
-    *bossbar("目標：撤到北邊的懸崖觀測站", "green"),
-    "bossbar set ln:obj max 1", "bossbar set ln:obj value 1",
+    f"scoreboard players set #tr ln {RETREAT}",
+    "scoreboard players set #ch ln 0", "scoreboard players set #crt ln 0", "scoreboard players set #rk ln 0",
+    "scoreboard players set #c30 ln 0",
+    "execute store result score #players ln if entity @a[gamemode=adventure]",
+    "execute if score #players ln matches ..0 run scoreboard players set #players ln 1",
+    "scoreboard players operation #maxc ln = #players ln",
+    "scoreboard players set #k ln 3",
+    "scoreboard players operation #maxc ln *= #k ln",
+    "scoreboard players add #maxc ln 4",
+    *bossbar("目標：撤到北邊的懸崖觀測站", "red"),
+    f"bossbar set ln:obj max {RETREAT}", f"bossbar set ln:obj value {RETREAT}",
     "lnhud music @a ch05_suspense 80",
 ])
 end5 = dialogue("strike")
@@ -899,9 +917,9 @@ s5 += [
     "scoreboard players operation #tm ln = #t ln",
     "scoreboard players set #k ln 30",
     "scoreboard players operation #tm ln %= #k ln",
-    "execute if score #t ln matches 300..900 if score #tm ln matches 0 as @a at @s run playsound minecraft:entity.warden.heartbeat master @s ~ ~-6 ~ 2 0.5",
-    "execute if score #t ln matches 340..900 if score #tm ln matches 15 as @a at @s run playsound minecraft:block.beacon.ambient master @s ~ ~ ~ 1.5 0.5",
-    "execute if score #t ln matches 330..900 as @a at @s run particle minecraft:ash ~ ~1 ~ 6 2 6 0 4 normal @s",
+    "execute if score #t ln matches 300.. if score #tm ln matches 0 as @a at @s run playsound minecraft:entity.warden.heartbeat master @s ~ ~-6 ~ 2 0.5",
+    "execute if score #t ln matches 340.. if score #tm ln matches 15 as @a at @s run playsound minecraft:block.beacon.ambient master @s ~ ~ ~ 1.5 0.5",
+    "execute if score #t ln matches 330.. as @a at @s run particle minecraft:ash ~ ~1 ~ 6 2 6 0 4 normal @s",
     f"execute if score #t ln matches 420 run summon block_display {CRACK[0]} {CRACK[1]} {CRACK[2]} "
     '{Tags:["ln","c1_glow"],brightness:{sky:15,block:15},block_state:{Name:"minecraft:light_blue_stained_glass"},Glowing:1b,glow_color_override:6737151,'
     "transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[-1f,-6f,-3f],scale:[2f,12f,6f]}}",
@@ -910,13 +928,105 @@ s5 += [
     "execute if score #t ln matches 450 run kill @e[tag=c1_glow]",
     "execute if score #t ln matches 600 as @a at @s run playsound lnai:sfx.radio_off master @s ~ ~ ~ 1 0.8",
     "execute if score #t ln matches 735 as @a at @s run playsound lnai:sfx.radio_on master @s ~ ~ ~ 1 0.7",
+    # 倒數（艦隊開火 6 秒後開始）
+    "execute if score #t ln matches 120.. run function " + NS + "/retreat_clock",
+    # 敵軍反撲（守夜人出聲後）、落石（震動開始後）、身後爆裂（30 秒後）
+    "execute store result score #alive ln if entity @e[tag=ln_enemy]",
+    f"execute if score #t ln matches 800.. run function {NS}/chase",
+    "execute if score #t ln matches 300.. run scoreboard players add #rk ln 1",
+    f"execute if score #rk ln matches 60.. run function {NS}/rock_spawn",
+    f"execute if entity @e[tag=c1_rockm] run function {NS}/rock_tick",
+    "scoreboard players operation #tm ln = #t ln",
+    "scoreboard players set #k ln 120",
+    "scoreboard players operation #tm ln %= #k ln",
+    f"execute if score #t ln matches 600.. if score #tm ln matches 0 as {P} at @s positioned ^ ^ ^-10 run function {NS}/behind_fx",
     # 抵達觀測站（台詞播完後才結束）
     f"execute if score #t ln matches {end5}.. positioned {xyz(OBS)} if entity {P.replace(']', ',distance=..7]')} run function {NS}/arrive",
 ]
+retreat_json = jtext([{"text": "山體崩塌倒數  ", "color": "red"}, {"score": {"name": "#mm", "objective": "ln"}, "color": "white"},
+                      {"text": ":", "color": "white"}, {"score": {"name": "#ss", "objective": "ln"}, "color": "white"},
+                      {"text": "　撤到北邊觀測站", "color": "red"}])
+retreat_json0 = jtext([{"text": "山體崩塌倒數  ", "color": "red"}, {"score": {"name": "#mm", "objective": "ln"}, "color": "white"},
+                       {"text": ":0", "color": "white"}, {"score": {"name": "#ss", "objective": "ln"}, "color": "white"},
+                       {"text": "　撤到北邊觀測站", "color": "red"}])
+fn("retreat_clock", [
+    "scoreboard players remove #tr ln 1",
+    "execute store result bossbar ln:obj value run scoreboard players get #tr ln",
+    "scoreboard players operation #ss ln = #tr ln",
+    "scoreboard players operation #ss ln /= #c20 ln",
+    "scoreboard players operation #mm ln = #ss ln",
+    "scoreboard players set #k ln 60",
+    "scoreboard players operation #mm ln /= #k ln",
+    "scoreboard players operation #ss ln %= #k ln",
+    f"execute if score #ss ln matches 10.. run bossbar set ln:obj name {retreat_json}",
+    f"execute if score #ss ln matches ..9 run bossbar set ln:obj name {retreat_json0}",
+    f"execute if score #c30 ln matches 0 if score #tr ln matches ..{30 * TPS} run function {NS}/collapse_30",
+    f"execute if score #tr ln matches ..0 run function {NS}/retreat_fail",
+])
+fn("collapse_30", ["scoreboard players set #c30 ln 1", event("evt_collapse_30"), "lnhud tint @a 40FF6030 40 flash"])
+# 追兵：每 10 秒從身後的出生點輪流派一組，直接搜索最近的玩家
+chase = ["scoreboard players add #ch ln 1", "scoreboard players set #callout ln 1"]
+for i, r in enumerate(CHASE_ROUTES):
+    chase.append(f"execute if score #ch ln matches 200.. if score #alive ln < #maxc ln if score #crt ln matches {i} run function {NS}/sq/{r}")
+chase += [
+    "execute as @e[tag=ln_fresh] run data merge entity @s {ForgeData:{ln_hunt:96}}",
+    "tag @e[tag=ln_fresh] remove ln_fresh",
+    "execute if score #ch ln matches 200.. run scoreboard players add #crt ln 1",
+    f"execute if score #crt ln matches {len(CHASE_ROUTES)}.. run scoreboard players set #crt ln 0",
+    "execute if score #ch ln matches 200.. run scoreboard players set #ch ln 0",
+]
+fn("chase", chase)
+# 落石：隨機玩家附近 7 格內先出現警示圈，1.5 秒後一塊岩石從 14 格高砸下（不會留下方塊）
+ROCK = ('{Tags:["ln","c1_rock"],brightness:{sky:9,block:9},view_range:3f,block_state:{Name:"minecraft:cobbled_deepslate"},'
+        "transformation:{left_rotation:[0.2f,0.3f,0.1f,0.93f],right_rotation:[0f,0f,0f,1f],translation:[-0.8f,0f,-0.8f],scale:[1.6f,1.4f,1.6f]}}")
+fn("rock_spawn", [
+    "scoreboard players set #rk ln 0",
+    f"execute as @r[gamemode=adventure] at @s run summon marker ~ ~ ~ {{Tags:[\"ln\",\"c1_rockm\",\"c1_rnew\"]}}",
+    "execute as @e[tag=c1_rnew] at @s run spreadplayers ~ ~ 0 7 false @s",
+    "scoreboard players set @e[tag=c1_rnew] ln_age 0",
+    f"execute as @e[tag=c1_rnew] at @s run summon block_display ~ ~14 ~ {ROCK}",
+    "tag @e[tag=c1_rnew] remove c1_rnew",
+])
+fn("rock_tick", [
+    "scoreboard players add @e[tag=c1_rockm] ln_age 1",
+    "execute as @e[tag=c1_rockm,scores={ln_age=..29}] at @s run particle minecraft:dust 0.9 0.5 0.1 1.5 ~ ~0.1 ~ 1 0 1 0 4 force @a",
+    "execute as @e[tag=c1_rock] at @s run tp @s ~ ~-0.5 ~",
+    "execute as @e[tag=c1_rockm,scores={ln_age=1}] at @s run playsound minecraft:block.gravel.break master @a ~ ~10 ~ 2 0.5",
+    "execute as @e[tag=c1_rockm,scores={ln_age=28..}] at @s run kill @e[tag=c1_rock,distance=..3,sort=nearest,limit=1]",
+    "execute as @e[tag=c1_rockm,scores={ln_age=28..}] at @s run particle minecraft:block cobbled_deepslate ~ ~0.5 ~ 0.8 0.4 0.8 0 60 force @a",
+    "execute as @e[tag=c1_rockm,scores={ln_age=28..}] at @s run particle minecraft:explosion ~ ~0.5 ~ 0.5 0.2 0.5 0 2 force @a",
+    "execute as @e[tag=c1_rockm,scores={ln_age=28..}] at @s run playsound minecraft:entity.generic.explode master @a ~ ~ ~ 2 0.6",
+    "execute as @e[tag=c1_rockm,scores={ln_age=28..}] at @s as @a[gamemode=adventure,distance=..2.5] run damage @s 5 minecraft:falling_block",
+    "kill @e[tag=c1_rockm,scores={ln_age=28..}]",
+])
+fn("behind_fx", [
+    "particle minecraft:explosion_emitter ~ ~1 ~ 1 1 1 0 1 force @a",
+    "particle minecraft:block cobbled_deepslate ~ ~1 ~ 2 1 2 0 80 force @a",
+    "particle minecraft:large_smoke ~ ~1 ~ 2 2 2 0.05 30 force @a",
+    "playsound lnai:sfx.boom master @a ~ ~ ~ 4 0.7",
+    "lnhud tint @s 40FFD0A0 10 flash",
+])
+# 失敗（倒數歸零或全隊倒地）：回到中央砲台，倒數 75 秒重來；不重播艦隊打擊和對白
+fn("retreat_fail", [
+    "kill @e[tag=ln_enemy]", "kill @e[tag=c1_rock]", "kill @e[tag=c1_rockm]",
+    "lnhud tint @a C0FFFFFF 30 flash",
+    "execute as @a at @s run playsound lnai:sfx.boom master @s ~ ~ ~ 2 0.5",
+    *REFILL,
+    f"tp {P} {xyz(RETRY_POS)}",
+    f"tp @e[tag=ln_ally] {xyz(RETRY_POS)}",
+    *goto(5),
+    f"scoreboard players set #t ln {end5 + 20}",
+    f"scoreboard players set #tr ln {RETRY5}",
+    f"bossbar set ln:obj max {RETRY5}",
+    "scoreboard players set #ch ln 150", "scoreboard players set #rk ln 0", "scoreboard players set #c30 ln 0",
+    f"lnhud waypoint @a {xyz(OBS)}",
+    event("evt_retreat_fail"),
+])
 fn("s5", s5)
 fn("strike_fx", [*boom(("~", "~1", "~")), "particle minecraft:flash ~ ~2 ~ 0 0 0 0 1 force @a",
                  "execute as @a[distance=..40] run lnhud tint @s 50FFD0A0 14 flash"])
-fn("arrive", [*goto(6), event("arrive"), f"schedule function {NS}/outro 50t replace"])
+fn("arrive", [*goto(6), "kill @e[tag=ln_enemy]", "kill @e[tag=c1_rock]", "kill @e[tag=c1_rockm]",
+               "bossbar set ln:obj visible false", event("arrive"), f"schedule function {NS}/outro 50t replace"])
 fn("outro", ["lnhud cutscene @a ln:ch01_outro"])
 fn("outro_end", [
     "lnhud tint @a FF000000 0",                  # 過場淡出到黑，這裡接住，回大廳時 enter_one 再拿掉
@@ -945,9 +1055,7 @@ fn("to_lobby", [
     "lnhud music @a stop 50",
     "schedule function ln:lobby/enter 50t replace",
 ])
-# 全隊倒地：清敵人，從目前階段開頭重來（雷達階段倒數不重設，但至少留 3 分鐘）
-REFILL = [f"clear {P}", f"function {NS}/loadout", f"effect give {P} instant_health 1 9 true",
-          f"tellraw @a {jtext({'text': '[長夜] 補給已重新發放。', 'color': 'gray'})}"]
+# 全隊倒地：清敵人，從目前階段開頭重來（雷達階段倒數不重設，但至少留 3 分鐘；撤離段倒數 75 秒重來）
 fn("wipe", [
     "kill @e[tag=ln_enemy]",
     *REFILL,
@@ -958,6 +1066,7 @@ fn("wipe", [
     f"execute if score #stage ln matches 4 run tp {P} {PANEL[0]} {PANEL[1] - 1} {PANEL[2] - 4}",
     f"execute if score #stage ln matches 4 if score #tl ln matches ..{3 * 60 * TPS} run scoreboard players set #tl ln {3 * 60 * TPS}",
     f"execute if score #stage ln matches 4 run function {NS}/to_s4",
+    f"execute if score #stage ln matches 5 run function {NS}/retreat_fail",
 ])
 fn("tick", [
     "scoreboard players add #t ln 1",

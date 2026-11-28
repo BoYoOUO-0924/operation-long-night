@@ -269,6 +269,24 @@
    }
   ]
  },
+ "voice.0abc351972fd": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "lnai:voice/0abc351972fd",
+    "stream": false
+   }
+  ]
+ },
+ "voice.0abc351972fd.radio": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "lnai:voice/0abc351972fd.radio",
+    "stream": false
+   }
+  ]
+ },
  "voice.0c3a3c929ac0": {
   "category": "voice",
   "sounds": [
@@ -1925,6 +1943,24 @@
    }
   ]
  },
+ "voice.8f6fcae533fa": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "lnai:voice/8f6fcae533fa",
+    "stream": false
+   }
+  ]
+ },
+ "voice.8f6fcae533fa.radio": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "lnai:voice/8f6fcae533fa.radio",
+    "stream": false
+   }
+  ]
+ },
  "voice.9185aa6b5be9": {
   "category": "voice",
   "sounds": [
@@ -2677,6 +2713,24 @@
   "sounds": [
    {
     "name": "lnai:voice/e3be5803a40d.radio",
+    "stream": false
+   }
+  ]
+ },
+ "voice.e4be2ae561d5": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "lnai:voice/e4be2ae561d5",
+    "stream": false
+   }
+  ]
+ },
+ "voice.e4be2ae561d5.radio": {
+  "category": "voice",
+  "sounds": [
+   {
+    "name": "lnai:voice/e4be2ae561d5.radio",
     "stream": false
    }
   ]

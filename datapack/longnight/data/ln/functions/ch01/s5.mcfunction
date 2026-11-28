@@ -33,13 +33,23 @@ execute if score #t ln matches 120 run lnhud waypoint @a 22 111 1266
 scoreboard players operation #tm ln = #t ln
 scoreboard players set #k ln 30
 scoreboard players operation #tm ln %= #k ln
-execute if score #t ln matches 300..900 if score #tm ln matches 0 as @a at @s run playsound minecraft:entity.warden.heartbeat master @s ~ ~-6 ~ 2 0.5
-execute if score #t ln matches 340..900 if score #tm ln matches 15 as @a at @s run playsound minecraft:block.beacon.ambient master @s ~ ~ ~ 1.5 0.5
-execute if score #t ln matches 330..900 as @a at @s run particle minecraft:ash ~ ~1 ~ 6 2 6 0 4 normal @s
+execute if score #t ln matches 300.. if score #tm ln matches 0 as @a at @s run playsound minecraft:entity.warden.heartbeat master @s ~ ~-6 ~ 2 0.5
+execute if score #t ln matches 340.. if score #tm ln matches 15 as @a at @s run playsound minecraft:block.beacon.ambient master @s ~ ~ ~ 1.5 0.5
+execute if score #t ln matches 330.. as @a at @s run particle minecraft:ash ~ ~1 ~ 6 2 6 0 4 normal @s
 execute if score #t ln matches 420 run summon block_display 4 150 1430 {Tags:["ln","c1_glow"],brightness:{sky:15,block:15},block_state:{Name:"minecraft:light_blue_stained_glass"},Glowing:1b,glow_color_override:6737151,transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[-1f,-6f,-3f],scale:[2f,12f,6f]}}
 execute if score #t ln matches 420 run particle minecraft:electric_spark 4 150 1430 2 6 3 0.4 200 force @a
 execute if score #t ln matches 420 run lnhud tint @a 8060C0FF 30 flash
 execute if score #t ln matches 450 run kill @e[tag=c1_glow]
 execute if score #t ln matches 600 as @a at @s run playsound lnai:sfx.radio_off master @s ~ ~ ~ 1 0.8
 execute if score #t ln matches 735 as @a at @s run playsound lnai:sfx.radio_on master @s ~ ~ ~ 1 0.7
-execute if score #t ln matches 1320.. positioned 22 111 1266 if entity @a[gamemode=adventure,distance=..7] run function ln:ch01/arrive
+execute if score #t ln matches 120.. run function ln:ch01/retreat_clock
+execute store result score #alive ln if entity @e[tag=ln_enemy]
+execute if score #t ln matches 800.. run function ln:ch01/chase
+execute if score #t ln matches 300.. run scoreboard players add #rk ln 1
+execute if score #rk ln matches 60.. run function ln:ch01/rock_spawn
+execute if entity @e[tag=c1_rockm] run function ln:ch01/rock_tick
+scoreboard players operation #tm ln = #t ln
+scoreboard players set #k ln 120
+scoreboard players operation #tm ln %= #k ln
+execute if score #t ln matches 600.. if score #tm ln matches 0 as @a[gamemode=adventure] at @s positioned ^ ^ ^-10 run function ln:ch01/behind_fx
+execute if score #t ln matches 1440.. positioned 22 111 1266 if entity @a[gamemode=adventure,distance=..7] run function ln:ch01/arrive
