@@ -10,9 +10,9 @@ scoreboard players set #c30 ln 0
 execute store result score #players ln if entity @a[gamemode=adventure]
 execute if score #players ln matches ..0 run scoreboard players set #players ln 1
 scoreboard players operation #maxc ln = #players ln
-scoreboard players set #k ln 3
+scoreboard players set #k ln 2
 scoreboard players operation #maxc ln *= #k ln
-scoreboard players add #maxc ln 4
+scoreboard players add #maxc ln 3
 bossbar set ln:obj name {"text": "目標：撤到北邊的懸崖觀測站", "font": "lnai:ui"}
 bossbar set ln:obj color red
 bossbar set ln:obj max 2000

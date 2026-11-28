@@ -893,9 +893,9 @@ fn("to_s5", [
     "execute store result score #players ln if entity @a[gamemode=adventure]",
     "execute if score #players ln matches ..0 run scoreboard players set #players ln 1",
     "scoreboard players operation #maxc ln = #players ln",
-    "scoreboard players set #k ln 3",
+    "scoreboard players set #k ln 2",
     "scoreboard players operation #maxc ln *= #k ln",
-    "scoreboard players add #maxc ln 4",
+    "scoreboard players add #maxc ln 3",   # 追兵上限：人數×2＋3（單人 5）
     *bossbar("目標：撤到北邊的懸崖觀測站", "red"),
     f"bossbar set ln:obj max {RETREAT}", f"bossbar set ln:obj value {RETREAT}",
     "lnhud music @a ch05_suspense 80",

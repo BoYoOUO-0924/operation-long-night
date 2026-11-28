@@ -261,7 +261,9 @@ public final class Hud {
         var m = java.util.regex.Pattern.compile("[0-9]+").matcher(bossName.getString());
         int[] n = {-1, -1};
         for (int i = 0; i < 2 && m.find(); i++) n[i] = Integer.parseInt(m.group());
-        String s = n[1] >= 0 ? "敵軍剩餘兵力 " + pad3(n[0]) + "   |   場上 " + String.format("%02d", n[1]) : norm(bossName.getString()).trim();
+        // 只有第五章的「敵軍剩餘兵力：N　場上：M」改寫成固定格式；其他（例如倒數 1:23）照原文顯示
+        boolean count = bossName.getString().contains("剩餘兵力") && n[1] >= 0;
+        String s = count ? "敵軍剩餘兵力 " + pad3(n[0]) + "   |   場上 " + String.format("%02d", n[1]) : norm(bossName.getString()).trim();
         int x = w - 10 - width(s);
         diamond(g, x - 9, 13, 3, 0x40FF3B30);   // 微光
         diamond(g, x - 9, 13, 2, 0xFFE0403A);
