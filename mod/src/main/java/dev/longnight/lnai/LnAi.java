@@ -54,6 +54,7 @@ public class LnAi {
         MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.HIGHEST, Downed::onDeath);
         MinecraftForge.EVENT_BUS.addListener(Downed::onAttack);
         MinecraftForge.EVENT_BUS.addListener(Downed::onTick);
+        MinecraftForge.EVENT_BUS.addListener(Scope::onTick);
         DamageTuning.init();
         MinecraftForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) HudCommand.resend(p);

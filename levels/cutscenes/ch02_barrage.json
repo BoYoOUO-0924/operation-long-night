@@ -1,0 +1,139 @@
+{
+ "_說明": "第二章過場（由 tools/make_ch02_cuts.py 產生，請改腳本）",
+ "letterbox": 0.11,
+ "fade_in": 10,
+ "fade_out": 0,
+ "protect": true,
+ "freeze": [
+  "ln_ally"
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "pos": [
+    21.5,
+    116.7,
+    1267.5
+   ],
+   "look_at": [
+    -11.5,
+    167,
+    1432.5
+   ],
+   "fov": 30,
+   "handheld": 0.3
+  },
+  {
+   "t": 50,
+   "pos": [
+    21.5,
+    116.7,
+    1267.5
+   ],
+   "look_at": [
+    -11.5,
+    167,
+    1432.5
+   ],
+   "fov": 24
+  },
+  {
+   "t": 50,
+   "pos": [
+    27,
+    117,
+    1266
+   ],
+   "look_at": [
+    175,
+    66,
+    1390
+   ],
+   "cut": true,
+   "fov": 48,
+   "handheld": 0.4
+  },
+  {
+   "t": 340,
+   "pos": [
+    30,
+    118,
+    1268
+   ],
+   "look_at": [
+    178,
+    64,
+    1450
+   ],
+   "fov": 40
+  },
+  {
+   "t": 370,
+   "pos": "player",
+   "fov": "player"
+  }
+ ],
+ "shakes": [
+  {
+   "at": 300,
+   "dur": 30,
+   "amp": 0.6
+  }
+ ],
+ "subtitles": [
+  {
+   "at": 10,
+   "dur": 70,
+   "who": "狐狸",
+   "color": "#55FF55",
+   "text": "鏡頭關起來了……它不用瞄了，它在連射！"
+  },
+  {
+   "at": 90,
+   "dur": 60,
+   "who": "海神",
+   "color": "#00AAAA",
+   "text": "（無線電）獵犬，夠了。快走。"
+  },
+  {
+   "at": 160,
+   "dur": 100,
+   "who": "海神",
+   "color": "#00AAAA",
+   "text": "（無線電）我把巨砲的資料和指揮部的最後命令，用這個頻率發給你們了。記住它。"
+  },
+  {
+   "at": 264,
+   "dur": 40,
+   "who": "狐狸",
+   "color": "#55FF55",
+   "text": "收到了。"
+  },
+  {
+   "at": 312,
+   "dur": 50,
+   "who": "戰車",
+   "color": "#FFAA00",
+   "text": "……海神？海神！"
+  },
+  {
+   "at": 348,
+   "dur": 40,
+   "who": "白鴉",
+   "color": "#55FFFF",
+   "text": "他走了。"
+  }
+ ],
+ "moves": [],
+ "commands": [
+  {
+   "at": 300,
+   "run": "execute as @a at @s run playsound lnai:sfx.radio_off master @s ~ ~ ~ 1 0.5"
+  },
+  {
+   "at": 368,
+   "run": "function ln:ch02/to_s6"
+  }
+ ],
+ "titles": []
+}

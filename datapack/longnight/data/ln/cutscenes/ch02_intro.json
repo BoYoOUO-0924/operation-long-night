@@ -1,0 +1,581 @@
+{
+ "letterbox": 0.11,
+ "fade_in": 20,
+ "fade_out": 0,
+ "protect": true,
+ "freeze": [
+  "ln_ally"
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "pos": [
+    26.5,
+    113.2,
+    1266.5
+   ],
+   "look_at": [
+    172,
+    66,
+    1380
+   ],
+   "fov": 58,
+   "handheld": 0.4
+  },
+  {
+   "t": 160,
+   "pos": [
+    34,
+    116,
+    1268
+   ],
+   "look_at": [
+    172,
+    66,
+    1380
+   ],
+   "fov": 50
+  },
+  {
+   "t": 160,
+   "pos": [
+    31,
+    120,
+    1271
+   ],
+   "look_at": [
+    20,
+    124,
+    1320
+   ],
+   "cut": true,
+   "fov": 60,
+   "handheld": 0.5
+  },
+  {
+   "t": 300,
+   "pos": [
+    29,
+    118,
+    1274
+   ],
+   "look_at": [
+    20,
+    124,
+    1320
+   ],
+   "fov": 56
+  },
+  {
+   "t": 300,
+   "pos": [
+    23.5,
+    112.7,
+    1267.8
+   ],
+   "look_at": [
+    21.2,
+    111.9,
+    1264.8
+   ],
+   "cut": true,
+   "fov": 62,
+   "handheld": 0.6
+  },
+  {
+   "t": 420,
+   "pos": [
+    23.0,
+    112.6,
+    1267.2
+   ],
+   "look_at": [
+    21.2,
+    111.9,
+    1264.8
+   ],
+   "fov": 56
+  },
+  {
+   "t": 480,
+   "pos": "player",
+   "fov": "player"
+  }
+ ],
+ "shakes": [
+  {
+   "at": 180,
+   "dur": 20,
+   "amp": 0.4
+  }
+ ],
+ "subtitles": [
+  {
+   "at": 20,
+   "dur": 80,
+   "who": "海神",
+   "color": "#00AAAA",
+   "text": "（無線電）……獵犬, 座標……我需要……"
+  },
+  {
+   "at": 190,
+   "dur": 72,
+   "who": "狐狸",
+   "color": "#55FF55",
+   "text": "……斷了。有線線路也是死的。"
+  },
+  {
+   "at": 270,
+   "dur": 80,
+   "who": "狐狸",
+   "color": "#55FF55",
+   "text": "不是壞掉, 是被人切斷的。斷口在崖下。"
+  },
+  {
+   "at": 370,
+   "dur": 60,
+   "who": "白鴉",
+   "color": "#55FFFF",
+   "text": "那就把它接回來。"
+  }
+ ],
+ "moves": [],
+ "commands": [
+  {
+   "at": 0,
+   "run": "tp @a[gamemode=adventure] 22.5 111 1268.5 180 0"
+  },
+  {
+   "at": 0,
+   "run": "tp @e[tag=ln_tank] 23.4 111 1264.6 -135 10"
+  },
+  {
+   "at": 0,
+   "run": "tp @e[tag=ln_fox] 21.2 111 1264.8 -110 20"
+  },
+  {
+   "at": 0,
+   "run": "tp @e[tag=ln_baiya] 24.3 111 1267.3 -90 0"
+  },
+  {
+   "at": 0,
+   "run": "lnhud anim @e[tag=ln_fox] wrist_tap"
+  },
+  {
+   "at": 0,
+   "run": "particle minecraft:campfire_signal_smoke 22 128 1300 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 0,
+   "run": "particle minecraft:flame 22 128 1300 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 0,
+   "run": "particle minecraft:campfire_signal_smoke 12 123 1340 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 0,
+   "run": "particle minecraft:flame 12 123 1340 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 0,
+   "run": "particle minecraft:campfire_signal_smoke 18 127 1318 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 0,
+   "run": "particle minecraft:flame 18 127 1318 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 0,
+   "run": "particle minecraft:campfire_signal_smoke 50 109 1372 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 0,
+   "run": "particle minecraft:flame 50 109 1372 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 6,
+   "run": "execute as @a at @s run playsound lnai:sfx.radio_on master @s ~ ~ ~ 1 0.7"
+  },
+  {
+   "at": 40,
+   "run": "particle minecraft:campfire_signal_smoke 22 128 1300 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 40,
+   "run": "particle minecraft:flame 22 128 1300 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 40,
+   "run": "particle minecraft:campfire_signal_smoke 12 123 1340 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 40,
+   "run": "particle minecraft:flame 12 123 1340 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 40,
+   "run": "particle minecraft:campfire_signal_smoke 18 127 1318 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 40,
+   "run": "particle minecraft:flame 18 127 1318 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 40,
+   "run": "particle minecraft:campfire_signal_smoke 50 109 1372 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 40,
+   "run": "particle minecraft:flame 50 109 1372 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 80,
+   "run": "particle minecraft:campfire_signal_smoke 22 128 1300 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 80,
+   "run": "particle minecraft:flame 22 128 1300 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 80,
+   "run": "particle minecraft:campfire_signal_smoke 12 123 1340 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 80,
+   "run": "particle minecraft:flame 12 123 1340 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 80,
+   "run": "particle minecraft:campfire_signal_smoke 18 127 1318 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 80,
+   "run": "particle minecraft:flame 18 127 1318 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 80,
+   "run": "particle minecraft:campfire_signal_smoke 50 109 1372 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 80,
+   "run": "particle minecraft:flame 50 109 1372 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 100,
+   "run": "execute as @a at @s run playsound lnai:sfx.radio_off master @s ~ ~ ~ 1 0.6"
+  },
+  {
+   "at": 120,
+   "run": "particle minecraft:campfire_signal_smoke 22 128 1300 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 120,
+   "run": "particle minecraft:flame 22 128 1300 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 120,
+   "run": "particle minecraft:campfire_signal_smoke 12 123 1340 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 120,
+   "run": "particle minecraft:flame 12 123 1340 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 120,
+   "run": "particle minecraft:campfire_signal_smoke 18 127 1318 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 120,
+   "run": "particle minecraft:flame 18 127 1318 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 120,
+   "run": "particle minecraft:campfire_signal_smoke 50 109 1372 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 120,
+   "run": "particle minecraft:flame 50 109 1372 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 160,
+   "run": "particle minecraft:campfire_signal_smoke 22 128 1300 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 160,
+   "run": "particle minecraft:flame 22 128 1300 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 160,
+   "run": "particle minecraft:campfire_signal_smoke 12 123 1340 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 160,
+   "run": "particle minecraft:flame 12 123 1340 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 160,
+   "run": "particle minecraft:campfire_signal_smoke 18 127 1318 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 160,
+   "run": "particle minecraft:flame 18 127 1318 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 160,
+   "run": "particle minecraft:campfire_signal_smoke 50 109 1372 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 160,
+   "run": "particle minecraft:flame 50 109 1372 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 180,
+   "run": "execute as @a at @s run playsound minecraft:entity.warden.heartbeat master @s ~ ~-6 ~ 2 0.5"
+  },
+  {
+   "at": 200,
+   "run": "particle minecraft:campfire_signal_smoke 22 128 1300 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 200,
+   "run": "particle minecraft:flame 22 128 1300 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 200,
+   "run": "particle minecraft:campfire_signal_smoke 12 123 1340 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 200,
+   "run": "particle minecraft:flame 12 123 1340 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 200,
+   "run": "particle minecraft:campfire_signal_smoke 18 127 1318 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 200,
+   "run": "particle minecraft:flame 18 127 1318 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 200,
+   "run": "particle minecraft:campfire_signal_smoke 50 109 1372 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 200,
+   "run": "particle minecraft:flame 50 109 1372 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 220,
+   "run": "execute as @a at @s run playsound minecraft:block.beacon.ambient master @s ~ ~ ~ 1.5 0.5"
+  },
+  {
+   "at": 240,
+   "run": "particle minecraft:campfire_signal_smoke 22 128 1300 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 240,
+   "run": "particle minecraft:flame 22 128 1300 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 240,
+   "run": "particle minecraft:campfire_signal_smoke 12 123 1340 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 240,
+   "run": "particle minecraft:flame 12 123 1340 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 240,
+   "run": "particle minecraft:campfire_signal_smoke 18 127 1318 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 240,
+   "run": "particle minecraft:flame 18 127 1318 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 240,
+   "run": "particle minecraft:campfire_signal_smoke 50 109 1372 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 240,
+   "run": "particle minecraft:flame 50 109 1372 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 280,
+   "run": "particle minecraft:campfire_signal_smoke 22 128 1300 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 280,
+   "run": "particle minecraft:flame 22 128 1300 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 280,
+   "run": "particle minecraft:campfire_signal_smoke 12 123 1340 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 280,
+   "run": "particle minecraft:flame 12 123 1340 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 280,
+   "run": "particle minecraft:campfire_signal_smoke 18 127 1318 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 280,
+   "run": "particle minecraft:flame 18 127 1318 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 280,
+   "run": "particle minecraft:campfire_signal_smoke 50 109 1372 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 280,
+   "run": "particle minecraft:flame 50 109 1372 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 320,
+   "run": "particle minecraft:campfire_signal_smoke 22 128 1300 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 320,
+   "run": "particle minecraft:flame 22 128 1300 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 320,
+   "run": "particle minecraft:campfire_signal_smoke 12 123 1340 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 320,
+   "run": "particle minecraft:flame 12 123 1340 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 320,
+   "run": "particle minecraft:campfire_signal_smoke 18 127 1318 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 320,
+   "run": "particle minecraft:flame 18 127 1318 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 320,
+   "run": "particle minecraft:campfire_signal_smoke 50 109 1372 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 320,
+   "run": "particle minecraft:flame 50 109 1372 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 360,
+   "run": "particle minecraft:campfire_signal_smoke 22 128 1300 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 360,
+   "run": "particle minecraft:flame 22 128 1300 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 360,
+   "run": "particle minecraft:campfire_signal_smoke 12 123 1340 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 360,
+   "run": "particle minecraft:flame 12 123 1340 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 360,
+   "run": "particle minecraft:campfire_signal_smoke 18 127 1318 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 360,
+   "run": "particle minecraft:flame 18 127 1318 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 360,
+   "run": "particle minecraft:campfire_signal_smoke 50 109 1372 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 360,
+   "run": "particle minecraft:flame 50 109 1372 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 400,
+   "run": "particle minecraft:campfire_signal_smoke 22 128 1300 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 400,
+   "run": "particle minecraft:flame 22 128 1300 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 400,
+   "run": "particle minecraft:campfire_signal_smoke 12 123 1340 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 400,
+   "run": "particle minecraft:flame 12 123 1340 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 400,
+   "run": "particle minecraft:campfire_signal_smoke 18 127 1318 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 400,
+   "run": "particle minecraft:flame 18 127 1318 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 400,
+   "run": "particle minecraft:campfire_signal_smoke 50 109 1372 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 400,
+   "run": "particle minecraft:flame 50 109 1372 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 440,
+   "run": "particle minecraft:campfire_signal_smoke 22 128 1300 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 440,
+   "run": "particle minecraft:flame 22 128 1300 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 440,
+   "run": "particle minecraft:campfire_signal_smoke 12 123 1340 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 440,
+   "run": "particle minecraft:flame 12 123 1340 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 440,
+   "run": "particle minecraft:campfire_signal_smoke 18 127 1318 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 440,
+   "run": "particle minecraft:flame 18 127 1318 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 440,
+   "run": "particle minecraft:campfire_signal_smoke 50 109 1372 1 0.5 1 0.02 4 force @a"
+  },
+  {
+   "at": 440,
+   "run": "particle minecraft:flame 50 109 1372 1.2 0.4 1.2 0.02 10 force @a"
+  },
+  {
+   "at": 476,
+   "run": "lnhud anim @e[tag=ln_fox] stop"
+  },
+  {
+   "at": 476,
+   "run": "function ln:ch02/begin"
+  }
+ ],
+ "titles": [
+  {
+   "at": 20,
+   "dur": 100,
+   "text": "第二章　海岸線的葬禮",
+   "sub": "懸崖觀測站"
+  }
+ ]
+}

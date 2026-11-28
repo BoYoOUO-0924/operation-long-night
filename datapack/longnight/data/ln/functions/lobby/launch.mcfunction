@@ -7,6 +7,7 @@ tag @a remove ln_jumped
 effect clear @a
 lnkit stash @a[gamemode=adventure]
 execute if score #chap ln matches 1 run function ln:ch01/start
+execute if score #chap ln matches 2 run function ln:ch02/start
 execute if score #chap ln matches 5 run function ln:ch05/start
 lnhud tint @a 00000000 30
 forceload remove -336 891 -268 962
