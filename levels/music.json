@@ -33,6 +33,42 @@
       "file": "ashot_danielyan-dark-sad-ambient-piano-113208.mp3",
       "license": "Pixabay Content License",
       "use": "第五章 戰後收尾（低落、悲傷）"
+    },
+    "ch01_drop": {
+      "title": "War Drum",
+      "author": "Stereo_Color",
+      "page": "https://pixabay.com/music/adventure-war-drum-484498/",
+      "file": "stereo_color-war-drum-484498.mp3",
+      "license": "Pixabay Content License",
+      "use": "第一章 開場過場、傘降（壯闊、大鼓）",
+      "note": "Pixabay 標示 Content ID Registered：上傳 YouTube 可能被認領，需要時到曲目頁取得授權證明"
+    },
+    "ch01_infil": {
+      "title": "Suspense Thriller",
+      "author": "AlexGrohl",
+      "page": "https://pixabay.com/music/ambient-suspense-thriller-552495/",
+      "file": "alexgrohl-suspense-thriller-552495.mp3",
+      "license": "Pixabay Content License",
+      "use": "第一章 搶灘、破解大門（壓低身子潛入的緊張感）",
+      "note": "Pixabay 標示 Content ID Registered：上傳 YouTube 可能被認領，需要時到曲目頁取得授權證明"
+    },
+    "ch01_battle": {
+      "title": "Battle-Engine_Forward-Assault",
+      "author": "SenorMusica81",
+      "page": "https://pixabay.com/music/adventure-battle-engine-forward-assault-541157/",
+      "file": "senormusica81-battle-engine_forward-assault-541157.mp3",
+      "license": "Pixabay Content License",
+      "use": "第一章 三座雷達戰鬥（快節奏、持續推進）",
+      "note": "Pixabay 標示 AI generated；長度 2:10，循環播放。實際檔名以下載為準"
+    },
+    "ch01_chase": {
+      "title": "Cinematic Chase",
+      "author": "Echobrainz",
+      "page": "https://pixabay.com/music/orchestral-cinematic-chase-612529/",
+      "file": "echobrainz-cinematic-chase-612529.mp3",
+      "license": "Pixabay Content License",
+      "use": "第一章 撤離追逐（急促、越來越強、帶點不祥）",
+      "note": "Pixabay 標示 Content ID Registered：上傳 YouTube 可能被認領，需要時到曲目頁取得授權證明。長度 2:19，撤離 100 秒內播得完。實際檔名以下載為準"
     }
   }
 }
