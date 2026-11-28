@@ -378,7 +378,7 @@ fn("start", [
     "lnhud cutscene @a ln:ch01_intro",
     "lnhud ambient @a stop 20",
 ])
-fn("stop", [f"function {NS}/cleanup", "gamemode creative @a", f"tellraw @a {jtext({'text': '[長夜] 已中止第一章。', 'color': 'red'})}"])
+fn("stop", [f"function {NS}/cleanup", "gamemode creative @a", "scoreboard players set #inch ln 0", f"tellraw @a {jtext({'text': '[長夜] 已中止第一章。', 'color': 'red'})}"])
 
 fn("jump", [
     *[f"setblock {d[0]} {d[1] - 1} {d[2]} air" for d in DROP],

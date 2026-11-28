@@ -1,6 +1,7 @@
 # 由 tools/build_level.py 自動產生，請勿手動修改
 scoreboard players set #stage ln 4
 scoreboard players set #t ln 0
+scoreboard players set #cp ln 0
 function ln:ch05/ammo
 give @a[gamemode=adventure] lnai:bandage 2
 give @a[gamemode=adventure] lnai:medkit 1

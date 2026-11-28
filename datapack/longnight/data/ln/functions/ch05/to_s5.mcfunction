@@ -22,5 +22,7 @@ scoreboard players set #evgen ln 0
 scoreboard players set #final ln 0
 scoreboard players set #tp ln 0
 scoreboard players set #mort ln 0
+scoreboard players set #mg ln 0
+scoreboard players set #cp ln 0
 execute store result bossbar ln:obj max run scoreboard players get #total ln
 bossbar set ln:obj color red

@@ -78,7 +78,7 @@ def say_line(who, text):
 
 
 OBJ_WP = {  # 對白段落 → 目標導航點（None = 清除）
-    "approach": "garage_door_outside", "arrival": "parts_button", "generator_fail": "generator_lever",
+    "approach": "garage_door_outside", "arrival": "parts_button", "got_parts": "fox_bench", "generator_fail": "generator_lever",
     "prepare": None, "final_assault": None, "generator_fixed": None,
 }
 
@@ -278,6 +278,7 @@ fn("dir/pulse", pulse)
 # ================================================================== 事件：發電機故障
 lever = xyz(A["generator_lever"])
 lx, ly, lz = A["generator_lever"]
+fn("lever_reset", [f"setblock {lever} lever[face=floor,facing=north,powered=false]"])
 fn("ev/gen_fail", [
     "scoreboard players set #evgen ln 1",
     "scoreboard players set #gent ln 0",
@@ -295,15 +296,25 @@ fn("ev/gen_tick", [
     "scoreboard players add #gent ln 1",
     f"particle minecraft:campfire_signal_smoke {lx} {ly + 1} {lz} 0.2 0.5 0.2 0.01 2 force @a",
     f"particle minecraft:electric_spark {lx + 0.5} {ly + 0.3} {lz + 0.5} 0.15 0.15 0.15 0.05 3 force @a",
-    f"execute if score #gent ln matches 1200.. run scoreboard players operation #gm ln = #gent ln",
-    f"execute if score #gent ln matches 1200.. run scoreboard players operation #gm ln %= #c100 ln",
-    "execute if score #gent ln matches 1200.. if score #gm ln matches 0 run effect give @a[gamemode=adventure] slowness 6 0 true",
+    # 寒冷逐段加重：30 秒畫面泛藍＋緩速 → 60 秒加挖掘疲勞 → 90 秒緩速 II＋每 5 秒扣 5% 血 → 120 秒每 5 秒扣 10%
+    "scoreboard players operation #gm ln = #gent ln",
+    "scoreboard players operation #gm ln %= #c100 ln",
+    "execute if score #gent ln matches 600 run lnhud tint @a 3070A8E0 100",
+    "execute if score #gent ln matches 600..1799 if score #gm ln matches 0 run effect give @a[gamemode=adventure] slowness 6 0 true",
     "execute if score #gent ln matches 1200.. if score #gm ln matches 0 run effect give @a[gamemode=adventure] mining_fatigue 6 0 true",
     f"execute if score #gent ln matches 1200 run {event_dialogue('generator_cold')}",
+    "execute if score #gent ln matches 1800 run lnhud tint @a 5070A8E0 60 pulse",
+    f"execute if score #gent ln matches 1800 run {event_dialogue('generator_freeze')}",
+    "execute if score #gent ln matches 1800.. if score #gm ln matches 0 run effect give @a[gamemode=adventure] slowness 6 1 true",
+    "execute if score #gent ln matches 1800..2399 if score #gm ln matches 0 as @a[gamemode=adventure] run damage @s 1 minecraft:freeze",
+    "execute if score #gent ln matches 2400.. if score #gm ln matches 0 as @a[gamemode=adventure] run damage @s 2 minecraft:freeze",
     f"execute if block {lever} lever[powered=true] run function ln:ch05/ev/gen_fixed",
 ])
 fn("ev/gen_fixed", [
     "scoreboard players set #evgen ln 2",
+    "execute unless score #cp ln matches 2.. run scoreboard players set #cp ln 1",
+    "function ln:ch05/cp_save",
+    "lnhud tint @a 00000000 40",
     "kill @e[tag=ln_genhint]",
     "effect clear @a slowness",
     "effect clear @a mining_fatigue",
@@ -317,11 +328,15 @@ PATH = [(x, surf(x, 962), 962) for x in range(164, 139, -4)]
 tech_spawn = PATH[0]
 fn("ev/final", [
     "scoreboard players set #final ln 1",
+    "scoreboard players set #cp ln 2",
+    "function ln:ch05/cp_save",
+    "scoreboard players operation #maxf ln = #max ln",
+    "scoreboard players add #maxf ln 4",
     event_dialogue("final_assault"),
     *force_route("east"),
     *force_route("north"),
     f'summon superbwarfare:sodayo_pick_up_hmg {tech_spawn[0]} {tech_spawn[1]} {tech_spawn[2]} {{Rotation:[90f,0f],Tags:["ln","ln_tech"]}}',
-    f'summon tacznpcs:npc {tech_spawn[0]} {tech_spawn[1] + 2} {tech_spawn[2]} {{template:"red_support",PersistenceRequired:1b,Tags:["ln","ln_enemy","ln_techgun","ln_dress"],ForgeData:{{ln_side:"red",ln_hunt:64}}}}',
+    f'summon tacznpcs:npc {tech_spawn[0]} {tech_spawn[1] + 2} {tech_spawn[2]} {{template:"red_support",PersistenceRequired:1b,Tags:["ln","ln_enemy","ln_techgun","ln_mggun","ln_dress"],ForgeData:{{ln_side:"red",ln_hunt:64}}}}',
     f'summon tacznpcs:npc {tech_spawn[0]} {tech_spawn[1] + 2} {tech_spawn[2]} {{template:"red_assault",PersistenceRequired:1b,Tags:["ln","ln_enemy","ln_techgun","ln_dress"],ForgeData:{{ln_side:"red",ln_hunt:64}}}}',
     "execute as @e[tag=ln_techgun] run ride @s mount @e[tag=ln_tech,limit=1]",
     "team join ln_red @e[tag=ln_techgun]",
@@ -342,10 +357,14 @@ drive += [
 fn("ev/drive", drive)
 fn("ev/tech_arrive", [
     "scoreboard players set #tp ln 0",
-    "execute as @e[tag=ln_techgun] run ride @s dismount",
-    f"execute as @e[tag=ln_techgun] run data merge entity @s {wp(ROUTES['east']['assault'], 3, 64)}",
-    *say_line("白鴉", "皮卡停了，槍手下車了！東邊車庫外！"),
+    # 步槍兵下車突擊；機槍手留在車上掃射、替迫擊砲報座標（發光，打倒他砲擊才停）
+    "execute as @e[tag=ln_techgun,tag=!ln_mggun] run ride @s dismount",
+    f"execute as @e[tag=ln_techgun,tag=!ln_mggun] run data merge entity @s {wp(ROUTES['east']['assault'], 3, 64)}",
+    "effect give @e[tag=ln_mggun] glowing infinite 0 true",
+    "scoreboard players set #mg ln 1",
+    event_dialogue("mg_spotter"),
 ])
+fn("ev/mg_down", ["scoreboard players set #mg ln 2", "scoreboard players set #mort ln 0", event_dialogue("mg_down")])
 
 fn("ev/mortar_tick", [
     "scoreboard players add #mt ln 1",
@@ -432,13 +451,17 @@ fn("start", [
     "lnhud ambient @a blizzard_loop 40",   # 暴風雪環境音（室內會自動變小聲）   # 配樂（levels/music.json）：開場到抵達氣象站
     "lnhud cutscene @a ln:ch05_intro",
 ])
-fn("stop", ["function ln:ch05/cleanup", "gamemode creative @a",
+fn("stop", ["function ln:ch05/cleanup", "gamemode creative @a", "scoreboard players set #inch ln 0",
             f"tellraw @a {jtext({'text': '[長夜] 已中止關卡。', 'color': 'red'})}"])
 # 全隊倒地／陣亡（lnai 模組呼叫 ln:wipe）：清掉敵人，從目前階段的開頭重來
 fn("wipe", ["kill @e[tag=ln_enemy]",
             f"clear {P}", "function ln:ch05/loadout", f"effect give {P} instant_health 1 9 true",   # 重來時補滿物資
             f"tellraw @a {jtext({'text': '[長夜] 補給已重新發放。', 'color': 'gray'})}",
-            *[f"execute if score #stage ln matches {i} run function ln:ch05/to_s{i}" for i in (2, 3, 4, 5, 7)]])
+            "kill @e[tag=ln_tech]", "kill @e[tag=ln_mortar]", "kill @e[tag=ln_genhint]",
+            "lnhud tint @a 00000000 20",
+            *[f"execute if score #stage ln matches {i} run function ln:ch05/to_s{i}" for i in (2, 3, 4, 7)],
+            "execute if score #stage ln matches 5 unless score #cp ln matches 1.. run function ln:ch05/to_s5",
+            "execute if score #stage ln matches 5 if score #cp ln matches 1.. run function ln:ch05/resume5"])
 
 # 1 上山（隊友跟著玩家走）
 dialogue("approach")
@@ -448,14 +471,16 @@ fn("s1", [
     "execute at @a run particle minecraft:snowflake ~ ~2 ~ 6 2 6 0.02 25 normal @a",
     f"execute positioned {xyz(A['garage_door_outside'])} if entity @a[gamemode=adventure,distance=..9] run function ln:ch05/to_s2",
 ])
+# 隊友各自走到位置（玩家看得到他們走進站裡）；30 秒後還沒到、或揭露開始時，才補一次傳送
+POSTS = [("ln_fox", "fox_bench"), ("ln_tank", "tank_radio"), ("ln_officer", "officer_radio"), ("ln_baiya", "baiya_tower")]
+fn("allies_walk", [f"execute as @e[tag={t}] run data merge entity @s {wp(A[a], 1, 0, ',ln_follow:0b')}" for t, a in POSTS])
+fn("allies_snap", [f"execute as @e[tag={t}] positioned {xyz(A[a])} unless entity @s[distance=..3] run tp @s {xyz(A[a])}" for t, a in POSTS]
+   + ["data merge entity @e[tag=ln_officer,limit=1] {NoAI:1b}"])
 fn("to_s2", [
     *goto(2),
-    "execute as @e[tag=ln_ally] run data merge entity @s {ForgeData:{ln_follow:0b}}",
-    f"tp @e[tag=ln_fox] {xyz(A['fox_bench'])}",
-    f"tp @e[tag=ln_tank] {xyz(A['tank_radio'])}",
-    f"tp @e[tag=ln_officer] {xyz(A['officer_radio'])}",
-    f"tp @e[tag=ln_baiya] {xyz(A['baiya_tower'])}",
-    "data merge entity @e[tag=ln_officer,limit=1] {NoAI:1b}",
+    "scoreboard players set #parts ln 0",
+    "data merge entity @e[tag=ln_officer,limit=1] {NoAI:0b}",
+    "function ln:ch05/allies_walk",
     f"spawnpoint @a {xyz(A['checkpoint'])}",
     "effect clear @a slowness",
     *bossbar("目標：在車庫找到零件箱"),
@@ -464,13 +489,25 @@ fn("to_s2", [
 dialogue("arrival")
 btn = xyz(A["parts_button"])
 fn("s2", [
-    "function ln:ch05/dlg/arrival",
-    f"execute if score #t ln matches 600.. run particle minecraft:happy_villager {btn} 0.3 0.3 0.3 0 2 force @a",
-    f"execute if score #t ln matches 40.. if block {btn} minecraft:stone_button[powered=true] run function ln:ch05/to_s3",
+    "execute if score #parts ln matches 0 run function ln:ch05/dlg/arrival",
+    "execute if score #t ln matches 600 run function ln:ch05/allies_snap",
+    f"execute if score #parts ln matches 0 if score #t ln matches 600.. run particle minecraft:happy_villager {btn} 0.3 0.3 0.3 0 2 force @a",
+    f"execute if score #parts ln matches 0 if score #t ln matches 40.. if block {btn} minecraft:stone_button[powered=true] run function ln:ch05/got_parts",
+    # 零件交給狐狸：玩家走進無線電室（狐狸的工作台 5 格內）才開始揭露
+    f"execute if score #parts ln matches 1 positioned {xyz(A['fox_bench'])} if entity @a[gamemode=adventure,distance=..5] run function ln:ch05/to_s3",
+])
+fn("got_parts", [
+    "scoreboard players set #parts ln 1",
+    f"playsound minecraft:item.armor.equip_iron master @a {btn} 1.5 1.2",
+    f"title @a actionbar {jtext({'text': '取得：掃描器備用零件', 'color': '#8CC08C'})}",
+    *bossbar("目標：把零件交給狐狸（西側無線電室）"),
+    event_dialogue("got_parts"),
 ])
 fn("to_s3", [
     "lnhud music @a ch05_suspense 80",
     *goto(3),
+    "function ln:ch05/allies_snap",
+    "lnhud waypoint @a clear",
     *bossbar("（劇情）狐狸正在修理掃描器"),
     f"execute positioned {xyz(A['fox_bench'])} run playsound lnai:sfx.scanner_ready master @a ~ ~ ~ 1 1",
 ])
@@ -484,7 +521,7 @@ fn("s3", [
 ])
 # 4 準備：隊友就防守位置
 fn("to_s4", [
-    *goto(4), "function ln:ch05/ammo", "give @a[gamemode=adventure] lnai:bandage 2", "give @a[gamemode=adventure] lnai:medkit 1", "give @a[gamemode=adventure] superbwarfare:hand_grenade 1", *bossbar("準備防守：敵軍即將抵達", "red"),
+    *goto(4), "scoreboard players set #cp ln 0", "function ln:ch05/ammo", "give @a[gamemode=adventure] lnai:bandage 2", "give @a[gamemode=adventure] lnai:medkit 1", "give @a[gamemode=adventure] superbwarfare:hand_grenade 1", *bossbar("準備防守：敵軍即將抵達", "red"),
     "bossbar set ln:obj max 400",
     "execute as @e[tag=ln_tank] run data merge entity @s {ForgeData:{ln_follow:1b,ln_hunt:40}}",
     "execute as @e[tag=ln_fox] run data merge entity @s {ForgeData:{ln_follow:1b,ln_hunt:40}}",
@@ -523,8 +560,28 @@ fn("to_s5", [
     "scoreboard players set #final ln 0",
     "scoreboard players set #tp ln 0",
     "scoreboard players set #mort ln 0",
+    "scoreboard players set #mg ln 0",
+    "scoreboard players set #cp ln 0",
     "execute store result bossbar ln:obj max run scoreboard players get #total ln",
     "bossbar set ln:obj color red",
+])
+# 檢查點：發電機修好（1）、主攻開始（2）。全隊陣亡時從最近的檢查點重來，保留當時的剩餘兵力
+fn("cp_save", ["scoreboard players operation #cpbud ln = #left ln", "scoreboard players set #cpmsg ln 1"])
+fn("resume5", [
+    "lnhud music @a ch05_battle 40",
+    *goto(5),
+    "kill @e[tag=ln_tech]", "kill @e[tag=ln_mortar]", "kill @e[tag=ln_genhint]",
+    "effect clear @a slowness", "effect clear @a mining_fatigue", "lnhud tint @a 00000000 20",
+    "scoreboard players operation #budget ln = #cpbud ln",
+    "scoreboard players set #evgen ln 2",
+    "scoreboard players set #final ln 0",          # 檢查點 2：兵力回到主攻觸發點，主攻會馬上重新開始
+    "scoreboard players set #tp ln 0",
+    "scoreboard players set #mort ln 0",
+    "scoreboard players set #mg ln 0",
+    "scoreboard players set #dt ln 300",
+    "scoreboard players set #pulse ln 0",
+    f"setblock {lever} lever[face=floor,facing=north,powered=true]",   # 檢查點都在發電機修好之後
+    f"tellraw @a {jtext({'text': '[長夜] 從檢查點重新開始。', 'color': 'gray'})}",
 ])
 name_json = jtext([{"text": "敵軍剩餘兵力：", "color": "red"}, {"score": {"name": "#left", "objective": "ln"}, "color": "white"},
                    {"text": "　場上：", "color": "red"}, {"score": {"name": "#alive", "objective": "ln"}, "color": "white"}])
@@ -540,14 +597,14 @@ fn("s5", [
     # 導演：每 15 秒派一組；場上少於 4 人時 6 秒就補
     "scoreboard players add #dt ln 1",
     "execute if score #final ln matches 0 if score #budget ln matches 7.. if score #dt ln matches 300.. if score #alive ln < #max ln run function ln:ch05/dir/spawn_next",
-    "execute if score #final ln matches 1 if score #budget ln matches 1.. if score #dt ln matches 300.. if score #alive ln < #max ln run function ln:ch05/dir/spawn_next",
+    "execute if score #final ln matches 1 if score #budget ln matches 1.. if score #dt ln matches 140.. if score #alive ln < #maxf ln run function ln:ch05/dir/spawn_next",
     "execute if score #budget ln matches 7.. if score #dt ln matches 120.. if score #alive ln matches ..3 run function ln:ch05/dir/spawn_next",
     "execute if score #final ln matches 0 if score #budget ln matches ..6 if score #alive ln matches 0 run function ln:ch05/ev/final",
     # 掃描器每 15 秒
     "scoreboard players add #pulse ln 1",
     "execute if score #pulse ln matches 300.. run function ln:ch05/dir/pulse",
     "execute if score #pulse ln matches 300.. run scoreboard players set #pulse ln 0",
-    # 事件：剩 55% 發電機故障；剩 25% 主攻
+    # 事件：擊殺 35%（剩 65%）發電機故障；擊殺 65%（剩 35%）主攻
     # 擊殺進度 = (總兵力 - 未派出 - 場上) / 總兵力
     "scoreboard players operation #pct ln = #total ln",
     "scoreboard players operation #pct ln -= #left ln",
@@ -558,6 +615,9 @@ fn("s5", [
     "execute if score #evgen ln matches 1 run function ln:ch05/ev/gen_tick",
     "execute if score #final ln matches 0 if score #pct ln matches 65.. run function ln:ch05/ev/final",
     "execute if score #tp ln matches 1.. run function ln:ch05/ev/drive",
+    # 皮卡機槍手還活著 → 迫擊砲持續；打倒他砲擊才停
+    "execute if score #mg ln matches 1 if entity @e[tag=ln_mggun] run scoreboard players set #mort ln 2",
+    f"execute if score #mg ln matches 1 unless entity @e[tag=ln_mggun] run function ln:ch05/ev/mg_down",
     "execute if score #mort ln matches 1.. run function ln:ch05/ev/mortar_tick",
     "execute if score #mort ln matches ..0 if entity @e[tag=ln_mortar] run function ln:ch05/ev/mortar_tick",
     # 結束：兵力耗盡、場上清空
