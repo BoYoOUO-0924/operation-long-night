@@ -72,3 +72,4 @@ scoreboard players set #t ln 0
 lnhud tint @a 00000000 30
 lnhud cutscene @a ln:ch01_intro
 lnhud ambient @a stop 20
+lnhud music @a ch01_drop 40

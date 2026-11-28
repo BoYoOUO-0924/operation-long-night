@@ -29,4 +29,4 @@ tag @e[tag=ln_fresh] remove ln_fresh
 lnhud waypoint @a 82 64 1400
 bossbar set ln:obj name {"text": "目標：破壞探照燈和防空砲", "font": "lnai:ui"}
 bossbar set ln:obj color yellow
-lnhud music @a ch05_suspense 60
+lnhud music @a ch01_infil 60

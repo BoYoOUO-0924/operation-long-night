@@ -15,6 +15,6 @@ lnhud waypoint @a clear
 execute unless score #rc ln matches 2 run lnhud waypoint @a 101 126 1462
 execute unless score #rb ln matches 2 run lnhud waypoint @a 22 127 1324
 execute unless score #ra ln matches 2 run lnhud waypoint @a 28 129 1290
-lnhud music @a ch05_battle 40
+lnhud music @a ch01_battle 40
 execute unless score #near_b ln matches 1 run scoreboard players set #near_b ln 0
 execute unless score #near_c ln matches 1.. run scoreboard players set #near_c ln 0

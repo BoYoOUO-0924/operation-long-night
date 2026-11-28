@@ -17,4 +17,4 @@ bossbar set ln:obj name {"text": "目標：撤到北邊的懸崖觀測站", "fon
 bossbar set ln:obj color red
 bossbar set ln:obj max 2000
 bossbar set ln:obj value 2000
-lnhud music @a ch05_suspense 80
+lnhud music @a ch01_chase 30

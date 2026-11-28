@@ -377,6 +377,7 @@ fn("start", [
     "lnhud tint @a 00000000 30",
     "lnhud cutscene @a ln:ch01_intro",
     "lnhud ambient @a stop 20",
+    "lnhud music @a ch01_drop 40",          # 開場過場＋傘降：War Drum，到搶灘換潛入曲
 ])
 fn("stop", [f"function {NS}/cleanup", "gamemode creative @a", "scoreboard players set #inch ln 0", f"tellraw @a {jtext({'text': '[長夜] 已中止第一章。', 'color': 'red'})}"])
 
@@ -473,7 +474,7 @@ fn("to_s2", [
     *squad("gate_inside", goal=(66, surf(66, 1406), 1406), hunt=22, callout=False),
     f"lnhud waypoint @a {xyz(A['path_bottom'])}",
     *bossbar("目標：破壞探照燈和防空砲"),
-    "lnhud music @a ch05_suspense 60",
+    "lnhud music @a ch01_infil 60",
 ])
 dialogue("beach")
 fn("s2", [
@@ -669,7 +670,7 @@ fn("to_s4", [
     f"bossbar set ln:obj max {FULL}",
     "bossbar set ln:obj color red",
     *radar_wp(),
-    "lnhud music @a ch05_battle 40",
+    "lnhud music @a ch01_battle 40",
     "execute unless score #near_b ln matches 1 run scoreboard players set #near_b ln 0",
     "execute unless score #near_c ln matches 1.. run scoreboard players set #near_c ln 0",
 ])
@@ -898,7 +899,7 @@ fn("to_s5", [
     "scoreboard players add #maxc ln 3",   # 追兵上限：人數×2＋3（單人 5）
     *bossbar("目標：撤到北邊的懸崖觀測站", "red"),
     f"bossbar set ln:obj max {RETREAT}", f"bossbar set ln:obj value {RETREAT}",
-    "lnhud music @a ch05_suspense 80",
+    "lnhud music @a ch01_chase 30",
 ])
 end5 = dialogue("strike")
 s5 = [f"function {NS}/dlg/strike"]
