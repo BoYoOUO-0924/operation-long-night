@@ -58,26 +58,30 @@ fill ~41 ~93 ~1297 ~41 ~118 ~1297 air
 fill ~42 ~97 ~1295 ~42 ~118 ~1295 air
 fill ~42 ~97 ~1296 ~42 ~118 ~1296 air
 fill ~42 ~91 ~1297 ~42 ~118 ~1297 air
-setblock ~82 ~64 ~1398 chain[axis=x]
-fill ~83 ~64 ~1398 ~84 ~64 ~1398 iron_bars
-fill ~82 ~64 ~1399 ~83 ~64 ~1399 iron_bars
-setblock ~87 ~64 ~1399 chain[axis=x]
-setblock ~88 ~64 ~1399 iron_bars
-setblock ~87 ~64 ~1400 iron_bars
-setblock ~104 ~64 ~1415 chain[axis=x]
-setblock ~105 ~64 ~1415 iron_bars
-setblock ~98 ~64 ~1416 chain[axis=x]
-setblock ~99 ~64 ~1416 iron_bars
-setblock ~104 ~64 ~1416 iron_bars
-setblock ~98 ~64 ~1417 iron_bars
-setblock ~120 ~64 ~1429 chain[axis=x]
-setblock ~121 ~64 ~1429 iron_bars
-setblock ~120 ~64 ~1430 iron_bars
-fill ~82 ~65 ~1398 ~83 ~65 ~1398 chain[axis=z]
-setblock ~87 ~65 ~1399 chain[axis=z]
-setblock ~104 ~65 ~1415 chain[axis=z]
-setblock ~98 ~65 ~1416 chain[axis=z]
-setblock ~120 ~65 ~1429 chain[axis=z]
+setblock ~84 ~64 ~1404 chain[axis=x]
+setblock ~85 ~64 ~1404 iron_bars
+setblock ~84 ~64 ~1405 iron_bars
+setblock ~100 ~64 ~1411 chain[axis=x]
+setblock ~101 ~64 ~1411 iron_bars
+setblock ~100 ~64 ~1412 iron_bars
+setblock ~96 ~64 ~1415 chain[axis=x]
+setblock ~97 ~64 ~1415 iron_bars
+setblock ~96 ~64 ~1416 iron_bars
+setblock ~109 ~64 ~1416 chain[axis=x]
+setblock ~110 ~64 ~1416 iron_bars
+setblock ~109 ~64 ~1417 iron_bars
+setblock ~111 ~64 ~1426 chain[axis=x]
+setblock ~112 ~64 ~1426 iron_bars
+setblock ~111 ~64 ~1427 iron_bars
+setblock ~112 ~64 ~1430 chain[axis=x]
+setblock ~113 ~64 ~1430 iron_bars
+setblock ~112 ~64 ~1431 iron_bars
+setblock ~84 ~65 ~1404 chain[axis=z]
+setblock ~100 ~65 ~1411 chain[axis=z]
+setblock ~96 ~65 ~1415 chain[axis=z]
+setblock ~109 ~65 ~1416 chain[axis=z]
+setblock ~111 ~65 ~1426 chain[axis=z]
+setblock ~112 ~65 ~1430 chain[axis=z]
 fill ~73 ~84 ~1407 ~74 ~84 ~1407 light_gray_concrete
 fill ~70 ~84 ~1408 ~72 ~84 ~1408 light_gray_concrete
 setblock ~73 ~84 ~1408 andesite
@@ -153,11 +157,11 @@ setblock ~61 ~87 ~1432 light_gray_concrete
 setblock ~51 ~87 ~1433 andesite
 fill ~52 ~87 ~1433 ~54 ~87 ~1433 light_gray_concrete
 setblock ~61 ~87 ~1433 light_gray_concrete
-setblock ~58 ~88 ~1401 iron_bars
-setblock ~59 ~88 ~1401 cobweb
+fill ~58 ~88 ~1401 ~59 ~88 ~1401 iron_bars
 fill ~60 ~88 ~1402 ~62 ~88 ~1402 iron_bars
 fill ~63 ~88 ~1403 ~64 ~88 ~1403 iron_bars
-fill ~65 ~88 ~1404 ~66 ~88 ~1404 iron_bars
+setblock ~65 ~88 ~1404 cobweb
+setblock ~66 ~88 ~1404 iron_bars
 setblock ~70 ~88 ~1404 andesite
 setblock ~71 ~88 ~1404 light_gray_concrete
 fill ~72 ~88 ~1404 ~73 ~88 ~1404 tuff
@@ -178,13 +182,12 @@ fill ~71 ~88 ~1408 ~72 ~88 ~1408 light_gray_concrete
 setblock ~73 ~88 ~1408 gray_concrete
 setblock ~74 ~88 ~1408 light_gray_concrete
 setblock ~64 ~88 ~1410 polished_blackstone_wall
-setblock ~63 ~88 ~1418 packed_mud
-setblock ~64 ~88 ~1418 mud_bricks
-setblock ~64 ~88 ~1419 mud_bricks
+fill ~63 ~88 ~1418 ~64 ~88 ~1418 mud_bricks
+setblock ~64 ~88 ~1419 packed_mud
 setblock ~62 ~88 ~1420 green_terracotta
 setblock ~63 ~88 ~1420 polished_blackstone_wall
-setblock ~64 ~88 ~1420 mud_bricks
-setblock ~64 ~88 ~1421 packed_mud
+setblock ~64 ~88 ~1420 packed_mud
+setblock ~64 ~88 ~1421 mud_bricks
 setblock ~64 ~88 ~1422 mud_bricks
 setblock ~51 ~88 ~1423 light_gray_concrete
 setblock ~52 ~88 ~1423 cracked_stone_bricks
@@ -265,8 +268,7 @@ setblock ~56 ~88 ~1433 andesite
 setblock ~57 ~88 ~1433 light_gray_concrete
 setblock ~58 ~88 ~1433 gray_concrete
 fill ~59 ~88 ~1433 ~61 ~88 ~1433 light_gray_concrete
-setblock ~61 ~88 ~1435 light_gray_concrete
-setblock ~62 ~88 ~1435 gray_concrete
+fill ~61 ~88 ~1435 ~62 ~88 ~1435 light_gray_concrete
 setblock ~62 ~88 ~1436 light_gray_concrete
 fill ~56 ~89 ~1400 ~57 ~89 ~1400 iron_bars
 setblock ~70 ~89 ~1404 iron_bars
@@ -288,7 +290,7 @@ setblock ~64 ~89 ~1419 mud_brick_slab
 setblock ~63 ~89 ~1420 iron_trapdoor[facing=east,half=bottom,open=false]
 setblock ~64 ~89 ~1420 mud_brick_slab
 setblock ~64 ~89 ~1421 mud_brick_slab
-setblock ~63 ~89 ~1422 packed_mud
+setblock ~63 ~89 ~1422 mud_bricks
 setblock ~64 ~89 ~1422 mud_brick_slab
 fill ~51 ~89 ~1423 ~53 ~89 ~1423 light_gray_concrete
 setblock ~54 ~89 ~1423 gray_concrete
@@ -366,11 +368,15 @@ setblock ~56 ~89 ~1433 light_gray_concrete
 fill ~57 ~89 ~1433 ~59 ~89 ~1433 andesite
 setblock ~60 ~89 ~1433 light_gray_concrete
 setblock ~61 ~89 ~1433 cracked_stone_bricks
-fill ~59 ~89 ~1435 ~62 ~89 ~1435 light_gray_concrete
-fill ~59 ~89 ~1436 ~62 ~89 ~1436 light_gray_concrete
-setblock ~59 ~89 ~1437 andesite
-fill ~60 ~89 ~1437 ~62 ~89 ~1437 light_gray_concrete
-setblock ~55 ~90 ~1400 cobweb
+setblock ~59 ~89 ~1435 light_gray_concrete
+setblock ~60 ~89 ~1435 andesite
+setblock ~61 ~89 ~1435 cracked_stone_bricks
+setblock ~62 ~89 ~1435 light_gray_concrete
+fill ~59 ~89 ~1436 ~61 ~89 ~1436 light_gray_concrete
+setblock ~62 ~89 ~1436 gray_concrete
+fill ~59 ~89 ~1437 ~61 ~89 ~1437 light_gray_concrete
+setblock ~62 ~89 ~1437 tuff
+setblock ~55 ~90 ~1400 iron_bars
 setblock ~70 ~90 ~1404 polished_basalt
 fill ~71 ~90 ~1404 ~73 ~90 ~1404 air
 setblock ~74 ~90 ~1404 polished_basalt
@@ -474,16 +480,16 @@ setblock ~58 ~90 ~1433 light_gray_concrete
 setblock ~59 ~90 ~1433 gray_concrete
 setblock ~60 ~90 ~1433 light_gray_concrete
 setblock ~61 ~90 ~1433 andesite
-setblock ~59 ~90 ~1435 tuff
-fill ~60 ~90 ~1435 ~61 ~90 ~1435 light_gray_concrete
-setblock ~62 ~90 ~1435 gray_concrete
-setblock ~59 ~90 ~1436 light_gray_concrete
-setblock ~60 ~90 ~1436 andesite
-setblock ~61 ~90 ~1436 cracked_stone_bricks
-setblock ~62 ~90 ~1436 gray_concrete
-fill ~59 ~90 ~1437 ~61 ~90 ~1437 light_gray_concrete
-setblock ~62 ~90 ~1437 gray_concrete
-fill ~53 ~91 ~1399 ~54 ~91 ~1399 iron_bars
+fill ~59 ~90 ~1435 ~60 ~90 ~1435 light_gray_concrete
+fill ~61 ~90 ~1435 ~62 ~90 ~1435 gray_concrete
+setblock ~59 ~90 ~1436 gray_concrete
+fill ~60 ~90 ~1436 ~61 ~90 ~1436 light_gray_concrete
+setblock ~62 ~90 ~1436 cracked_stone_bricks
+fill ~59 ~90 ~1437 ~60 ~90 ~1437 light_gray_concrete
+setblock ~61 ~90 ~1437 gray_concrete
+setblock ~62 ~90 ~1437 andesite
+setblock ~53 ~91 ~1399 iron_bars
+setblock ~54 ~91 ~1399 cobweb
 setblock ~70 ~91 ~1404 iron_bars
 fill ~71 ~91 ~1404 ~73 ~91 ~1404 air
 setblock ~74 ~91 ~1404 iron_bars
@@ -506,11 +512,10 @@ fill ~59 ~91 ~1423 ~61 ~91 ~1423 air
 fill ~51 ~91 ~1424 ~52 ~91 ~1424 air
 setblock ~53 ~91 ~1424 packed_mud
 fill ~54 ~91 ~1424 ~57 ~91 ~1424 air
-fill ~58 ~91 ~1424 ~59 ~91 ~1424 spruce_planks
+fill ~58 ~91 ~1424 ~59 ~91 ~1424 barrel[facing=up]
 fill ~60 ~91 ~1424 ~61 ~91 ~1424 air
 fill ~51 ~91 ~1425 ~57 ~91 ~1425 air
-setblock ~58 ~91 ~1425 barrel[facing=up]
-setblock ~59 ~91 ~1425 green_terracotta
+fill ~58 ~91 ~1425 ~59 ~91 ~1425 green_terracotta
 setblock ~60 ~91 ~1425 packed_mud
 setblock ~61 ~91 ~1425 air
 fill ~51 ~91 ~1426 ~58 ~91 ~1426 air
@@ -550,14 +555,14 @@ fill ~54 ~91 ~1433 ~55 ~91 ~1433 mud_bricks
 setblock ~56 ~91 ~1433 packed_mud
 fill ~57 ~91 ~1433 ~58 ~91 ~1433 mud_bricks
 fill ~59 ~91 ~1433 ~61 ~91 ~1433 air
-setblock ~59 ~91 ~1435 gray_concrete
-fill ~60 ~91 ~1435 ~62 ~91 ~1435 light_gray_concrete
+setblock ~59 ~91 ~1435 andesite
+fill ~60 ~91 ~1435 ~61 ~91 ~1435 light_gray_concrete
+setblock ~62 ~91 ~1435 andesite
 fill ~59 ~91 ~1436 ~60 ~91 ~1436 light_gray_concrete
 setblock ~61 ~91 ~1436 gray_concrete
-setblock ~62 ~91 ~1436 andesite
-setblock ~59 ~91 ~1437 gray_concrete
-fill ~60 ~91 ~1437 ~61 ~91 ~1437 light_gray_concrete
-setblock ~62 ~91 ~1437 cracked_stone_bricks
+setblock ~62 ~91 ~1436 light_gray_concrete
+fill ~59 ~91 ~1437 ~61 ~91 ~1437 light_gray_concrete
+setblock ~62 ~91 ~1437 gray_concrete
 setblock ~52 ~92 ~1398 iron_bars
 setblock ~70 ~92 ~1404 polished_basalt
 fill ~71 ~92 ~1404 ~73 ~92 ~1404 air
@@ -578,7 +583,7 @@ fill ~59 ~92 ~1423 ~61 ~92 ~1423 air
 fill ~51 ~92 ~1424 ~52 ~92 ~1424 air
 setblock ~53 ~92 ~1424 mud_brick_slab
 fill ~54 ~92 ~1424 ~57 ~92 ~1424 air
-setblock ~58 ~92 ~1424 spruce_planks
+setblock ~58 ~92 ~1424 barrel[facing=up]
 setblock ~59 ~92 ~1424 mud_brick_slab
 fill ~60 ~92 ~1424 ~61 ~92 ~1424 air
 fill ~51 ~92 ~1425 ~59 ~92 ~1425 air
@@ -676,7 +681,7 @@ fill ~59 ~94 ~1436 ~60 ~94 ~1436 air
 setblock ~61 ~94 ~1436 lightning_rod
 setblock ~62 ~94 ~1436 air
 fill ~59 ~94 ~1437 ~62 ~94 ~1437 air
-setblock ~51 ~95 ~1398 cobweb
+setblock ~51 ~95 ~1398 iron_bars
 fill ~70 ~95 ~1404 ~74 ~95 ~1404 air
 setblock ~70 ~95 ~1405 air
 fill ~71 ~95 ~1405 ~73 ~95 ~1405 iron_trapdoor[half=bottom]
@@ -740,12 +745,12 @@ fill ~59 ~96 ~1435 ~62 ~96 ~1435 air
 fill ~59 ~96 ~1436 ~62 ~96 ~1436 air
 fill ~59 ~96 ~1437 ~62 ~96 ~1437 air
 setblock ~98 ~96 ~1458 stone_bricks
-setblock ~99 ~96 ~1458 green_terracotta
+setblock ~99 ~96 ~1458 barrel[facing=up]
 fill ~99 ~96 ~1459 ~100 ~96 ~1459 stone_bricks
 setblock ~101 ~96 ~1460 stone_bricks
 setblock ~102 ~96 ~1461 stone_bricks
 setblock ~104 ~96 ~1462 stone_bricks
-setblock ~49 ~97 ~1397 iron_bars
+setblock ~49 ~97 ~1397 cobweb
 fill ~70 ~97 ~1404 ~74 ~97 ~1404 air
 fill ~70 ~97 ~1405 ~74 ~97 ~1405 air
 fill ~70 ~97 ~1406 ~74 ~97 ~1406 air
@@ -798,7 +803,7 @@ fill ~59 ~98 ~1436 ~62 ~98 ~1436 air
 fill ~59 ~98 ~1437 ~62 ~98 ~1437 air
 setblock ~97 ~98 ~1453 mud_brick_slab
 setblock ~97 ~98 ~1458 stone_bricks
-setblock ~98 ~98 ~1458 barrel[facing=up]
+setblock ~98 ~98 ~1458 green_terracotta
 fill ~98 ~98 ~1459 ~100 ~98 ~1459 stone_bricks
 setblock ~101 ~98 ~1460 stone_bricks
 fill ~101 ~98 ~1461 ~102 ~98 ~1461 stone_bricks
@@ -822,15 +827,16 @@ fill ~51 ~99 ~1433 ~61 ~99 ~1433 air
 fill ~59 ~99 ~1435 ~62 ~99 ~1435 air
 fill ~59 ~99 ~1436 ~62 ~99 ~1436 air
 fill ~59 ~99 ~1437 ~62 ~99 ~1437 air
-fill ~95 ~99 ~1453 ~96 ~99 ~1453 mud_bricks
+setblock ~95 ~99 ~1453 packed_mud
+setblock ~96 ~99 ~1453 mud_bricks
 fill ~96 ~99 ~1458 ~97 ~99 ~1458 stone_bricks
-setblock ~98 ~99 ~1458 barrel[facing=up]
+setblock ~98 ~99 ~1458 spruce_planks
 fill ~97 ~99 ~1459 ~100 ~99 ~1459 stone_bricks
 setblock ~101 ~99 ~1460 stone_bricks
 fill ~101 ~99 ~1461 ~102 ~99 ~1461 stone_bricks
 fill ~101 ~99 ~1462 ~104 ~99 ~1462 stone_bricks
 fill ~103 ~99 ~1463 ~104 ~99 ~1463 stone_bricks
-setblock ~47 ~100 ~1396 cobweb
+setblock ~47 ~100 ~1396 iron_bars
 fill ~70 ~100 ~1404 ~74 ~100 ~1404 air
 fill ~70 ~100 ~1405 ~74 ~100 ~1405 air
 fill ~70 ~100 ~1406 ~74 ~100 ~1406 air
@@ -850,9 +856,10 @@ fill ~51 ~100 ~1433 ~61 ~100 ~1433 air
 fill ~59 ~100 ~1435 ~62 ~100 ~1435 air
 fill ~59 ~100 ~1436 ~62 ~100 ~1436 air
 fill ~59 ~100 ~1437 ~62 ~100 ~1437 air
-fill ~93 ~100 ~1453 ~94 ~100 ~1453 mud_bricks
+setblock ~93 ~100 ~1453 mud_bricks
+setblock ~94 ~100 ~1453 packed_mud
 fill ~95 ~100 ~1453 ~96 ~100 ~1453 mud_brick_slab
-setblock ~93 ~100 ~1454 packed_mud
+setblock ~93 ~100 ~1454 mud_bricks
 fill ~96 ~100 ~1458 ~97 ~100 ~1458 stone_bricks
 setblock ~98 ~100 ~1458 spruce_trapdoor[half=bottom]
 fill ~96 ~100 ~1459 ~100 ~100 ~1459 stone_bricks
@@ -880,7 +887,7 @@ setblock ~95 ~101 ~1454 polished_blackstone_wall
 setblock ~95 ~101 ~1455 green_terracotta
 fill ~96 ~101 ~1458 ~104 ~101 ~1458 stone_bricks
 fill ~96 ~101 ~1459 ~97 ~101 ~1459 stone_bricks
-setblock ~98 ~101 ~1459 spruce_planks
+setblock ~98 ~101 ~1459 green_terracotta
 fill ~99 ~101 ~1459 ~104 ~101 ~1459 stone_bricks
 fill ~96 ~101 ~1460 ~104 ~101 ~1460 stone_bricks
 fill ~96 ~101 ~1461 ~104 ~101 ~1461 stone_bricks
@@ -924,7 +931,7 @@ setblock ~19 ~103 ~1264 andesite
 setblock ~20 ~103 ~1264 cracked_stone_bricks
 fill ~21 ~103 ~1264 ~23 ~103 ~1264 light_gray_concrete
 setblock ~24 ~103 ~1264 cracked_stone_bricks
-setblock ~48 ~103 ~1377 barrel[facing=up]
+setblock ~48 ~103 ~1377 spruce_planks
 setblock ~44 ~103 ~1380 polished_blackstone_wall
 fill ~59 ~103 ~1435 ~62 ~103 ~1435 air
 fill ~59 ~103 ~1436 ~62 ~103 ~1436 air
@@ -949,9 +956,9 @@ setblock ~25 ~104 ~1264 cracked_stone_bricks
 setblock ~19 ~104 ~1265 andesite
 fill ~20 ~104 ~1265 ~24 ~104 ~1265 light_gray_concrete
 setblock ~56 ~104 ~1370 gray_concrete
-setblock ~48 ~104 ~1376 spruce_planks
-setblock ~49 ~104 ~1376 barrel[facing=up]
-setblock ~53 ~104 ~1376 cobweb
+setblock ~48 ~104 ~1376 barrel[facing=up]
+setblock ~49 ~104 ~1376 green_terracotta
+setblock ~53 ~104 ~1376 iron_bars
 setblock ~44 ~104 ~1380 polished_blackstone_wall
 fill ~96 ~104 ~1458 ~104 ~104 ~1458 air
 fill ~96 ~104 ~1459 ~98 ~104 ~1459 air
@@ -1005,9 +1012,10 @@ fill ~23 ~105 ~1266 ~24 ~105 ~1266 gray_concrete
 setblock ~56 ~105 ~1370 gray_concrete
 setblock ~57 ~105 ~1370 andesite
 setblock ~58 ~105 ~1373 iron_bars
-fill ~55 ~105 ~1374 ~57 ~105 ~1374 iron_bars
+setblock ~55 ~105 ~1374 cobweb
+fill ~56 ~105 ~1374 ~57 ~105 ~1374 iron_bars
 setblock ~54 ~105 ~1375 iron_bars
-setblock ~48 ~105 ~1376 green_terracotta
+setblock ~48 ~105 ~1376 spruce_planks
 setblock ~52 ~105 ~1376 iron_bars
 setblock ~44 ~105 ~1380 polished_blackstone_wall
 setblock ~44 ~105 ~1381 lantern[hanging=true]
@@ -1073,8 +1081,7 @@ setblock ~20 ~106 ~1268 andesite
 setblock ~54 ~106 ~1370 tuff
 fill ~55 ~106 ~1370 ~56 ~106 ~1370 light_gray_concrete
 setblock ~57 ~106 ~1370 andesite
-setblock ~59 ~106 ~1372 cobweb
-setblock ~60 ~106 ~1372 iron_bars
+fill ~59 ~106 ~1372 ~60 ~106 ~1372 iron_bars
 setblock ~48 ~106 ~1376 spruce_trapdoor[half=bottom]
 setblock ~44 ~106 ~1380 polished_blackstone_slab
 setblock ~44 ~106 ~1381 polished_blackstone_slab
@@ -1313,7 +1320,7 @@ setblock ~22 ~109 ~1269 gray_concrete
 setblock ~23 ~109 ~1269 light_gray_concrete
 setblock ~24 ~109 ~1269 gray_concrete
 setblock ~25 ~109 ~1269 light_gray_concrete
-setblock ~54 ~109 ~1368 mud_bricks
+setblock ~54 ~109 ~1368 packed_mud
 fill ~41 ~109 ~1370 ~47 ~109 ~1370 gravel
 setblock ~52 ~109 ~1370 tuff
 setblock ~53 ~109 ~1370 gray_concrete
@@ -1374,41 +1381,33 @@ setblock ~20 ~110 ~1263 tuff
 setblock ~21 ~110 ~1263 cracked_stone_bricks
 fill ~22 ~110 ~1263 ~24 ~110 ~1263 light_gray_concrete
 setblock ~25 ~110 ~1263 cracked_stone_bricks
-fill ~19 ~110 ~1264 ~20 ~110 ~1264 light_gray_concrete
-setblock ~21 ~110 ~1264 cracked_stone_bricks
-setblock ~22 ~110 ~1264 andesite
-setblock ~23 ~110 ~1264 light_gray_concrete
-setblock ~24 ~110 ~1264 andesite
+setblock ~19 ~110 ~1264 light_gray_concrete
+fill ~20 ~110 ~1264 ~24 ~110 ~1264 spruce_planks
 setblock ~25 ~110 ~1264 light_gray_concrete
 setblock ~19 ~110 ~1265 light_gray_concrete
-setblock ~20 ~110 ~1265 gray_concrete
-setblock ~21 ~110 ~1265 light_gray_concrete
-setblock ~22 ~110 ~1265 gray_concrete
-fill ~23 ~110 ~1265 ~24 ~110 ~1265 light_gray_concrete
+fill ~20 ~110 ~1265 ~24 ~110 ~1265 spruce_planks
 setblock ~25 ~110 ~1265 cracked_stone_bricks
 setblock ~19 ~110 ~1266 light_gray_concrete
-setblock ~20 ~110 ~1266 andesite
-fill ~21 ~110 ~1266 ~22 ~110 ~1266 light_gray_concrete
-setblock ~23 ~110 ~1266 gray_concrete
-fill ~24 ~110 ~1266 ~25 ~110 ~1266 light_gray_concrete
-fill ~19 ~110 ~1267 ~23 ~110 ~1267 light_gray_concrete
-setblock ~24 ~110 ~1267 gray_concrete
+fill ~20 ~110 ~1266 ~24 ~110 ~1266 spruce_planks
+setblock ~25 ~110 ~1266 light_gray_concrete
+setblock ~19 ~110 ~1267 light_gray_concrete
+fill ~20 ~110 ~1267 ~24 ~110 ~1267 spruce_planks
 setblock ~25 ~110 ~1267 light_gray_concrete
 setblock ~19 ~110 ~1268 cracked_stone_bricks
-setblock ~20 ~110 ~1268 andesite
-setblock ~21 ~110 ~1268 light_gray_concrete
-setblock ~22 ~110 ~1268 gray_concrete
-setblock ~23 ~110 ~1268 light_gray_concrete
-setblock ~24 ~110 ~1268 cracked_stone_bricks
+fill ~20 ~110 ~1268 ~24 ~110 ~1268 spruce_planks
 setblock ~25 ~110 ~1268 light_gray_concrete
 fill ~19 ~110 ~1269 ~21 ~110 ~1269 light_gray_concrete
 setblock ~22 ~110 ~1269 gray_concrete
 fill ~23 ~110 ~1269 ~24 ~110 ~1269 light_gray_concrete
 setblock ~25 ~110 ~1269 gray_concrete
-setblock ~50 ~110 ~1367 mud_bricks
+setblock ~20 ~110 ~1270 packed_mud
+setblock ~24 ~110 ~1270 mud_bricks
+setblock ~20 ~110 ~1271 mud_bricks
+setblock ~50 ~110 ~1367 packed_mud
 setblock ~54 ~110 ~1367 packed_mud
-fill ~50 ~110 ~1368 ~52 ~110 ~1368 mud_bricks
-setblock ~53 ~110 ~1368 packed_mud
+fill ~50 ~110 ~1368 ~51 ~110 ~1368 mud_bricks
+setblock ~52 ~110 ~1368 packed_mud
+setblock ~53 ~110 ~1368 mud_bricks
 setblock ~54 ~110 ~1368 mud_brick_slab
 fill ~52 ~110 ~1370 ~53 ~110 ~1370 light_gray_concrete
 setblock ~54 ~110 ~1370 gray_concrete
@@ -1425,7 +1424,7 @@ fill ~36 ~110 ~1374 ~37 ~110 ~1374 gray_concrete
 setblock ~38 ~110 ~1374 andesite
 setblock ~39 ~110 ~1374 light_gray_concrete
 setblock ~40 ~110 ~1374 gray_concrete
-setblock ~36 ~110 ~1376 iron_bars
+setblock ~36 ~110 ~1376 cobweb
 fill ~96 ~110 ~1458 ~104 ~110 ~1458 air
 fill ~96 ~110 ~1459 ~98 ~110 ~1459 air
 fill ~99 ~110 ~1459 ~101 ~110 ~1459 red_concrete
@@ -1463,26 +1462,39 @@ fill ~99 ~110 ~1465 ~101 ~110 ~1465 red_concrete
 fill ~102 ~110 ~1465 ~104 ~110 ~1465 air
 setblock ~92 ~110 ~1466 polished_blackstone_wall
 fill ~96 ~110 ~1466 ~104 ~110 ~1466 air
-fill ~19 ~111 ~1263 ~25 ~111 ~1263 light_gray_concrete
-setblock ~19 ~111 ~1264 light_gray_concrete
-fill ~20 ~111 ~1264 ~23 ~111 ~1264 air
+fill ~19 ~111 ~1263 ~21 ~111 ~1263 polished_deepslate
+fill ~22 ~111 ~1263 ~24 ~111 ~1263 cracked_deepslate_bricks
+setblock ~25 ~111 ~1263 polished_deepslate
+setblock ~19 ~111 ~1264 cobbled_deepslate
+setblock ~20 ~111 ~1264 cartography_table
+fill ~21 ~111 ~1264 ~23 ~111 ~1264 air
 setblock ~24 ~111 ~1264 loom
-setblock ~25 ~111 ~1264 light_gray_concrete
-setblock ~19 ~111 ~1265 light_gray_concrete
+setblock ~25 ~111 ~1264 cobbled_deepslate
+setblock ~19 ~111 ~1265 cobbled_deepslate
 fill ~20 ~111 ~1265 ~24 ~111 ~1265 air
-setblock ~25 ~111 ~1265 light_gray_concrete
-setblock ~19 ~111 ~1266 light_gray_concrete
-fill ~20 ~111 ~1266 ~24 ~111 ~1266 air
-setblock ~25 ~111 ~1266 light_gray_concrete
-setblock ~19 ~111 ~1267 light_gray_concrete
+setblock ~25 ~111 ~1265 cobbled_deepslate
+setblock ~19 ~111 ~1266 cracked_deepslate_bricks
+setblock ~20 ~111 ~1266 spruce_slab[type=top]
+setblock ~21 ~111 ~1266 spruce_stairs[facing=east]
+fill ~22 ~111 ~1266 ~24 ~111 ~1266 air
+setblock ~25 ~111 ~1266 cobbled_deepslate
+setblock ~19 ~111 ~1267 cobbled_deepslate
 fill ~20 ~111 ~1267 ~24 ~111 ~1267 air
-setblock ~25 ~111 ~1267 light_gray_concrete
-setblock ~19 ~111 ~1268 light_gray_concrete
-fill ~20 ~111 ~1268 ~24 ~111 ~1268 air
-setblock ~25 ~111 ~1268 light_gray_concrete
-fill ~19 ~111 ~1269 ~21 ~111 ~1269 light_gray_concrete
+setblock ~25 ~111 ~1267 polished_deepslate
+setblock ~19 ~111 ~1268 cobbled_deepslate
+setblock ~20 ~111 ~1268 barrel[facing=up]
+fill ~21 ~111 ~1268 ~23 ~111 ~1268 air
+setblock ~24 ~111 ~1268 green_terracotta
+setblock ~25 ~111 ~1268 polished_deepslate
+setblock ~19 ~111 ~1269 polished_deepslate
+setblock ~20 ~111 ~1269 cobbled_deepslate
+setblock ~21 ~111 ~1269 polished_deepslate
 setblock ~22 ~111 ~1269 air
-fill ~23 ~111 ~1269 ~25 ~111 ~1269 light_gray_concrete
+fill ~23 ~111 ~1269 ~25 ~111 ~1269 polished_deepslate
+setblock ~20 ~111 ~1270 mud_brick_slab
+setblock ~24 ~111 ~1270 mud_brick_slab
+setblock ~20 ~111 ~1271 mud_brick_slab
+setblock ~24 ~111 ~1271 packed_mud
 setblock ~52 ~111 ~1366 green_terracotta
 setblock ~52 ~111 ~1367 polished_blackstone_wall
 fill ~50 ~111 ~1368 ~53 ~111 ~1368 mud_brick_slab
@@ -1503,7 +1515,8 @@ setblock ~36 ~111 ~1374 tuff
 fill ~37 ~111 ~1374 ~38 ~111 ~1374 gray_concrete
 fill ~39 ~111 ~1374 ~40 ~111 ~1374 light_gray_concrete
 fill ~32 ~111 ~1376 ~35 ~111 ~1376 iron_bars
-fill ~29 ~111 ~1377 ~31 ~111 ~1377 iron_bars
+fill ~29 ~111 ~1377 ~30 ~111 ~1377 cobweb
+setblock ~31 ~111 ~1377 iron_bars
 fill ~96 ~111 ~1458 ~104 ~111 ~1458 air
 fill ~96 ~111 ~1459 ~98 ~111 ~1459 air
 fill ~99 ~111 ~1459 ~101 ~111 ~1459 calcite
@@ -1546,8 +1559,14 @@ fill ~102 ~111 ~1465 ~104 ~111 ~1465 air
 setblock ~92 ~111 ~1466 polished_blackstone_wall
 fill ~96 ~111 ~1466 ~104 ~111 ~1466 air
 setblock ~92 ~111 ~1467 lantern[hanging=true]
-fill ~19 ~112 ~1263 ~25 ~112 ~1263 light_gray_concrete
-setblock ~19 ~112 ~1264 light_gray_concrete
+setblock ~19 ~112 ~1263 polished_deepslate
+setblock ~20 ~112 ~1263 light_gray_concrete
+setblock ~21 ~112 ~1263 cracked_stone_bricks
+setblock ~22 ~112 ~1263 light_gray_concrete
+setblock ~23 ~112 ~1263 tuff
+setblock ~24 ~112 ~1263 cracked_stone_bricks
+setblock ~25 ~112 ~1263 polished_deepslate
+setblock ~19 ~112 ~1264 andesite
 fill ~20 ~112 ~1264 ~24 ~112 ~1264 air
 setblock ~25 ~112 ~1264 glass_pane[north=true,south=true]
 setblock ~19 ~112 ~1265 glass_pane[north=true,south=true]
@@ -1559,12 +1578,18 @@ setblock ~25 ~112 ~1266 glass_pane[north=true,south=true]
 setblock ~19 ~112 ~1267 glass_pane[north=true,south=true]
 fill ~20 ~112 ~1267 ~24 ~112 ~1267 air
 setblock ~25 ~112 ~1267 glass_pane[north=true,south=true]
-setblock ~19 ~112 ~1268 light_gray_concrete
-fill ~20 ~112 ~1268 ~24 ~112 ~1268 air
+setblock ~19 ~112 ~1268 cracked_stone_bricks
+setblock ~20 ~112 ~1268 barrel[facing=up]
+fill ~21 ~112 ~1268 ~24 ~112 ~1268 air
 setblock ~25 ~112 ~1268 glass_pane[north=true,south=true]
-fill ~19 ~112 ~1269 ~21 ~112 ~1269 light_gray_concrete
+setblock ~19 ~112 ~1269 polished_deepslate
+setblock ~20 ~112 ~1269 gray_concrete
+setblock ~21 ~112 ~1269 polished_deepslate
 setblock ~22 ~112 ~1269 air
-fill ~23 ~112 ~1269 ~25 ~112 ~1269 light_gray_concrete
+setblock ~23 ~112 ~1269 polished_deepslate
+setblock ~24 ~112 ~1269 stone
+setblock ~25 ~112 ~1269 polished_deepslate
+setblock ~24 ~112 ~1271 mud_brick_slab
 setblock ~52 ~112 ~1367 iron_trapdoor[facing=south,half=bottom,open=false]
 setblock ~52 ~112 ~1370 cracked_stone_bricks
 setblock ~53 ~112 ~1370 iron_bars
@@ -1621,23 +1646,33 @@ fill ~102 ~112 ~1465 ~104 ~112 ~1465 air
 setblock ~92 ~112 ~1466 polished_blackstone_slab
 fill ~96 ~112 ~1466 ~104 ~112 ~1466 air
 setblock ~92 ~112 ~1467 polished_blackstone_slab
-fill ~19 ~113 ~1263 ~25 ~113 ~1263 light_gray_concrete
-setblock ~19 ~113 ~1264 light_gray_concrete
+setblock ~19 ~113 ~1263 polished_deepslate
+fill ~20 ~113 ~1263 ~24 ~113 ~1263 polished_andesite
+setblock ~25 ~113 ~1263 polished_deepslate
+setblock ~19 ~113 ~1264 polished_andesite
 fill ~20 ~113 ~1264 ~24 ~113 ~1264 air
-setblock ~25 ~113 ~1264 light_gray_concrete
-setblock ~19 ~113 ~1265 light_gray_concrete
+setblock ~25 ~113 ~1264 polished_andesite
+setblock ~18 ~113 ~1265 dark_oak_trapdoor[facing=west,half=top,open=false]
+setblock ~19 ~113 ~1265 polished_andesite
 fill ~20 ~113 ~1265 ~24 ~113 ~1265 air
-setblock ~25 ~113 ~1265 light_gray_concrete
-setblock ~19 ~113 ~1266 light_gray_concrete
-fill ~20 ~113 ~1266 ~24 ~113 ~1266 air
-setblock ~25 ~113 ~1266 light_gray_concrete
-setblock ~19 ~113 ~1267 light_gray_concrete
+setblock ~25 ~113 ~1265 polished_andesite
+setblock ~18 ~113 ~1266 dark_oak_trapdoor[facing=west,half=top,open=false]
+setblock ~19 ~113 ~1266 polished_andesite
+setblock ~20 ~113 ~1266 air
+setblock ~21 ~113 ~1266 lantern[hanging=true]
+fill ~22 ~113 ~1266 ~24 ~113 ~1266 air
+setblock ~25 ~113 ~1266 polished_andesite
+setblock ~18 ~113 ~1267 dark_oak_trapdoor[facing=west,half=top,open=false]
+setblock ~19 ~113 ~1267 polished_andesite
 fill ~20 ~113 ~1267 ~24 ~113 ~1267 air
-setblock ~25 ~113 ~1267 light_gray_concrete
-setblock ~19 ~113 ~1268 light_gray_concrete
+setblock ~25 ~113 ~1267 polished_andesite
+setblock ~19 ~113 ~1268 polished_andesite
 fill ~20 ~113 ~1268 ~24 ~113 ~1268 air
-setblock ~25 ~113 ~1268 light_gray_concrete
-fill ~19 ~113 ~1269 ~25 ~113 ~1269 light_gray_concrete
+setblock ~25 ~113 ~1268 polished_andesite
+setblock ~19 ~113 ~1269 polished_deepslate
+fill ~20 ~113 ~1269 ~24 ~113 ~1269 polished_andesite
+setblock ~25 ~113 ~1269 polished_deepslate
+setblock ~23 ~113 ~1270 lantern[hanging=true]
 setblock ~52 ~113 ~1370 iron_bars
 setblock ~28 ~113 ~1371 light_gray_concrete
 setblock ~29 ~113 ~1371 andesite
@@ -1688,15 +1723,30 @@ fill ~96 ~113 ~1465 ~98 ~113 ~1465 air
 fill ~99 ~113 ~1465 ~101 ~113 ~1465 white_concrete
 fill ~102 ~113 ~1465 ~104 ~113 ~1465 air
 fill ~96 ~113 ~1466 ~104 ~113 ~1466 air
-fill ~19 ~114 ~1263 ~25 ~114 ~1263 gray_concrete
-fill ~19 ~114 ~1264 ~25 ~114 ~1264 gray_concrete
-fill ~19 ~114 ~1265 ~25 ~114 ~1265 gray_concrete
-fill ~19 ~114 ~1266 ~25 ~114 ~1266 gray_concrete
-fill ~19 ~114 ~1267 ~25 ~114 ~1267 gray_concrete
-fill ~19 ~114 ~1268 ~25 ~114 ~1268 gray_concrete
-fill ~19 ~114 ~1269 ~25 ~114 ~1269 gray_concrete
-setblock ~37 ~114 ~1368 packed_mud
-setblock ~38 ~114 ~1368 mud_bricks
+fill ~18 ~114 ~1262 ~26 ~114 ~1262 polished_andesite_slab[type=bottom]
+setblock ~18 ~114 ~1263 polished_andesite_slab[type=bottom]
+fill ~19 ~114 ~1263 ~25 ~114 ~1263 smooth_stone
+setblock ~26 ~114 ~1263 polished_andesite_slab[type=bottom]
+setblock ~18 ~114 ~1264 polished_andesite_slab[type=bottom]
+fill ~19 ~114 ~1264 ~25 ~114 ~1264 smooth_stone
+setblock ~26 ~114 ~1264 polished_andesite_slab[type=bottom]
+setblock ~18 ~114 ~1265 polished_andesite_slab[type=bottom]
+fill ~19 ~114 ~1265 ~25 ~114 ~1265 smooth_stone
+setblock ~26 ~114 ~1265 polished_andesite_slab[type=bottom]
+setblock ~18 ~114 ~1266 polished_andesite_slab[type=bottom]
+fill ~19 ~114 ~1266 ~25 ~114 ~1266 smooth_stone
+setblock ~26 ~114 ~1266 polished_andesite_slab[type=bottom]
+setblock ~18 ~114 ~1267 polished_andesite_slab[type=bottom]
+fill ~19 ~114 ~1267 ~25 ~114 ~1267 smooth_stone
+setblock ~26 ~114 ~1267 polished_andesite_slab[type=bottom]
+setblock ~18 ~114 ~1268 polished_andesite_slab[type=bottom]
+fill ~19 ~114 ~1268 ~25 ~114 ~1268 smooth_stone
+setblock ~26 ~114 ~1268 polished_andesite_slab[type=bottom]
+setblock ~18 ~114 ~1269 polished_andesite_slab[type=bottom]
+fill ~19 ~114 ~1269 ~25 ~114 ~1269 smooth_stone
+setblock ~26 ~114 ~1269 polished_andesite_slab[type=bottom]
+fill ~18 ~114 ~1270 ~26 ~114 ~1270 polished_andesite_slab[type=bottom]
+fill ~37 ~114 ~1368 ~38 ~114 ~1368 mud_bricks
 setblock ~26 ~114 ~1370 andesite
 setblock ~27 ~114 ~1370 light_gray_concrete
 setblock ~28 ~114 ~1371 andesite
@@ -1752,16 +1802,19 @@ fill ~99 ~114 ~1465 ~101 ~114 ~1465 white_concrete
 fill ~102 ~114 ~1465 ~104 ~114 ~1465 air
 fill ~96 ~114 ~1466 ~104 ~114 ~1466 air
 fill ~19 ~115 ~1263 ~25 ~115 ~1263 air
-fill ~19 ~115 ~1264 ~23 ~115 ~1264 air
+fill ~19 ~115 ~1264 ~22 ~115 ~1264 air
+setblock ~23 ~115 ~1264 polished_deepslate_slab
 setblock ~24 ~115 ~1264 iron_bars
 setblock ~25 ~115 ~1264 air
 fill ~19 ~115 ~1265 ~25 ~115 ~1265 air
 fill ~19 ~115 ~1266 ~25 ~115 ~1266 air
 fill ~19 ~115 ~1267 ~25 ~115 ~1267 air
-fill ~19 ~115 ~1268 ~25 ~115 ~1268 air
+fill ~19 ~115 ~1268 ~23 ~115 ~1268 air
+setblock ~24 ~115 ~1268 blast_furnace[facing=west]
+setblock ~25 ~115 ~1268 air
 fill ~19 ~115 ~1269 ~25 ~115 ~1269 air
-setblock ~38 ~115 ~1367 mud_bricks
-setblock ~36 ~115 ~1368 packed_mud
+setblock ~38 ~115 ~1367 packed_mud
+setblock ~36 ~115 ~1368 mud_bricks
 fill ~37 ~115 ~1368 ~38 ~115 ~1368 mud_brick_slab
 fill ~24 ~115 ~1370 ~25 ~115 ~1370 light_gray_concrete
 setblock ~26 ~115 ~1370 gray_concrete
@@ -1773,7 +1826,7 @@ setblock ~31 ~115 ~1372 andesite
 setblock ~32 ~115 ~1372 light_gray_concrete
 fill ~40 ~115 ~1372 ~48 ~115 ~1372 polished_blackstone_bricks
 fill ~33 ~115 ~1373 ~34 ~115 ~1373 iron_bars
-setblock ~23 ~115 ~1377 cobweb
+setblock ~23 ~115 ~1377 iron_bars
 fill ~96 ~115 ~1458 ~104 ~115 ~1458 air
 fill ~96 ~115 ~1459 ~98 ~115 ~1459 air
 fill ~99 ~115 ~1459 ~101 ~115 ~1459 white_concrete
@@ -1818,10 +1871,11 @@ setblock ~25 ~116 ~1264 air
 fill ~19 ~116 ~1265 ~25 ~116 ~1265 air
 fill ~19 ~116 ~1266 ~25 ~116 ~1266 air
 fill ~19 ~116 ~1267 ~25 ~116 ~1267 air
-fill ~19 ~116 ~1268 ~25 ~116 ~1268 air
+fill ~19 ~116 ~1268 ~23 ~116 ~1268 air
+setblock ~24 ~116 ~1268 iron_bars
+setblock ~25 ~116 ~1268 air
 fill ~19 ~116 ~1269 ~25 ~116 ~1269 air
-setblock ~34 ~116 ~1368 mud_bricks
-setblock ~35 ~116 ~1368 packed_mud
+fill ~34 ~116 ~1368 ~35 ~116 ~1368 mud_bricks
 setblock ~36 ~116 ~1368 mud_brick_slab
 fill ~23 ~116 ~1370 ~25 ~116 ~1370 light_gray_concrete
 setblock ~26 ~116 ~1370 andesite
@@ -1872,7 +1926,7 @@ setblock ~26 ~117 ~1370 tuff
 setblock ~27 ~117 ~1370 light_gray_concrete
 setblock ~19 ~117 ~1371 cracked_stone_bricks
 fill ~28 ~117 ~1371 ~30 ~117 ~1371 iron_bars
-setblock ~21 ~117 ~1378 cobweb
+setblock ~21 ~117 ~1378 iron_bars
 fill ~99 ~117 ~1459 ~101 ~117 ~1459 red_concrete
 setblock ~98 ~117 ~1460 red_concrete
 setblock ~99 ~117 ~1460 smooth_stone_slab[type=bottom]
@@ -1941,8 +1995,7 @@ fill ~24 ~118 ~1370 ~25 ~118 ~1370 gray_concrete
 setblock ~26 ~118 ~1370 cracked_stone_bricks
 setblock ~27 ~118 ~1370 tuff
 fill ~18 ~118 ~1371 ~19 ~118 ~1371 light_gray_concrete
-setblock ~19 ~118 ~1378 cobweb
-setblock ~20 ~118 ~1378 iron_bars
+fill ~19 ~118 ~1378 ~20 ~118 ~1378 iron_bars
 fill ~99 ~118 ~1459 ~101 ~118 ~1459 red_concrete
 setblock ~98 ~118 ~1460 red_concrete
 fill ~99 ~118 ~1460 ~100 ~118 ~1460 air
@@ -1964,23 +2017,28 @@ setblock ~98 ~118 ~1464 red_concrete
 fill ~99 ~118 ~1464 ~101 ~118 ~1464 air
 setblock ~102 ~118 ~1464 red_concrete
 fill ~99 ~118 ~1465 ~101 ~118 ~1465 red_concrete
-fill ~19 ~119 ~1263 ~25 ~119 ~1263 air
+fill ~19 ~119 ~1263 ~23 ~119 ~1263 air
+setblock ~24 ~119 ~1263 lightning_rod[facing=north]
+setblock ~25 ~119 ~1263 air
 fill ~19 ~119 ~1264 ~23 ~119 ~1264 air
 setblock ~24 ~119 ~1264 iron_bars
 setblock ~25 ~119 ~1264 air
-fill ~19 ~119 ~1265 ~25 ~119 ~1265 air
+fill ~19 ~119 ~1265 ~23 ~119 ~1265 air
+setblock ~24 ~119 ~1265 lightning_rod[facing=south]
+setblock ~25 ~119 ~1265 air
 fill ~19 ~119 ~1266 ~25 ~119 ~1266 air
 fill ~19 ~119 ~1267 ~25 ~119 ~1267 air
 fill ~19 ~119 ~1268 ~25 ~119 ~1268 air
 fill ~19 ~119 ~1269 ~25 ~119 ~1269 air
-setblock ~39 ~119 ~1295 light_gray_concrete
-setblock ~40 ~119 ~1295 andesite
-setblock ~41 ~119 ~1295 cracked_stone_bricks
-setblock ~42 ~119 ~1295 light_gray_concrete
+setblock ~39 ~119 ~1295 cracked_stone_bricks
+fill ~40 ~119 ~1295 ~42 ~119 ~1295 light_gray_concrete
 setblock ~39 ~119 ~1296 light_gray_concrete
-setblock ~40 ~119 ~1296 cracked_stone_bricks
-fill ~41 ~119 ~1296 ~42 ~119 ~1296 light_gray_concrete
-fill ~39 ~119 ~1297 ~42 ~119 ~1297 light_gray_concrete
+setblock ~40 ~119 ~1296 andesite
+setblock ~41 ~119 ~1296 light_gray_concrete
+setblock ~42 ~119 ~1296 cracked_stone_bricks
+setblock ~39 ~119 ~1297 cracked_stone_bricks
+fill ~40 ~119 ~1297 ~41 ~119 ~1297 gray_concrete
+setblock ~42 ~119 ~1297 tuff
 setblock ~32 ~119 ~1308 cracked_stone_bricks
 setblock ~34 ~119 ~1311 light_gray_concrete
 setblock ~4 ~119 ~1324 iron_bars
@@ -2063,14 +2121,14 @@ setblock ~31 ~120 ~1291 light_gray_concrete
 setblock ~34 ~120 ~1291 andesite
 setblock ~31 ~120 ~1293 light_gray_concrete
 setblock ~31 ~120 ~1294 light_gray_concrete
-fill ~39 ~120 ~1295 ~40 ~120 ~1295 cracked_stone_bricks
-fill ~41 ~120 ~1295 ~42 ~120 ~1295 gray_concrete
-setblock ~39 ~120 ~1296 cracked_stone_bricks
+setblock ~39 ~120 ~1295 andesite
+fill ~40 ~120 ~1295 ~41 ~120 ~1295 light_gray_concrete
+setblock ~42 ~120 ~1295 cracked_stone_bricks
+setblock ~39 ~120 ~1296 andesite
 fill ~40 ~120 ~1296 ~42 ~120 ~1296 light_gray_concrete
-setblock ~39 ~120 ~1297 light_gray_concrete
-setblock ~40 ~120 ~1297 andesite
-setblock ~41 ~120 ~1297 light_gray_concrete
-setblock ~42 ~120 ~1297 cracked_stone_bricks
+setblock ~39 ~120 ~1297 gray_concrete
+fill ~40 ~120 ~1297 ~41 ~120 ~1297 light_gray_concrete
+setblock ~42 ~120 ~1297 gray_concrete
 setblock ~29 ~120 ~1308 cracked_stone_bricks
 fill ~30 ~120 ~1308 ~31 ~120 ~1308 light_gray_concrete
 setblock ~32 ~120 ~1308 andesite
@@ -2078,8 +2136,8 @@ setblock ~31 ~120 ~1309 gray_concrete
 setblock ~32 ~120 ~1309 light_gray_concrete
 setblock ~33 ~120 ~1311 gray_concrete
 setblock ~34 ~120 ~1311 light_gray_concrete
-setblock ~4 ~120 ~1325 cobweb
-setblock ~4 ~120 ~1326 iron_bars
+setblock ~4 ~120 ~1325 iron_bars
+setblock ~4 ~120 ~1326 cobweb
 setblock ~8 ~120 ~1326 light_gray_concrete
 fill ~9 ~120 ~1326 ~10 ~120 ~1326 cracked_stone_bricks
 setblock ~4 ~120 ~1327 iron_bars
@@ -2087,24 +2145,25 @@ setblock ~8 ~120 ~1327 light_gray_concrete
 setblock ~9 ~120 ~1327 andesite
 setblock ~10 ~120 ~1327 light_gray_concrete
 setblock ~11 ~120 ~1327 cracked_stone_bricks
-setblock ~4 ~120 ~1328 cobweb
+setblock ~4 ~120 ~1328 iron_bars
 setblock ~8 ~120 ~1328 gray_concrete
 fill ~9 ~120 ~1328 ~11 ~120 ~1328 light_gray_concrete
 setblock ~4 ~120 ~1329 iron_bars
-fill ~11 ~120 ~1329 ~12 ~120 ~1329 gray_concrete
-setblock ~13 ~120 ~1329 light_gray_concrete
-setblock ~14 ~120 ~1329 andesite
+setblock ~11 ~120 ~1329 andesite
+setblock ~12 ~120 ~1329 light_gray_concrete
+setblock ~13 ~120 ~1329 gray_concrete
+setblock ~14 ~120 ~1329 cracked_stone_bricks
 setblock ~4 ~120 ~1330 iron_bars
-fill ~11 ~120 ~1330 ~12 ~120 ~1330 light_gray_concrete
-setblock ~13 ~120 ~1330 andesite
-setblock ~14 ~120 ~1330 light_gray_concrete
+setblock ~11 ~120 ~1330 andesite
+fill ~12 ~120 ~1330 ~13 ~120 ~1330 light_gray_concrete
+setblock ~14 ~120 ~1330 gray_concrete
 setblock ~4 ~120 ~1331 iron_bars
-setblock ~11 ~120 ~1331 tuff
-setblock ~12 ~120 ~1331 andesite
-fill ~13 ~120 ~1331 ~14 ~120 ~1331 light_gray_concrete
-setblock ~4 ~120 ~1332 iron_bars
-setblock ~4 ~120 ~1333 cobweb
-setblock ~4 ~120 ~1334 iron_bars
+setblock ~11 ~120 ~1331 light_gray_concrete
+setblock ~12 ~120 ~1331 gray_concrete
+fill ~13 ~120 ~1331 ~14 ~120 ~1331 cracked_stone_bricks
+setblock ~4 ~120 ~1332 cobweb
+setblock ~4 ~120 ~1333 iron_bars
+setblock ~4 ~120 ~1334 cobweb
 setblock ~28 ~120 ~1341 light_gray_concrete
 fill ~29 ~120 ~1341 ~30 ~120 ~1341 andesite
 setblock ~31 ~120 ~1341 light_gray_concrete
@@ -2199,13 +2258,11 @@ setblock ~34 ~121 ~1291 andesite
 setblock ~30 ~121 ~1292 andesite
 setblock ~31 ~121 ~1293 cracked_stone_bricks
 setblock ~31 ~121 ~1294 andesite
-setblock ~39 ~121 ~1295 andesite
-setblock ~40 ~121 ~1295 gray_concrete
-fill ~41 ~121 ~1295 ~42 ~121 ~1295 light_gray_concrete
+fill ~39 ~121 ~1295 ~42 ~121 ~1295 light_gray_concrete
 setblock ~39 ~121 ~1296 andesite
-fill ~40 ~121 ~1296 ~41 ~121 ~1296 light_gray_concrete
-setblock ~42 ~121 ~1296 cracked_stone_bricks
-setblock ~39 ~121 ~1297 andesite
+setblock ~40 ~121 ~1296 cracked_stone_bricks
+fill ~41 ~121 ~1296 ~42 ~121 ~1296 light_gray_concrete
+setblock ~39 ~121 ~1297 cracked_stone_bricks
 fill ~40 ~121 ~1297 ~42 ~121 ~1297 light_gray_concrete
 setblock ~27 ~121 ~1308 gray_concrete
 setblock ~28 ~121 ~1308 tuff
@@ -2234,16 +2291,16 @@ setblock ~9 ~121 ~1328 andesite
 setblock ~10 ~121 ~1328 gray_concrete
 setblock ~11 ~121 ~1328 cracked_stone_bricks
 fill ~12 ~121 ~1328 ~13 ~121 ~1328 light_gray_concrete
-fill ~11 ~121 ~1329 ~12 ~121 ~1329 light_gray_concrete
-setblock ~13 ~121 ~1329 gray_concrete
-setblock ~14 ~121 ~1329 cracked_stone_bricks
-setblock ~11 ~121 ~1330 andesite
-setblock ~12 ~121 ~1330 light_gray_concrete
-setblock ~13 ~121 ~1330 gray_concrete
-setblock ~14 ~121 ~1330 cracked_stone_bricks
-setblock ~11 ~121 ~1331 andesite
-fill ~12 ~121 ~1331 ~13 ~121 ~1331 light_gray_concrete
-setblock ~14 ~121 ~1331 gray_concrete
+setblock ~11 ~121 ~1329 cracked_stone_bricks
+fill ~12 ~121 ~1329 ~13 ~121 ~1329 light_gray_concrete
+setblock ~14 ~121 ~1329 gray_concrete
+setblock ~11 ~121 ~1330 tuff
+setblock ~12 ~121 ~1330 andesite
+setblock ~13 ~121 ~1330 light_gray_concrete
+setblock ~14 ~121 ~1330 tuff
+setblock ~11 ~121 ~1331 cracked_stone_bricks
+setblock ~12 ~121 ~1331 light_gray_concrete
+fill ~13 ~121 ~1331 ~14 ~121 ~1331 andesite
 setblock ~28 ~121 ~1339 andesite
 setblock ~29 ~121 ~1339 light_gray_concrete
 setblock ~30 ~121 ~1339 andesite
@@ -2400,17 +2457,16 @@ setblock ~12 ~122 ~1327 gray_concrete
 setblock ~13 ~122 ~1327 light_gray_concrete
 fill ~8 ~122 ~1328 ~12 ~122 ~1328 light_gray_concrete
 setblock ~13 ~122 ~1328 gray_concrete
-setblock ~11 ~122 ~1329 andesite
-setblock ~12 ~122 ~1329 cracked_stone_bricks
-setblock ~13 ~122 ~1329 light_gray_concrete
-setblock ~14 ~122 ~1329 andesite
-setblock ~11 ~122 ~1330 cracked_stone_bricks
-fill ~12 ~122 ~1330 ~13 ~122 ~1330 light_gray_concrete
-setblock ~14 ~122 ~1330 gray_concrete
-setblock ~11 ~122 ~1331 tuff
+setblock ~11 ~122 ~1329 tuff
+setblock ~12 ~122 ~1329 andesite
+fill ~13 ~122 ~1329 ~14 ~122 ~1329 light_gray_concrete
+setblock ~11 ~122 ~1330 gray_concrete
+setblock ~12 ~122 ~1330 light_gray_concrete
+setblock ~13 ~122 ~1330 andesite
+setblock ~14 ~122 ~1330 light_gray_concrete
+setblock ~11 ~122 ~1331 light_gray_concrete
 setblock ~12 ~122 ~1331 andesite
-setblock ~13 ~122 ~1331 light_gray_concrete
-setblock ~14 ~122 ~1331 tuff
+fill ~13 ~122 ~1331 ~14 ~122 ~1331 light_gray_concrete
 setblock ~27 ~122 ~1338 tuff
 setblock ~28 ~122 ~1338 light_gray_concrete
 setblock ~29 ~122 ~1338 andesite
@@ -2423,7 +2479,7 @@ setblock ~27 ~122 ~1339 light_gray_concrete
 setblock ~28 ~122 ~1339 andesite
 fill ~29 ~122 ~1339 ~33 ~122 ~1339 light_gray_concrete
 setblock ~34 ~122 ~1339 andesite
-setblock ~8 ~122 ~1340 cobweb
+setblock ~8 ~122 ~1340 iron_bars
 fill ~27 ~122 ~1340 ~32 ~122 ~1340 light_gray_concrete
 setblock ~33 ~122 ~1340 gray_concrete
 setblock ~34 ~122 ~1340 cracked_stone_bricks
@@ -2532,7 +2588,7 @@ setblock ~40 ~123 ~1296 smoker[facing=south,lit=true]
 setblock ~41 ~123 ~1296 iron_trapdoor[half=bottom]
 setblock ~42 ~123 ~1296 air
 fill ~39 ~123 ~1297 ~42 ~123 ~1297 air
-setblock ~32 ~123 ~1298 packed_mud
+setblock ~32 ~123 ~1298 mud_bricks
 setblock ~32 ~123 ~1299 mud_bricks
 setblock ~26 ~123 ~1300 gravel
 setblock ~27 ~123 ~1300 air
@@ -3162,7 +3218,7 @@ fill ~28 ~124 ~1346 ~30 ~124 ~1346 light_gray_concrete
 fill ~31 ~124 ~1346 ~32 ~124 ~1346 andesite
 fill ~33 ~124 ~1346 ~34 ~124 ~1346 light_gray_concrete
 setblock ~8 ~124 ~1347 iron_bars
-setblock ~8 ~124 ~1348 cobweb
+setblock ~8 ~124 ~1348 iron_bars
 setblock ~8 ~124 ~1349 iron_bars
 setblock ~8 ~124 ~1350 iron_bars
 fill ~99 ~124 ~1459 ~101 ~124 ~1459 white_concrete
@@ -3592,7 +3648,7 @@ fill ~28 ~126 ~1313 ~34 ~126 ~1313 air
 setblock ~35 ~126 ~1313 light_gray_concrete
 setblock ~36 ~126 ~1313 air
 setblock ~14 ~126 ~1314 mud_brick_slab
-setblock ~15 ~126 ~1314 mud_bricks
+setblock ~15 ~126 ~1314 packed_mud
 setblock ~26 ~126 ~1314 air
 setblock ~27 ~126 ~1314 light_gray_concrete
 fill ~28 ~126 ~1314 ~34 ~126 ~1314 air
@@ -3628,10 +3684,10 @@ setblock ~21 ~126 ~1317 cracked_stone_bricks
 setblock ~22 ~126 ~1317 andesite
 fill ~23 ~126 ~1317 ~24 ~126 ~1317 light_gray_concrete
 setblock ~25 ~126 ~1317 air
-setblock ~26 ~126 ~1317 spruce_planks
+setblock ~26 ~126 ~1317 barrel[facing=up]
 setblock ~27 ~126 ~1317 andesite
 setblock ~28 ~126 ~1317 tuff
-setblock ~14 ~126 ~1318 packed_mud
+setblock ~14 ~126 ~1318 mud_bricks
 fill ~16 ~126 ~1318 ~23 ~126 ~1318 light_gray_concrete
 setblock ~24 ~126 ~1318 andesite
 setblock ~25 ~126 ~1318 light_gray_concrete
@@ -3737,7 +3793,7 @@ fill ~11 ~126 ~1331 ~14 ~126 ~1331 air
 fill ~27 ~126 ~1331 ~28 ~126 ~1331 air
 setblock ~18 ~126 ~1332 barrel[facing=up]
 fill ~27 ~126 ~1332 ~28 ~126 ~1332 air
-setblock ~18 ~126 ~1333 green_terracotta
+setblock ~18 ~126 ~1333 spruce_planks
 fill ~27 ~126 ~1333 ~28 ~126 ~1333 air
 fill ~27 ~126 ~1334 ~28 ~126 ~1334 air
 fill ~27 ~126 ~1335 ~28 ~126 ~1335 air
@@ -3920,7 +3976,7 @@ setblock ~14 ~127 ~1316 mud_brick_slab
 setblock ~15 ~127 ~1316 mud_bricks
 setblock ~16 ~127 ~1316 light_gray_concrete
 fill ~17 ~127 ~1316 ~25 ~127 ~1316 air
-setblock ~26 ~127 ~1316 barrel[facing=up]
+setblock ~26 ~127 ~1316 spruce_planks
 setblock ~27 ~127 ~1316 air
 setblock ~28 ~127 ~1316 light_gray_concrete
 setblock ~29 ~127 ~1316 mud_bricks
@@ -4325,11 +4381,10 @@ fill ~26 ~129 ~1285 ~27 ~129 ~1285 packed_mud
 setblock ~33 ~129 ~1285 mud_bricks
 fill ~25 ~129 ~1286 ~26 ~129 ~1286 mud_bricks
 fill ~27 ~129 ~1286 ~33 ~129 ~1286 air
-setblock ~34 ~129 ~1286 green_terracotta
-setblock ~35 ~129 ~1286 spruce_planks
+fill ~34 ~129 ~1286 ~35 ~129 ~1286 barrel[facing=up]
 setblock ~25 ~129 ~1287 mud_bricks
 fill ~26 ~129 ~1287 ~33 ~129 ~1287 air
-setblock ~34 ~129 ~1287 barrel[facing=up]
+setblock ~34 ~129 ~1287 green_terracotta
 setblock ~35 ~129 ~1287 mud_bricks
 fill ~26 ~129 ~1288 ~34 ~129 ~1288 air
 setblock ~36 ~129 ~1288 mud_bricks

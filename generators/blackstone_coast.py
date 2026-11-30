@@ -566,18 +566,70 @@ anchors["lighthouse_door"] = [lx - 4, ly + 1, lz]
 anchors["lighthouse_sniper"] = [lx - 2, ly + H_L + 1, lz + 2]
 
 # ---- 2h. 懸崖觀測站（北端，章節終點）
+# 2026-12-01 細節版：深色基座、風化混凝土牆、轉角柱、屋簷、窗簷、門口沙包與吊燈、屋內擺設、屋頂發電機和天線。
+# 用自己的亂數（不動到 b.rng，免得後面零件的隨機結果跟著改變）。
 ox_, oz_ = 22, 1266
 oy_ = max(g(x, z) for x in range(ox_ - 3, ox_ + 4) for z in range(oz_ - 3, oz_ + 4))
 pad(ox_ - 3, oz_ - 3, ox_ + 3, oz_ + 3, oy_)
-b.walls(ox_ - 3, oy_ + 1, oz_ - 3, ox_ + 3, oy_ + 3, oz_ + 3, "light_gray_concrete")
+_pr = random.Random(77)
+
+
+def _pk(weighted):
+    blocks, weights = zip(*weighted)
+    return lambda: _pr.choices(blocks, weights)[0]
+
+
+post_wall = _pk([("andesite", 30), ("tuff", 20), ("stone", 15), ("cracked_stone_bricks", 15), ("light_gray_concrete", 15), ("gray_concrete", 5)])
+post_base = _pk([("cobbled_deepslate", 5), ("polished_deepslate", 3), ("cracked_deepslate_bricks", 2)])
+PX1, PX2, PZ1, PZ2 = ox_ - 3, ox_ + 3, oz_ - 3, oz_ + 3
+b.walls(PX1, oy_ + 1, PZ1, PX2, oy_ + 1, PZ2, post_base)                     # 基座一圈深色
+b.walls(PX1, oy_ + 2, PZ1, PX2, oy_ + 2, PZ2, post_wall)                     # 牆身風化
+b.walls(PX1, oy_ + 3, PZ1, PX2, oy_ + 3, PZ2, "polished_andesite")           # 頂部腰線
+for (cx, cz) in [(PX1, PZ1), (PX1, PZ2), (PX2, PZ1), (PX2, PZ2)]:               # 轉角柱
+    for yy in range(oy_ + 1, oy_ + 4):
+        b.blocks[(cx, yy, cz)] = "polished_deepslate"
 b.box(ox_ - 2, oy_ + 1, oz_ - 2, ox_ + 2, oy_ + 3, oz_ + 2, "air")
-b.box(ox_ - 3, oy_ + 2, oz_ - 1, ox_ - 3, oy_ + 2, oz_ + 1, "glass_pane[north=true,south=true]")
-b.box(ox_ + 3, oy_ + 2, oz_ - 2, ox_ + 3, oy_ + 2, oz_ + 2, "glass_pane[north=true,south=true]")
-b.box(ox_, oy_ + 1, oz_ + 3, ox_, oy_ + 2, oz_ + 3, "air")
-b.box(ox_ - 3, oy_ + 4, oz_ - 3, ox_ + 3, oy_ + 4, oz_ + 3, "gray_concrete")
+b.box(ox_ - 2, oy_, oz_ - 2, ox_ + 2, oy_, oz_ + 2, "spruce_planks")    # 木地板
+# 窗：西牆 3 格、東牆 5 格（觀測窗），西窗上方加木窗簷
+b.box(PX1, oy_ + 2, oz_ - 1, PX1, oy_ + 2, oz_ + 1, "glass_pane[north=true,south=true]")
+b.box(PX2, oy_ + 2, oz_ - 2, PX2, oy_ + 2, oz_ + 2, "glass_pane[north=true,south=true]")
+for zz in range(oz_ - 1, oz_ + 2):
+    b.blocks[(PX1 - 1, oy_ + 3, zz)] = "dark_oak_trapdoor[facing=west,half=top,open=false]"
+# 南面的門：深色門框
+b.box(ox_, oy_ + 1, PZ2, ox_, oy_ + 2, PZ2, "air")
+for dx in (-1, 1):
+    b.blocks[(ox_ + dx, oy_ + 1, PZ2)] = "polished_deepslate"
+    b.blocks[(ox_ + dx, oy_ + 2, PZ2)] = "polished_deepslate"
+# 屋頂＋一圈屋簷（下半磚，看得到一道陰影線）
+b.box(PX1, oy_ + 4, PZ1, PX2, oy_ + 4, PZ2, "smooth_stone")
+for xx in range(PX1 - 1, PX2 + 2):
+    for zz in range(PZ1 - 1, PZ2 + 2):
+        if xx in (PX1 - 1, PX2 + 1) or zz in (PZ1 - 1, PZ2 + 1):
+            b.blocks[(xx, oy_ + 4, zz)] = "polished_andesite_slab[type=bottom]"
+b.blocks[(ox_ + 1, oy_ + 3, PZ2 + 1)] = "lantern[hanging=true]"            # 門口吊燈（在走道旁邊，不擋頭）
+b.blocks[(ox_ - 1, oy_ + 3, oz_)] = "lantern[hanging=true]"               # 屋內吊燈
+# 門口兩側沙包
+for (sx, sz) in [(ox_ - 2, PZ2 + 1), (ox_ - 2, PZ2 + 2), (ox_ + 2, PZ2 + 1), (ox_ + 2, PZ2 + 2)]:
+    gy = g(sx, sz)
+    if oy_ - 2 <= gy <= oy_ + 1:
+        b.blocks[(sx, gy + 1, sz)] = sandbag()
+        b.blocks[(sx, gy + 2, sz)] = "mud_brick_slab"
+# 屋內擺設（留出南門→梯子、南門→東側後門的走道）
+b.blocks[(ox_ - 2, oy_ + 1, oz_ - 2)] = "cartography_table"               # 地圖桌
+b.blocks[(ox_ - 2, oy_ + 1, oz_)] = "spruce_slab[type=top]"               # 西窗下的書桌
+b.blocks[(ox_ - 1, oy_ + 1, oz_)] = "spruce_stairs[facing=east]"          # 椅子
+b.blocks[(ox_ - 2, oy_ + 1, oz_ + 2)] = "barrel[facing=up]"
+b.blocks[(ox_ - 2, oy_ + 2, oz_ + 2)] = "barrel[facing=up]"
+b.blocks[(ox_ + 2, oy_ + 1, oz_ + 2)] = "green_terracotta"                # 彈藥箱
+b.blocks[(ox_ + 2, oy_ + 1, oz_ - 2)] = "loom"                           # 無線電台
+# 屋頂：發電機、排氣管、天線桅杆（橫臂＋頂端避雷針）
+b.blocks[(ox_ + 2, oy_ + 5, oz_ + 2)] = "blast_furnace[facing=west]"
+b.blocks[(ox_ + 2, oy_ + 6, oz_ + 2)] = "iron_bars"
 for yy in range(oy_ + 5, oy_ + 12):
     b.blocks[(ox_ + 2, yy, oz_ - 2)] = "lightning_rod" if yy == oy_ + 11 else "iron_bars"
-b.blocks[(ox_ + 2, oy_ + 1, oz_ - 2)] = "loom"
+for dz in (-1, 1):
+    b.blocks[(ox_ + 2, oy_ + 9, oz_ - 2 + dz)] = "lightning_rod[facing=south]" if dz > 0 else "lightning_rod[facing=north]"
+b.blocks[(ox_ + 1, oy_ + 5, oz_ - 2)] = "polished_deepslate_slab"          # 桅杆底座
 anchors["observation_post"] = [ox_, oy_ + 1, oz_]
 
 # ---- 2h2. 散佈的模組化零件
