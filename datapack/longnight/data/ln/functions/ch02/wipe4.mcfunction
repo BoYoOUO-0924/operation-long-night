@@ -6,3 +6,4 @@ execute if score #ph ln matches 2 if score #ci ln matches 2 run function ln:ch02
 execute if score #ph ln matches 2 if score #ci ln matches 3 run function ln:ch02/fire3
 execute if score #ph ln matches 3 run scoreboard players set #pt ln 500
 execute if score #ph ln matches 1 run scoreboard players set #pt ln 0
+function ln:ch02/sniper

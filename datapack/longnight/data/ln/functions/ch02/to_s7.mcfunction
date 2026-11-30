@@ -17,5 +17,6 @@ setblock 43 65 1262 air
 setblock 43 66 1262 air
 lnhud tint @a 80FFFFFF 20 flash
 lnhud music @a ch05_after 80
-execute if score #esc ln matches 1.. run lnhud cutscene @a ln:ch02_ending_esc
+execute if score #esc ln matches 3.. run lnhud cutscene @a ln:ch02_ending_all
+execute if score #esc ln matches 1..2 run lnhud cutscene @a ln:ch02_ending_esc
 execute if score #esc ln matches 0 run lnhud cutscene @a ln:ch02_ending_noesc

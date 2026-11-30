@@ -360,6 +360,7 @@ fn("start", [
     "weather clear 1000000",
     "scoreboard objectives add ln_snk minecraft.custom:minecraft.sneak_time",
     "scoreboard objectives add ln_dmg minecraft.custom:minecraft.damage_taken",
+    "scoreboard objectives add ln_cp dummy",
     "gamemode adventure @a",
     "gamerule naturalRegeneration false",
     "effect give @a instant_health 1 9 true",
@@ -487,18 +488,18 @@ fn("to_roof", ROOF_TP + [f"execute as {P} unless score @s ln_pid matches 1.. run
 
 # ---- 2 望遠鏡：回觀測站拿望遠鏡，標記三個能量源
 CLUES = [("vent", A["vent"]), ("cable", A["cable"]), ("crack", A["crack"])]
-ZONES = [(c[0] + dx, surf(c[0] + dx, c[2] + dz) + 14, c[2] + dz) for (_, c), (dx, dz) in zip(CLUES, [(6, -10), (-8, 6), (8, 10)])]
+ZONES = [(c[0] + dx, surf(c[0] + dx, c[2] + dz) + 14, c[2] + dz) for (_, c), (dx, dz) in zip(CLUES, [(9, -15), (-12, 9), (12, 15)])]
 
 
 def eye_dist(p):
     return math.dist((SEAT[0], SEAT[1] + 1.6, SEAT[2]), p)
 
 
-def scoped(target_tag, center, who="@a[tag=ln_scope]", R=6, flag="#hit"):
+def scoped(target_tag, center, who="@a[tag=ln_scope]", R=6, flag="#hit", step=6):
     """視線（從眼睛往前 D 格）落在目標 R 格內 → flag = 1"""
     d0 = int(eye_dist(center))
     out = [f"scoreboard players set {flag} ln 0"]
-    for D in range(max(20, d0 - 40), d0 + 41, 6):
+    for D in range(max(20, d0 - 40), d0 + 41, step):
         out.append(f"execute if score {flag} ln matches 0 as {who} at @s anchored eyes positioned ^ ^ ^{D} "
                    f"if entity @e[tag={target_tag},distance=..{R}] run scoreboard players set {flag} ln 1")
     return out
@@ -531,7 +532,7 @@ s2 = [
     "execute as @e[tag=c2_zone] at @s run particle minecraft:dust 0.4 0.8 1 3 ~ ~ ~ 4 3 4 0 2 force @a",
 ]
 for nm, c in CLUES:
-    fn(f"scope_{nm}", [*scoped(f"c2_clue_{nm}", c),
+    fn(f"scope_{nm}", [*scoped(f"c2_clue_{nm}", c, R=4.5, step=3),
                         f"execute if score #hit ln matches 1 run scoreboard players add #mk_{nm} ln 1",
                         f"execute if score #hit ln matches 1 run title @a[tag=ln_scope] actionbar {jtext({'text': '鎖定中……', 'color': '#7FD8FF'})}",
                         f"execute if score #hit ln matches 0 run scoreboard players set #mk_{nm} ln 0",
@@ -602,6 +603,7 @@ fn("to_s4", [
     label("c2_seatlbl", (SEAT[0] - 0.5, SEAT[1], SEAT[2] - 0.5), "探照燈（右鍵操作）", "#F0E0A0", dy=2.4),
     "lnhud music @a ch05_battle 40",
     f"function {NS}/to_roof",
+    f"function {NS}/sniper",
 ])
 end_f = dialogue("funeral")
 # 反擊失敗：飛彈從各艦飛向巨砲，在護盾上炸開
@@ -641,7 +643,9 @@ for ci in range(1, 4):
         f"bossbar set ln:obj name {jtext(bar_c)}", "bossbar set ln:obj color blue",
         "execute as @a at @s run playsound minecraft:entity.warden.sonic_charge master @s ~ ~ ~ 1.5 0.5",
         "lnhud tint @a 5060A0FF 30 flash",
-        *([event("evt_charge1"), f"function {NS}/sniper"] if ci == 1 else []),
+        *([event("evt_charge1")] if ci == 1 else []),
+        f"function {NS}/sniper",                 # 狙擊手被打掉了 → 每次充能重新上一個
+        "scoreboard players set #sn ln -20",
         f"execute unless entity @a[tag=c2_op] run {event('evt_nolight')}",
         "execute as @e[tag=c2_glow] run data merge entity @s {block_state:{Name:\"minecraft:sea_lantern\"}}",
     ])
@@ -655,6 +659,7 @@ for ci in range(1, 4):
         f"execute if score #tm ln matches 0 as @a at @s run playsound minecraft:block.beacon.ambient master @s ~ ~ ~ 2 {0.5 + 0.4 * ci / 3:.2f}",
         f"execute if score #blinded ln matches 0 if entity @a[tag=c2_op] run function {NS}/beam_check",
         f"execute if entity @a[tag=c2_op] if entity @e[tag=c2_sniper] run function {NS}/laser",
+        "execute unless entity @a[tag=c2_op] run scoreboard players set #sn ln -20",
         f"execute if score #pt ln matches {CHARGE[ci - 1]}.. run function {NS}/fire{ci}",
     ])
     hit_line = line(mz, ship_c, 5, "minecraft:end_rod", "0.1 0.1 0.1 0 2")
@@ -692,13 +697,29 @@ for ci in range(1, 4):
     ])
 fn("after1", [event("evt_after1")])
 fn("after2", [event("evt_after2")])
+# 狙擊手：紅點穩穩照在燈座上 3 秒（嗶聲越來越快）就開一槍，把人打下燈座。只有這一槍會把人打下來。
+SN_AIM = 60
 fn("laser", [
-    *[f"execute as @e[tag=c2_sniper] at @s anchored eyes facing entity @a[tag=c2_op,limit=1] eyes run particle minecraft:dust 1 0.1 0.1 0.7 ^ ^ ^{k} 0 0 0 0 1 force @a"
+    "scoreboard players add #sn ln 1",
+    *[f"execute if score #sn ln matches 0.. as @e[tag=c2_sniper] at @s anchored eyes facing entity @a[tag=c2_op,limit=1] eyes run particle minecraft:dust 1 0.1 0.1 0.7 ^ ^ ^{k} 0 0 0 0 1 force @a"
       for k in range(2, 44, 2)],
-    "execute as @a[tag=c2_op] at @s anchored eyes run particle minecraft:dust 1 0 0 1.5 ^ ^ ^0.6 0 0 0 0 1 force @s",
+    "execute if score #sn ln matches 0.. as @a[tag=c2_op] at @s anchored eyes run particle minecraft:dust 1 0 0 1.5 ^ ^ ^0.6 0 0 0 0 1 force @s",
+    *[f"execute if score #sn ln matches {t} as @a[tag=c2_op] at @s run playsound minecraft:block.note_block.bit master @a ~ ~ ~ 1.5 {1.2 + t / 100:.2f}"
+      for t in (0, 20, 35, 45, 52, 57)],
+    f"execute if score #sn ln matches 0.. as @a[tag=c2_op] run title @s actionbar {jtext({'text': '狙擊手的紅點在你身上！', 'color': '#FF6060'})}",
+    f"execute if score #sn ln matches {SN_AIM}.. run function {NS}/sniper_shot",
+])
+fn("sniper_shot", [
+    "scoreboard players set #sn ln -40",
+    "execute as @e[tag=c2_sniper] at @s run playsound minecraft:entity.firework_rocket.blast master @a ~ ~ ~ 4 0.5",
+    *[f"execute as @e[tag=c2_sniper] at @s anchored eyes facing entity @a[tag=c2_op,limit=1] eyes run particle minecraft:crit ^ ^ ^{k} 0 0 0 0 1 force @a"
+      for k in range(2, 44, 3)],
+    "execute as @a[tag=c2_op] run damage @s 4 minecraft:arrow",
+    f"execute as @a[tag=c2_op] run function {NS}/seat_off",
 ])
 fn("sniper", [f"execute unless entity @e[tag=c2_sniper] run " + enemy(A["sniper"], "red_sniper", 0, A["sniper"], hunt=96, tag="c2_sniper", wpr=1),
-              "team join ln_red @e[tag=ln_new]", "effect give @e[tag=ln_new] glowing 10 0 true", "tag @e[tag=ln_new] remove ln_new", DRESS_LATER])
+              "execute as @e[tag=c2_sniper,tag=ln_new] run data merge entity @s {NoAI:1b}",
+              "team join ln_red @e[tag=ln_new]", "effect give @e[tag=ln_new] glowing infinite 0 true", "tag @e[tag=ln_new] remove ln_new", DRESS_LATER])
 fn("beam_check", [
     *scoped("c2_lens", (PIV[0], GY + LENS_H, PIV[2]), who="@a[tag=c2_op]", R=8, flag="#bh"),
     "execute if score #bh ln matches 1 run scoreboard players add #bl ln 1",
@@ -750,7 +771,6 @@ fn("light", [
     f"execute as @a[tag=c2_op] run tp @s {SEAT[0]} {SEAT[1]} {SEAT[2]}",
     f"execute as @a[tag=c2_op] at @s anchored eyes run tp @e[tag=c2_beam] ^ ^-0.3 ^0.8 ~ ~",
     f"execute as @a[tag=c2_op,scores={{ln_snk=1..}}] run function {NS}/seat_off",
-    f"execute as @a[tag=c2_op,scores={{ln_dmg=1..}}] run function {NS}/seat_off",
     f"execute as @a[tag=c2_op] run title @s actionbar {jtext({'text': '探照燈：光束跟著視線　對準巨砲的瞄準器（發藍光）　可以用望遠鏡放大　蹲下離開', 'color': '#F0E0A0'})}",
     "scoreboard players set @a ln_snk 0",
     "scoreboard players set @a ln_dmg 0",
@@ -827,6 +847,10 @@ fn("to_s6", [
     "scoreboard players set #seg ln 0",
     "scoreboard players set #fox ln 0",
     "scoreboard players set #ai ln 0",
+    "scoreboard players set #hold ln 0",
+    "scoreboard players set @a ln_cp 0",
+    f"tp {P} 23.5 111 1266.5 -90 0",
+    "tp @e[tag=ln_baiya] 23.5 111 1265.3 -90 0", "tp @e[tag=ln_tank] 22.5 111 1267.5 -90 0", "tp @e[tag=ln_fox] 22.5 111 1265.5 -90 0",
     f'summon marker {ROUTE[0][0]} {ROUTE[0][1]} {ROUTE[0][2]} {{Tags:["ln","c2_aim"]}}',
     "bossbar set ln:obj visible false",
     f"lnhud waypoint @a {xyz(A['cave_mouth'])}",
@@ -859,21 +883,33 @@ fn("aim_fire", [
     "execute as @e[tag=c2_aim] at @s as @a[gamemode=adventure,distance=..3] run function " + NS + "/beam_hit",
     "execute as @a at @s run lnhud tint @s 30A0D0FF 8 flash",
 ])
-# 被瞄準光打中、或掉下崖道（落水）→ 傳回最近通過的檢查點並倒地（落後的人要從那裡重跑，等隊友回頭救或 NPC 來救）
-back = [f"execute if score #seg ln matches {i} run tp @s {xyz(CPS[i])}" for i in range(3)]
-fn("beam_hit", back + ["damage @s 100 minecraft:explosion"])
-fn("fell", back + ["damage @s 100 minecraft:fall"])
+# 被瞄準光打中、或掉下崖道（落水）→ 退回「自己」最近通過的檢查點（不倒地），崖道重蓋，
+# 光點退到那個檢查點後面 4 個路點、停 3 秒，讓他重跑一小段
+back = [f"execute if score @s ln_cp matches {i} run tp @s {xyz(CPS[i])}" for i in range(3)]
+back_fx = [
+    "effect give @s blindness 2 0 true", "effect give @s slowness 2 1 true",
+    f"title @s actionbar {jtext({'text': '被打中了！退回檢查點', 'color': '#FF8080'})}",
+    "execute positioned 0 0 0 run function ln:build/ch02_path",
+    f"execute if score #fox ln matches 1 run {'fill 42 86 1274 43 90 1274'} barrier replace air",
+    *[f"execute if score @s ln_cp matches {i} if score #ai ln matches {max(0, CP_IDX[i] - 4) + 1}.. run function {NS}/aim_back{i}" for i in range(3)],
+    "scoreboard players set #hold ln 60",
+]
+for i in range(3):
+    fn(f"aim_back{i}", [f"scoreboard players set #ai ln {max(0, CP_IDX[i] - 4)}", f"tp @e[tag=c2_aim] {xyz(ROUTE[max(0, CP_IDX[i] - 4)])}"])
+fn("beam_hit", back + ["damage @s 4 minecraft:explosion"] + back_fx)
+fn("fell", back + back_fx)
 CAVE_SEL = "x=31,y=62,z=1256,dx=13,dy=10,dz=13"
 fn("s6", [
     f"function {NS}/dlg/s6",
     f"function {NS}/lens_follow",
-    "execute if score #t ln matches 200.. run function " + NS + "/aim_move",
+    "execute if score #hold ln matches 1.. run scoreboard players remove #hold ln 1",
+    "execute if score #t ln matches 120.. unless score #hold ln matches 1.. run function " + NS + "/aim_move",
     "execute if score #t ln matches 20.. run function " + NS + "/aim_beam",
     "scoreboard players operation #tm ln = #t ln", "scoreboard players set #k ln 80", "scoreboard players operation #tm ln %= #k ln",
-    f"execute if score #t ln matches 280.. if score #tm ln matches 0 run function {NS}/aim_fire",
+    f"execute if score #t ln matches 200.. if score #tm ln matches 0 unless score #hold ln matches 1.. run function {NS}/aim_fire",
     f"execute as {P} at @s if block ~ ~ ~ water unless entity @s[{CAVE_SEL}] run function {NS}/fell",
     # 檢查點
-    *[f"execute if score #seg ln matches {i - 1} positioned {xyz(CPS[i])} if entity {P.replace(']', ',distance=..3]')} run function {NS}/cp{i}" for i in (1, 2)],
+    *[f"execute positioned {xyz(CPS[i])} as {P.replace(']', f',distance=..3,scores={{ln_cp={i - 1}}}]')} run function {NS}/cp{i}" for i in (1, 2)],
     # 狐狸被震倒（窄路）
     f"execute if score #fox ln matches 0 positioned {xyz(A['narrow'])} if entity {P.replace(']', ',distance=..9]')} run function {NS}/fox_down",
     f"execute if score #fox ln matches 1 run function {NS}/fox_wait",
@@ -886,8 +922,10 @@ fn("cave_check", [
     f"execute if score #out ln matches 0 run function {NS}/to_s7",
 ])
 for i in (1, 2):
-    fn(f"cp{i}", [f"scoreboard players set #seg ln {i}", f"tp @e[tag=ln_ally] {xyz(CPS[i])}",
-                  f"title @a actionbar {jtext({'text': '檢查點', 'color': '#A0E0A0'})}"])
+    fn(f"cp{i}", [f"scoreboard players set @s ln_cp {i}",
+                  f"execute if score #seg ln matches {i - 1} run tp @e[tag=ln_ally] {xyz(CPS[i])}",
+                  f"execute if score #seg ln matches {i - 1} run scoreboard players set #seg ln {i}",
+                  f"title @s actionbar {jtext({'text': '檢查點', 'color': '#A0E0A0'})}"])
 NAR = A["narrow"]
 BARRIER = "fill 42 86 1274 43 90 1274"          # 狐狸南側（前方）一道隱形牆：要扶起她才過得去
 fn("fox_down", [
@@ -899,6 +937,10 @@ fn("fox_down", [
     "lnhud anim @e[tag=ln_fox] sit_pilot",
     f"particle minecraft:electric_spark {xyz(NAR)} 0.3 0.3 0.3 0.3 40 force @a",
     f"{BARRIER} barrier replace air",
+    disp((42.1, 88, 1274.1), "cobbled_deepslate", ["c2_rubble"], (0, 0, 0), (1.0, 1.1, 0.8), rot=(15, 0), vr=4),
+    disp((43.0, 88, 1274.2), "deepslate", ["c2_rubble"], (0, 0, 0), (0.9, 0.8, 0.9), rot=(-20, 0), vr=4),
+    disp((42.6, 88.9, 1274.0), "cobbled_deepslate", ["c2_rubble"], (0, 0, 0), (0.7, 0.6, 0.7), rot=(40, 0), vr=4),
+    "particle minecraft:block cobbled_deepslate 42.9 89 1274.4 1 1 0.4 0 60 force @a",
     button("c2_foxbtn", NAR, 1.6, 1.6),
     label("c2_foxlbl", (NAR[0] - 0.5, NAR[1], NAR[2] - 0.5), "扶起狐狸（右鍵）", "#8CE08C", dy=1.8),
     event("evt_fox_down"),
@@ -909,6 +951,8 @@ fn("fox_wait", [
     f"execute if score #fx ln matches 160.. run function {NS}/fox_tank",
 ])
 fox_release = ["scoreboard players set #fox ln 2", "kill @e[tag=c2_foxbtn]", "kill @e[tag=c2_foxlbl]", f"{BARRIER} air replace barrier",
+               "kill @e[tag=c2_rubble]", "particle minecraft:block cobbled_deepslate 42.9 88.5 1274.4 1 0.6 0.4 0 50 force @a",
+               "playsound minecraft:block.deepslate.break master @a 42.9 88 1274.4 1.5 0.7",
                "lnhud anim @e[tag=ln_fox] stop", "execute as @e[tag=ln_fox] run data merge entity @s {NoAI:0b}"]
 fn("fox_up", fox_release + [event("evt_fox_up")])
 fn("fox_tank", fox_release + [f"tp @e[tag=ln_tank] {NAR[0]} {NAR[1]} {NAR[2] - 1.5}", event("evt_fox_tank")])
@@ -926,7 +970,8 @@ fn("to_s7", [
     "setblock 43 65 1262 air", "setblock 43 66 1262 air",
     "lnhud tint @a 80FFFFFF 20 flash",
     "lnhud music @a ch05_after 80",
-    f"execute if score #esc ln matches 1.. run lnhud cutscene @a ln:ch02_ending_esc",
+    f"execute if score #esc ln matches 3.. run lnhud cutscene @a ln:ch02_ending_all",
+    f"execute if score #esc ln matches 1..2 run lnhud cutscene @a ln:ch02_ending_esc",
     f"execute if score #esc ln matches 0 run lnhud cutscene @a ln:ch02_ending_noesc",
 ])
 fn("s7", [f"function {NS}/embers"])
@@ -960,6 +1005,7 @@ fn("wipe4", [
     *[f"execute if score #ph ln matches 2 if score #ci ln matches {ci} run function {NS}/fire{ci}" for ci in (1, 2, 3)],
     f"execute if score #ph ln matches 3 run scoreboard players set #pt ln {GAP - 10 * TPS}",
     f"execute if score #ph ln matches 1 run scoreboard players set #pt ln 0",
+    f"function {NS}/sniper",
 ])
 fn("wipe6", [
     "execute positioned 0 0 0 run function ln:build/ch02_path",
@@ -967,10 +1013,13 @@ fn("wipe6", [
     *[f"execute if score #seg ln matches {i} run tp @e[tag=ln_ally] {xyz(CPS[i])}" for i in range(3)],
     *[f"execute if score #seg ln matches {i} run scoreboard players set #ai ln {max(0, CP_IDX[i] - 4)}" for i in range(3)],
     *[f"execute if score #seg ln matches {i} run tp @e[tag=c2_aim] {xyz(ROUTE[max(0, CP_IDX[i] - 4)])}" for i in range(3)],
-    "scoreboard players set #t ln 200",
+    "scoreboard players operation @a ln_cp = #seg ln",
+    "scoreboard players set #hold ln 0",
+    "scoreboard players set #t ln 160",
     # 狐狸：還沒扶起來就全滅 → 拿掉隱形牆、讓她站起來，下次經過窄路再倒一次；已經扶起來的就不再重演
     f"execute if score #fox ln matches 1 run {BARRIER} air replace barrier",
     "execute if score #fox ln matches 1 run kill @e[tag=c2_foxbtn]", "execute if score #fox ln matches 1 run kill @e[tag=c2_foxlbl]",
+    "execute if score #fox ln matches 1 run kill @e[tag=c2_rubble]",
     "execute if score #fox ln matches 1 run lnhud anim @e[tag=ln_fox] stop",
     "execute if score #fox ln matches 1 as @e[tag=ln_fox] run data merge entity @s {NoAI:0b}",
     "execute if score #fox ln matches 1 run scoreboard players set #fox ln 0",

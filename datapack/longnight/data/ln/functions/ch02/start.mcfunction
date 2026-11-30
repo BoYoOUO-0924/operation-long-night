@@ -15,6 +15,7 @@ time set 18000
 weather clear 1000000
 scoreboard objectives add ln_snk minecraft.custom:minecraft.sneak_time
 scoreboard objectives add ln_dmg minecraft.custom:minecraft.damage_taken
+scoreboard objectives add ln_cp dummy
 gamemode adventure @a
 gamerule naturalRegeneration false
 effect give @a instant_health 1 9 true
