@@ -166,9 +166,9 @@ def muzzle(yaw):
 
 
 # ================================================================== 隊友
-ALLIES = [("ln_baiya", "白鴉", "aqua", "blue_sniper", 1, (23.5, 111, 1267.5)),
-          ("ln_tank", "戰車", "gold", "blue_support", 2, (23.4, 111, 1264.6)),
-          ("ln_fox", "狐狸", "green", "blue_assault", 3, (21.2, 111, 1264.8))]
+ALLIES = [("ln_baiya", "白鴉", "aqua", "ln_baiya", 1, (23.5, 111, 1267.5)),
+          ("ln_tank", "戰車", "gold", "ln_tank", 2, (23.4, 111, 1264.6)),
+          ("ln_fox", "狐狸", "green", "ln_fox", 3, (21.2, 111, 1264.8))]
 
 
 def summon_ally(tag, name, color, template, slot, pos):

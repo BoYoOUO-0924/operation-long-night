@@ -129,9 +129,7 @@ def wp(p, r=3, hunt=None, extra=""):
 
 # ================================================================== 裝備外觀（ZeroContact 頭盔／防彈衣）
 GEAR = {  # 選擇器條件 → (頭盔, 防彈衣)
-    "tag=ln_baiya": ("helmet_tbh_iiia", "armor_jpc_v1"),
-    "tag=ln_tank": ("helmet_bastion_black", "armor_6b43"),
-    "tag=ln_fox": ("helmet_phonetalker_iiia", "armor_avs"),
+    # 白鴉、戰車、狐狸不穿 ZeroContact：外型由自訂皮膚決定（tools/make_skins.py），頭盔和背心會蓋住兜帽、彈鏈
     'nbt={template:"red_assault"}': ("helmet_6b47_ratnik_arc", "armor_6b23_1"),
     'nbt={template:"red_support"}': ("helmet_6b47_ratnik_emr", "armor_6b23_2"),
     'nbt={template:"red_sniper"}': ("cap_boss", "armor_6b2"),
@@ -147,9 +145,9 @@ DRESS_LATER = "schedule function ln:ch05/dress 2t replace"
 
 # ================================================================== 隊友
 ALLIES = [  # tag, 名字, 顏色, 模板, 跟隨站位
-    ("ln_baiya", "白鴉", "aqua", "blue_sniper", 1),
-    ("ln_tank", "戰車", "gold", "blue_support", 2),
-    ("ln_fox", "狐狸", "green", "blue_assault", 3),
+    ("ln_baiya", "白鴉", "aqua", "ln_baiya", 1),
+    ("ln_tank", "戰車", "gold", "ln_tank", 2),
+    ("ln_fox", "狐狸", "green", "ln_fox", 3),
     ("ln_officer", "情報官", "gray", "ln_officer", 4),
 ]
 

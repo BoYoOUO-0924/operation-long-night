@@ -316,7 +316,83 @@
     },
     "skin": [
       {
-        "id": "tacznpcs:entity/default.png"
+        "id": "lnai:entity/skin/officer.png"
+      }
+    ]
+  },
+  "ln_baiya": {
+    "aligned": [
+      "blue",
+      "players"
+    ],
+    "opposed": [
+      "red",
+      "monster"
+    ],
+    "equipment": {
+      "table": "ln:npc/ally_sniper",
+      "dropChances": {
+        "mainhand": 0,
+        "head": 0,
+        "chest": 0,
+        "legs": 0,
+        "feet": 0
+      }
+    },
+    "skin": [
+      {
+        "id": "lnai:entity/skin/baiya.png"
+      }
+    ]
+  },
+  "ln_tank": {
+    "aligned": [
+      "blue",
+      "players"
+    ],
+    "opposed": [
+      "red",
+      "monster"
+    ],
+    "equipment": {
+      "table": "ln:npc/ally_support",
+      "dropChances": {
+        "mainhand": 0,
+        "head": 0,
+        "chest": 0,
+        "legs": 0,
+        "feet": 0
+      }
+    },
+    "skin": [
+      {
+        "id": "lnai:entity/skin/tank.png"
+      }
+    ]
+  },
+  "ln_fox": {
+    "aligned": [
+      "blue",
+      "players"
+    ],
+    "opposed": [
+      "red",
+      "monster"
+    ],
+    "equipment": {
+      "table": "ln:npc/ally_assault",
+      "dropChances": {
+        "mainhand": 0,
+        "head": 0,
+        "chest": 0,
+        "legs": 0,
+        "feet": 0
+      }
+    },
+    "skin": [
+      {
+        "id": "lnai:entity/skin/fox.png",
+        "slim": true
       }
     ]
   }

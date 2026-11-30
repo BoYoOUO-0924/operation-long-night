@@ -89,9 +89,9 @@ for i, p in enumerate(P["pilots"]):
         f'{{id:"minecraft:leather_chestplate",Count:1b,tag:{{display:{{color:5592405}}}}}},{{id:"zerocontact:helmet_airframe",Count:1b}}]}}')
 # 獵犬小隊（第二階段會加閒聊；現在先就定位）
 SQUAD = [  # tag, 名字, 顏色, 模板, 位置, 面向, 動作, 頭盔, 防彈衣
-    ("lb_tank", "戰車", "gold", "blue_support", P["tank"], 90, "sit_pilot", "helmet_bastion_black", "armor_6b43"),
-    ("lb_baiya", "白鴉", "aqua", "blue_sniper", P["baiya"], 90, "guard", "helmet_tbh_iiia", "armor_jpc_v1"),
-    ("lb_fox", "狐狸", "green", "blue_assault", P["fox"], -90, "wrist_tap", "helmet_phonetalker_iiia", "armor_avs"),
+    ("lb_tank", "戰車", "gold", "ln_tank", P["tank"], 90, "sit_pilot", "helmet_bastion_black", "armor_6b43"),
+    ("lb_baiya", "白鴉", "aqua", "ln_baiya", P["baiya"], 90, "guard", "helmet_tbh_iiia", "armor_jpc_v1"),
+    ("lb_fox", "狐狸", "green", "ln_fox", P["fox"], -90, "wrist_tap", "helmet_phonetalker_iiia", "armor_avs"),
 ]
 for tag, name, color, tpl, pos, yaw, _, _, _ in SQUAD:
     y = pos[1] - 0.25 if tag == "lb_tank" else pos[1]
@@ -100,9 +100,7 @@ for tag, name, color, tpl, pos, yaw, _, _, _ in SQUAD:
         f"CustomName:'{json.dumps({'text': name, 'color': color}, ensure_ascii=False)}',"
         f'NoAI:1b,NoGravity:1b,Invulnerable:1b,PersistenceRequired:1b,Rotation:[{yaw}f,0f],Tags:["ln_lobby","lb_squad","{tag}"]}}')
 place.append("schedule function ln:lobby/dress 3t replace")
-fn("dress", [cmd for tag, *_r, helm, vest in SQUAD for cmd in (
-    f"item replace entity @e[tag={tag}] armor.head with zerocontact:{helm}",
-    f"item replace entity @e[tag={tag}] armor.chest with zerocontact:{vest}")] + ["function ln:lobby/anims"])
+fn("dress", ["function ln:lobby/anims"])   # 隊友外型改由自訂皮膚決定，不再穿 ZeroContact
 fn("anims", [f"lnhud anim @e[tag=lb_pilot] sit_pilot"] + [f"lnhud anim @e[tag={t}] {a}" for t, _n, _c, _t, _p, _y, a, *_ in SQUAD])
 
 # 作戰桌：章節標題、狀態、按鈕（互動實體 + 文字）

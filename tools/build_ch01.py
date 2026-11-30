@@ -137,8 +137,8 @@ DRESS_LATER = "schedule function ln:ch05/dress 2t replace"     # 沿用第五章
 PLAYER_GEAR = ("helmet_airframe", "armor_defender_2")
 
 # ================================================================== 隊友（傘降時就在空中，跟著玩家）
-ALLIES = [("ln_baiya", "白鴉", "aqua", "blue_sniper", 1), ("ln_tank", "戰車", "gold", "blue_support", 2),
-          ("ln_fox", "狐狸", "green", "blue_assault", 3)]
+ALLIES = [("ln_baiya", "白鴉", "aqua", "ln_baiya", 1), ("ln_tank", "戰車", "gold", "ln_tank", 2),
+          ("ln_fox", "狐狸", "green", "ln_fox", 3)]
 BEACON = A["beacon"]
 DROP = [(122, 300, 1406), (126, 300, 1414), (122, 300, 1422), (128, 300, 1428)]   # 緩降約每秒 6 格 → 約 40 秒落地
 
