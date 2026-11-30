@@ -84,7 +84,7 @@
       "monster"
     ],
     "equipment": {
-      "table": "battle:npc/red_assault",
+      "table": "ln:npc/enemy_assault",
       "dropChances": {
         "mainhand": 0,
         "head": 0,
@@ -95,10 +95,7 @@
     },
     "skin": [
       {
-        "id": "tacznpcs:entity/illager1.png"
-      },
-      {
-        "id": "tacznpcs:entity/illager2.png"
+        "id": "lnai:entity/skin/enemy.png"
       }
     ]
   },
@@ -112,7 +109,7 @@
       "monster"
     ],
     "equipment": {
-      "table": "battle:npc/red_support",
+      "table": "ln:npc/enemy_support",
       "dropChances": {
         "mainhand": 0,
         "head": 0,
@@ -123,10 +120,7 @@
     },
     "skin": [
       {
-        "id": "tacznpcs:entity/illager1.png"
-      },
-      {
-        "id": "tacznpcs:entity/illager2.png"
+        "id": "lnai:entity/skin/enemy.png"
       }
     ]
   },
@@ -140,7 +134,7 @@
       "monster"
     ],
     "equipment": {
-      "table": "battle:npc/red_sniper",
+      "table": "ln:npc/enemy_sniper",
       "dropChances": {
         "mainhand": 0,
         "head": 0,
@@ -151,10 +145,7 @@
     },
     "skin": [
       {
-        "id": "tacznpcs:entity/illager1.png"
-      },
-      {
-        "id": "tacznpcs:entity/illager2.png"
+        "id": "lnai:entity/skin/enemy.png"
       }
     ]
   },
@@ -168,7 +159,7 @@
       "monster"
     ],
     "equipment": {
-      "table": "battle:npc/red_cqb",
+      "table": "ln:npc/enemy_cqb",
       "dropChances": {
         "mainhand": 0,
         "head": 0,
@@ -179,10 +170,7 @@
     },
     "skin": [
       {
-        "id": "tacznpcs:entity/illager1.png"
-      },
-      {
-        "id": "tacznpcs:entity/illager2.png"
+        "id": "lnai:entity/skin/enemy.png"
       }
     ]
   },

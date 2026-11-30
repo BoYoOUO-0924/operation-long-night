@@ -491,7 +491,59 @@ def nightwatch():
     return s.save("nightwatch")
 
 
-CHARS = [("白鴉", baiya), ("戰車", tank), ("狐狸", fox), ("情報官", officer), ("守夜人", nightwatch)]
+# ================================================================== 敵軍士兵
+def enemy():
+    s = Skin(66)
+    camo = [rgb("23252a"), rgb("2e3138"), rgb("1b1c20"), rgb("34363c")]
+    gear, gear_d, red = rgb("2b2c2e"), rgb("1c1d1f"), rgb("b3202a")
+    eye = rgb("ff3030")
+    # 頭：整顆被防毒面具包住，兩個紅色圓鏡片、中間濾罐
+    s.fill("head", "all", rgb("18191b"), 3)
+    s.rect("head", "front", 1, 3, 2, 2, eye, 0); s.rect("head", "front", 5, 3, 2, 2, eye, 0)
+    s.px("head", "front", 1, 3, rgb("ff8a7a")); s.px("head", "front", 5, 3, rgb("ff8a7a"))  # 反光
+    s.rect("head", "front", 3, 5, 2, 2, rgb("2c2d30"), 2); s.px("head", "front", 3, 6, rgb("0c0c0c")); s.px("head", "front", 4, 6, rgb("0c0c0c"))
+    s.rect("head", "front", 6, 6, 2, 2, rgb("232427"), 2)  # 側邊濾罐
+    s.rect("head", "left", 0, 5, 3, 2, rgb("232427"), 2)
+    # 帽子層：黑色戰術頭盔＋夜視鏡座＋耳罩
+    s.fill("hat", "top", rgb("1f2023"), 3)
+    for f in SIDES:
+        w, _ = s.size("hat", f)
+        s.rect("hat", f, 0, 0, w, 2, rgb("1f2023"), 3)
+    s.rect("hat", "front", 3, 0, 2, 2, rgb("101012"), 1)  # 夜視鏡座
+    for side in ("right", "left"):
+        s.rect("hat", side, 3, 3, 3, 3, rgb("3b3e35"), 3)  # 耳罩
+        s.px("hat", side, 1, 1, rgb("0f0f10")); s.px("hat", side, 6, 1, rgb("0f0f10"))  # 側軌
+    # 身體：深色迷彩＋黑色板甲背心、彈匣袋；背後背包
+    s.camo("body", "all", camo)
+    s.rect("jacket", "front", 0, 1, 8, 8, gear, 4)
+    s.rect("jacket", "front", 2, 1, 4, 2, gear_d, 2)  # 魔鬼氈面板
+    for x in (0, 2, 4, 6):
+        s.rect("jacket", "front", x, 5, 2, 3, gear_d, 3)
+        s.px("jacket", "front", x, 5, rgb("3a3b3e"))
+    s.rect("jacket", "front", 0, 9, 8, 1, gear_d, 2)
+    s.px("jacket", "front", 3, 9, rgb("3e3f42")); s.px("jacket", "front", 4, 9, rgb("3e3f42"))
+    s.rect("jacket", "back", 0, 1, 8, 9, gear, 4)
+    s.rect("jacket", "back", 1, 2, 6, 6, gear_d, 3)  # 背包
+    s.rect("jacket", "back", 2, 3, 4, 1, rgb("303134"), 2)
+    s.rect("jacket", "right", 0, 1, 4, 9, gear_d, 3); s.rect("jacket", "left", 0, 1, 4, 9, gear_d, 3)
+    s.px("jacket", "left", 1, 0, rgb("0e0e0e"))  # 無線電天線
+    # 手臂：迷彩、手肘護墊、黑手套；左臂紅臂章（前、後、外側都看得到）
+    for a in ("rarm", "larm"):
+        s.camo(a, "all", camo)
+        s.fill(a, SIDES, rgb("1a1b1d"), 3, (6, 6))
+    s.hands(rgb("161618"))
+    s.fill("lsleeve", SIDES, red, 6, (2, 3))
+    # 腿：迷彩褲、黑護膝、大腿槍套、沾泥的棕靴
+    for leg in ("rleg", "lleg"):
+        s.camo(leg, "all", camo)
+    s.kneepads(rgb("151618"))
+    s.rect("rleg", "right", 1, 0, 3, 4, gear_d, 3)
+    s.fill("rleg", SIDES, rgb("3a3328"), 8, (8, 8)); s.fill("lleg", SIDES, rgb("3a3328"), 8, (8, 8))
+    s.boots(rgb("5c4a36"), sole=rgb("2e241a"))
+    return s.save("enemy")
+
+
+CHARS = [("白鴉", baiya), ("戰車", tank), ("狐狸", fox), ("情報官", officer), ("守夜人", nightwatch), ("敵軍", enemy)]
 
 
 # ================================================================== 預覽：正面＋背面平面組合

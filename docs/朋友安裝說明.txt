@@ -28,4 +28,17 @@
   左鍵 射擊／右鍵 瞄準／R 換彈／B 切換射擊模式／H 檢視槍枝
   4 投擲物／5 醫療／V 近戰／C 蹲下／F 救援倒地的隊友（按住）／Z 匍匐
 
+五、畫面（建議裝，電腦跑不動可以跳過）
+  寫實材質包＋光影，夜裡下雨和探照燈的氣氛差很多。檔案都從 Modrinth 官方頁面下載，選 1.20.1 的版本：
+  1. 模組（放進設定檔的 mods 資料夾）：
+     Embeddium  https://modrinth.com/mod/embeddium （選 Forge 1.20.1）
+     Oculus     https://modrinth.com/mod/oculus    （選 Forge 1.20.1）
+  2. 光影（放進 shaderpacks 資料夾）：
+     Complementary Reimagined  https://modrinth.com/shader/complementary-reimagined
+     進遊戲 → 選項 → 視訊設定 → 光影 → 選它。
+  3. 材質包（放進 resourcepacks 資料夾）：
+     RealPix 32x  https://modrinth.com/resourcepack/realpix-32x （選「2.7 - Older versions」）
+     進遊戲 → 選項 → 資源包 → 把它移到右邊，放在最上面。
+  開了光影如果卡頓，先在光影設定把品質調成「低」，還不行就關掉光影、只留材質包。
+
 有問題（進不去、閃退）把 CurseForge 設定檔資料夾裡 logs\latest.log 傳給主機。
