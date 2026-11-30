@@ -24,6 +24,7 @@ function ln:ch01/loadout
 tp @a 22.5 111 1266.5 180 0
 spawnpoint @a 22 111 1266
 function ln:ch02/spawn_allies
+function ln:ch02/pids
 function ln:ch02/fleet
 function ln:ch02/gun_hidden
 summon block_display 21.5 116.5 1268.5 {Tags:["ln","c2_beam"],Rotation:[30.0f,-10.0f],view_range:12f,brightness:{sky:15,block:15},block_state:{Name:"minecraft:white_stained_glass"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[-0.35f,-0.35f,0f],scale:[0.7f,0.7f,20f]}}

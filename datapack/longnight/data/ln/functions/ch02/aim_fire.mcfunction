@@ -8,5 +8,5 @@ execute as @e[tag=c2_aim] at @s run fill ~-2 ~-2 ~-2 ~2 ~1 ~2 air replace minecr
 execute as @e[tag=c2_aim] at @s run fill ~-2 ~-2 ~-2 ~2 ~1 ~2 air replace minecraft:polished_deepslate
 execute as @e[tag=c2_aim] at @s run fill ~-2 ~-2 ~-2 ~2 ~1 ~2 air replace minecraft:iron_bars
 execute as @e[tag=c2_aim] at @s run fill ~-2 ~-2 ~-2 ~2 ~1 ~2 air replace minecraft:chain
-execute as @e[tag=c2_aim] at @s as @a[gamemode=adventure,distance=..3] run damage @s 100 minecraft:explosion
+execute as @e[tag=c2_aim] at @s as @a[gamemode=adventure,distance=..3] run function ln:ch02/beam_hit
 execute as @a at @s run lnhud tint @s 30A0D0FF 8 flash

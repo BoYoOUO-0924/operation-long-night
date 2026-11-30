@@ -1,0 +1,116 @@
+{
+ "_說明": "第二章過場（由 tools/make_ch02_cuts.py 產生，請改腳本）",
+ "letterbox": 0.11,
+ "fade_in": 10,
+ "fade_out": 0,
+ "protect": true,
+ "freeze": [
+  "ln_ally"
+ ],
+ "camera": [
+  {
+   "t": 0,
+   "pos": [
+    42.5,
+    96.6,
+    1256.5
+   ],
+   "look_at": [
+    45.5,
+    95.8,
+    1254.5
+   ],
+   "fov": 60,
+   "handheld": 0.5
+  },
+  {
+   "t": 80,
+   "pos": [
+    41.5,
+    97.2,
+    1257.5
+   ],
+   "look_at": [
+    45.5,
+    95.8,
+    1254.5
+   ],
+   "fov": 56
+  },
+  {
+   "t": 80,
+   "pos": [
+    28,
+    118,
+    1272
+   ],
+   "look_at": [
+    22.5,
+    116.6,
+    1269
+   ],
+   "cut": true,
+   "fov": 58,
+   "handheld": 0.4
+  },
+  {
+   "t": 240,
+   "pos": [
+    25,
+    117.5,
+    1272
+   ],
+   "look_at": [
+    -11.5,
+    155,
+    1432.5
+   ],
+   "fov": 52
+  },
+  {
+   "t": 280,
+   "pos": "player",
+   "fov": "player"
+  }
+ ],
+ "shakes": [],
+ "subtitles": [
+  {
+   "at": 6,
+   "dur": 70,
+   "who": "狐狸",
+   "color": "#55FF55",
+   "text": "通了！海神，這裡是獵犬，聽得到嗎？"
+  },
+  {
+   "at": 78,
+   "dur": 90,
+   "who": "海神",
+   "color": "#00AAAA",
+   "text": "（無線電）……獵犬！線又通了。艦隊這邊所有無線電都被蓋台，你們是唯一的聯絡管道。"
+  },
+  {
+   "at": 172,
+   "dur": 64,
+   "who": "海神",
+   "color": "#00AAAA",
+   "text": "（無線電）有東西在鎖定艦隊，但我們看不到是什麼。給我座標。"
+  }
+ ],
+ "moves": [],
+ "commands": [
+  {
+   "at": 0,
+   "run": "particle minecraft:electric_spark 45.5 96 1254.5 0.5 1 0.5 0.4 60 force @a"
+  },
+  {
+   "at": 80,
+   "run": "function ln:ch02/to_roof"
+  },
+  {
+   "at": 276,
+   "run": "function ln:ch02/to_s2"
+  }
+ ],
+ "titles": []
+}

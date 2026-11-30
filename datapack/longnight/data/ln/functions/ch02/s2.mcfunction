@@ -1,9 +1,7 @@
 # 由 tools/build_ch02.py 自動產生，請勿手動修改
-function ln:ch02/dlg/s2
 function ln:ch02/embers
 function ln:ch02/clue_fx
-execute if score #scope ln matches 0 positioned 22.5 111 1266.5 if entity @a[gamemode=adventure,distance=..7] run function ln:ch02/got_scope
-execute if score #scope ln matches 1 run scoreboard players add #st ln 1
+scoreboard players add #st ln 1
 scoreboard players operation #tm ln = #st ln
 scoreboard players set #k ln 600
 scoreboard players operation #tm ln %= #k ln

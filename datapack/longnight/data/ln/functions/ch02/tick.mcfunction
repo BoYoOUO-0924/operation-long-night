@@ -8,6 +8,7 @@ execute if score #stage ln matches 4 run function ln:ch02/s4
 execute if score #stage ln matches 5 run function ln:ch02/s5
 execute if score #stage ln matches 6 run function ln:ch02/s6
 execute if score #stage ln matches 7 run function ln:ch02/s7
+execute if score #stage ln matches 10 run function ln:ch02/s10
 execute if score #sk1 ln matches 1.. run function ln:ch02/sink1
 execute if score #sk2 ln matches 1.. run function ln:ch02/sink2
 execute if score #sk3 ln matches 1.. run function ln:ch02/sink3

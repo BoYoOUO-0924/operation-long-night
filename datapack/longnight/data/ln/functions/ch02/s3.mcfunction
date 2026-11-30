@@ -9,4 +9,6 @@ execute if score #t ln matches 60..259 run particle minecraft:block deepslate -1
 execute if score #t ln matches 200..320 run particle minecraft:electric_spark -11.5 162 1432.5 4 2 4 0.5 30 force @a
 execute if score #t ln matches 200 as @a at @s run playsound minecraft:block.beacon.activate master @s ~ ~ ~ 2 0.5
 execute if score #t ln matches 230 as @a at @s run playsound minecraft:entity.warden.sonic_charge master @s ~ ~ ~ 2 0.6
+execute if score #t ln matches 340..440 run function ln:ch02/shield
+execute if score #t ln matches 440 run kill @e[tag=c2_shield]
 function ln:ch02/lens_follow

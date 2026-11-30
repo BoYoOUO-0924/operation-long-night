@@ -89,38 +89,112 @@ c.say(18.5, "白鴉", "那就把它接回來。", 3)
 c.at(23.8, "lnhud anim @e[tag=ln_fox] stop", "function ln:ch02/begin")
 c.dump("ch02_intro", letterbox=0.11, fade_in=20, fade_out=0, protect=True, freeze=["ln_ally"])
 
-# ====================================================================== 巨砲現身
+# ====================================================================== 接線完成（S1 → S2，剪掉走回觀測站的路）
+f = Cut()
+BOXP = A["box_a"]
+f.key(0, [BOXP[0] - 2.5, BOXP[1] + 1.6, BOXP[2] + 2.5], [BOXP[0] + 0.5, BOXP[1] + 0.8, BOXP[2] + 0.5], fov=60, handheld=0.5)
+f.key(4, [BOXP[0] - 3.5, BOXP[1] + 2.2, BOXP[2] + 3.5], [BOXP[0] + 0.5, BOXP[1] + 0.8, BOXP[2] + 0.5], fov=56)
+ROOFV = [OX + 0.5, OY + 5.6, OZ + 3]
+f.key(4, [OX + 6, OY + 7, OZ + 6], ROOFV, cut=True, fov=58, handheld=0.4)
+f.key(12, [OX + 3, OY + 6.5, OZ + 6], [GX + 0.5, GY + 4, GZ + 0.5], fov=52)
+f.key(14, "player", fov="player")
+f.at(0, f"particle minecraft:electric_spark {BOXP[0] + 0.5} {BOXP[1] + 1} {BOXP[2] + 0.5} 0.5 1 0.5 0.4 60 force @a")
+f.say(0.3, "狐狸", "通了！海神，這裡是獵犬，聽得到嗎？", 3.5)
+f.say(3.9, "海神", "（無線電）……獵犬！線又通了。艦隊這邊所有無線電都被蓋台，你們是唯一的聯絡管道。", 4.5)
+f.say(8.6, "海神", "（無線電）有東西在鎖定艦隊，但我們看不到是什麼。給我座標。", 3.2)
+f.at(4, "function ln:ch02/to_roof")
+f.at(13.8, "function ln:ch02/to_s2")
+f.dump("ch02_fixed", letterbox=0.11, fade_in=10, fade_out=0, protect=True, freeze=["ln_ally"])
+
+# ====================================================================== 巨砲現身＋反擊失敗（護盾）
 r = Cut()
 EYE = [SEAT[0], SEAT[1] + 1.7, SEAT[2]]
 GUN = [GX + 0.5, GY + 8, GZ + 0.5]
 r.key(0, EYE, GUN, fov=60, handheld=0.3)
 r.key(3, EYE, GUN, fov=22)
 r.key(12, [EYE[0] + 0.3, EYE[1] + 0.2, EYE[2]], [GUN[0], GUN[1] + 6, GUN[2]], fov=18, handheld=0.5)
-r.key(16, [EYE[0] + 0.3, EYE[1] + 0.2, EYE[2]], [GUN[0], GUN[1] + 6, GUN[2]], fov=26)
-r.key(17, "player", fov="player")
+r.key(16, [EYE[0] + 0.3, EYE[1] + 0.2, EYE[2]], [GUN[0], GUN[1] + 6, GUN[2]], fov=24)
+# 反擊：從屋頂側邊拉遠，巨砲和前方的護盾都在畫面裡，飛彈從海上飛來
+SHLD = [46, GY + 14, 1415]
+r.key(16, [OX + 6, OY + 9, OZ + 3], [(GX + SHLD[0]) / 2, GY + 10, (GZ + SHLD[2]) / 2], cut=True, fov=46, handheld=0.3)
+r.key(25, [OX + 8, OY + 10, OZ + 4], [(GX + SHLD[0]) / 2, GY + 10, (GZ + SHLD[2]) / 2], fov=40)
+r.key(25, EYE, [GUN[0], GUN[1] + 8, GUN[2]], cut=True, fov=20, handheld=0.4)
+r.key(33, EYE, [GUN[0], GUN[1] + 8, GUN[2]], fov=26)
+r.key(34.5, "player", fov="player")
 r.shake(1, 40, 0.8)
 r.shake(5, 120, 0.5)
+r.shake(20, 30, 0.6)
 r.say(9.5, "狐狸", "……那是電磁軌道砲。整座山就是它的砲座。", 3.5)
 r.say(12.2, "戰車", "我們炸了一整晚的雷達，結果正主在這裡？", 3)
 r.say(14.6, "海神", "（無線電）看到了。全艦，目標座標已傳送，開火！", 2.6)
-r.at(16.8, "function ln:ch02/to_s4")
+r.say(21.4, "海神", "（無線電）命中……不，等一下。", 2.2)
+r.say(23.4, "狐狸", "是護盾！飛彈根本打不進去！", 2.4)
+r.say(25.8, "守夜人", "（無線電）你們看起來很驚訝。換我了。", 2.8)
+r.say(28.6, "狐狸", "難怪他說不需要雷達……它是靠砲管上面那顆鏡頭在瞄準！", 3.2)
+r.say(31.8, "白鴉", "屋頂有探照燈。把它照瞎。", 2.6)
+r.at(34.3, "function ln:ch02/to_s4")
 r.dump("ch02_reveal", letterbox=0.11, fade_in=10, fade_out=0, protect=True, freeze=["ln_ally"])
 
-# ====================================================================== 連射
+# ====================================================================== 連射（過載盲射：鐵蓋擋住燈，打不準，但船太近了）
 b = Cut()
 SEA = [175, 66, 1390]
 b.key(0, EYE, [GX + 0.5, GY + 16, GZ + 0.5], fov=30, handheld=0.3)
 b.key(2.5, EYE, [GX + 0.5, GY + 16, GZ + 0.5], fov=24)
 b.key(2.5, [OX + 5, OY + 6, OZ], SEA, cut=True, fov=48, handheld=0.4)
 b.key(17, [OX + 8, OY + 7, OZ + 2], [178, 64, 1450], fov=40)
-b.key(18.5, "player", fov="player")
-b.say(0.5, "狐狸", "鏡頭關起來了……它不用瞄了，它在連射！", 3.5)
-b.say(4.5, "海神", "（無線電）獵犬，夠了。快走。", 3)
-b.say(8.0, "海神", "（無線電）我把巨砲的資料和指揮部的最後命令，用這個頻率發給你們了。記住它。", 5)
-b.say(13.2, "狐狸", "收到了。", 2)
-b.say(15.6, "戰車", "……海神？海神！", 2.5)
-b.say(17.4, "白鴉", "他走了。", 2)
+# 最後一鏡：海平線上，逃走的護衛艇燈光還在（逃了幾艘就有幾盞）
+b.key(17, [OX + 9, OY + 8, OZ + 1], [222, 63, 1380], cut=True, fov=34, handheld=0.2)
+b.key(21, [OX + 9, OY + 8, OZ + 1], [222, 63, 1380], fov=30)
+b.key(22.5, "player", fov="player")
+b.say(0.5, "狐狸", "鏡頭關起來了……它用鐵蓋擋住燈，在燒過載盲射！", 3.2)
+b.say(3.8, "白鴉", "打不準……可是船太近了，總會打中。", 3)
+b.say(7.0, "海神", "（無線電）獵犬，夠了。快走。", 2.4)
+b.say(9.6, "海神", "（無線電）我把巨砲的資料和指揮部的最後命令，用這個頻率發給你們了。記住它。", 4.6)
+b.say(14.3, "狐狸", "收到了。", 1.4)
+b.say(15.8, "戰車", "……海神？海神！", 2)
+b.say(18.2, "白鴉", "他走了。", 2.4)
 b.at(15.0, "execute as @a at @s run playsound lnai:sfx.radio_off master @s ~ ~ ~ 1 0.5")
 b.shake(15.0, 30, 0.6)
-b.at(18.4, "function ln:ch02/to_s6")
+b.at(22.3, "function ln:ch02/to_s6")
 b.dump("ch02_barrage", letterbox=0.11, fade_in=10, fade_out=0, protect=True, freeze=["ln_ally"])
+
+# ====================================================================== 結尾：海蝕洞（整段過場，依有沒有護衛艇逃出去分兩個版本）
+ENDING = [(2, "戰車", "……全員都在？", 2.5), (5, "白鴉", "都在。", 2),
+          (8, "狐狸", "（敲了敲掃描器）掃描器完了。但無線電還能收……有一段錄音，是海神沉沒前用那個頻率發給我們的。", 6.5),
+          (16, "狐狸", "干擾蓋不掉那個頻段，但也只傳得到附近，傳不回指揮部。", 5),
+          (22, "海神", "（無線電）這是海神，轉達指揮部斷訊前的最後命令。", 5),
+          (28, "海神", "（無線電）啟動長夜預案。任何倖存單位，都要設法摧毀那門巨砲。第二波艦隊七十二小時後抵達。", 8),
+          ("BRANCH",),
+          (45, "海神", "（無線電）還有一件事。內陸的港市，從三天前開始有一個我方情報員在發求救訊號。他說他知道怎麼關掉那門砲。", 8),
+          (54, "海神", "（無線電）獵犬……祝好運。海神，通話結束。", 4.5), (59, "戰車", "三天前？那座城市一個禮拜前就淪陷了。", 3.5),
+          (63, "白鴉", "所以才要去問他。", 3), (67, "守夜人", "（無線電）艦隊沒了，獵犬。現在這片海岸上，只剩你們這幾盞小燈。", 5.5),
+          (73, "守夜人", "（無線電）長夜才剛開始。晚安。", 4), (78, "狐狸", "……港市在東邊四十公里。", 3.5), (82, "白鴉", "七十二小時。夠了。走吧。", 3.5)]
+BRANCH = {"esc": (37, "海神", "（無線電）有護衛艇趁那陣強光脫離了。等它們出了干擾範圍，就會把巨砲的資料帶回指揮部。", 7),
+          "noesc": (37, "海神", "（無線電）……沒有船逃出去。你們手上這段錄音，是巨砲資料唯一的備份。", 7)}
+CV = A["cave"]
+for variant, br in BRANCH.items():
+    e = Cut()
+    e.key(0, [39.5, 65.6, 1266.2], [35, 64.8, 1262], fov=60, handheld=0.5)
+    e.key(20, [38.2, 65.6, 1265.2], [35, 64.8, 1262], fov=54)
+    e.key(20, [36.8, 65.7, 1259.6], [34.2, 65.2, 1261.2], cut=True, fov=50, handheld=0.4)
+    e.key(45, [36.2, 65.6, 1260.2], [34.2, 65.2, 1261.2], fov=46)
+    e.key(45, [33.2, 66, 1266.2], [42, 66, 1262.5], cut=True, fov=56, handheld=0.4)
+    e.key(65, [33.8, 66.2, 1265.4], [42, 66, 1262.5], fov=52)
+    e.key(65, [38.5, 67, 1259], [34, 65, 1264], cut=True, fov=58, handheld=0.3)
+    e.key(80, [38, 67.4, 1259.6], [34, 65, 1264], fov=54)
+    e.key(80, [35, 65.8, 1262.5], [43, 66.5, 1262.5], cut=True, fov=50, handheld=0.2)
+    e.key(90, [36.5, 65.9, 1262.5], [43, 66.8, 1262.5], fov=44)
+    for line in ENDING:
+        t, who, text, dur = br if line[0] == "BRANCH" else line
+        e.say(t, who, text, dur)
+    e.at(0, f"tp {P} {CV[0] + 0.5} {CV[1]} {CV[2] + 2.5} 90 0",
+         f"tp @e[tag=ln_tank] {CV[0] + 1.5} {CV[1]} {CV[2] - 1.5} -60 0",
+         f"tp @e[tag=ln_fox] {CV[0] - 0.8} {CV[1]} {CV[2] - 0.8} -30 10",
+         f"tp @e[tag=ln_baiya] {CV[0] + 3.5} {CV[1]} {CV[2] + 0.5} 90 0",
+         "lnhud anim @e[tag=ln_fox] wrist_tap", "effect clear @e[tag=ln_ally] glowing")
+    for i in range(0, 90, 3):
+        e.at(i, f"particle minecraft:dripping_water {CV[0]} {CV[1] + 5} {CV[2]} 3 0.5 3 0 6 force @a")
+    e.at(22, "execute as @a at @s run playsound lnai:sfx.radio_on master @s ~ ~ ~ 1 0.7")
+    e.titles.append({"at": int(85 * S), "dur": int(5 * S), "text": "第二章　海岸線的葬禮", "sub": "完成"})
+    e.at(89.8, "lnhud anim @e[tag=ln_fox] stop", "function ln:ch02/finish")
+    e.dump(f"ch02_ending_{variant}", letterbox=0.11, fade_in=20, fade_out=40, protect=True, freeze=["ln_ally"])

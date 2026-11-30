@@ -16,4 +16,6 @@ fill 42 67 1259 43 68 1266 cobbled_deepslate
 setblock 43 65 1262 air
 setblock 43 66 1262 air
 lnhud tint @a 80FFFFFF 20 flash
-lnhud music @a stop 60
+lnhud music @a ch05_after 80
+execute if score #esc ln matches 1.. run lnhud cutscene @a ln:ch02_ending_esc
+execute if score #esc ln matches 0 run lnhud cutscene @a ln:ch02_ending_noesc

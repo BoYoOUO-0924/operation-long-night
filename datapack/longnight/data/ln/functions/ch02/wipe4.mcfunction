@@ -1,6 +1,6 @@
 # 由 tools/build_ch02.py 自動產生，請勿手動修改
-tp @a[gamemode=adventure] 22.5 111 1266.5
 execute as @a[tag=c2_op] run function ln:ch02/seat_off
+function ln:ch02/to_roof
 execute if score #ph ln matches 2 if score #ci ln matches 1 run function ln:ch02/fire1
 execute if score #ph ln matches 2 if score #ci ln matches 2 run function ln:ch02/fire2
 execute if score #ph ln matches 2 if score #ci ln matches 3 run function ln:ch02/fire3
