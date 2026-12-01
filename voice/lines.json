@@ -58,16 +58,16 @@
  "5b04e48f1bd8": {
   "who": "狐狸",
   "text": "等等。有訊號……就在這個房間裡。",
-  "style": "normal",
+  "style": "tense",
   "clarity": 1.0,
   "heard": "等等有讯号就在这个房间里"
  },
  "3068a8adea75": {
   "who": "狐狸",
   "text": "是軍用追蹤器的頻率——在他身上。",
-  "style": "normal",
-  "clarity": 1.0,
-  "heard": "是军用追踪器的频率在他身上"
+  "style": "tense",
+  "clarity": 0.92,
+  "heard": "是君用追踪器的频率在他身上"
  },
  "1848d79648ae": {
   "who": "戰車",
@@ -93,7 +93,7 @@
  "f77d67b404b2": {
   "who": "戰車",
   "text": "那就在他們到之前，先把叛徒解決掉。",
-  "style": "normal",
+  "style": "grim",
   "clarity": 1.0,
   "heard": "那就在他们到之前先把叛徒解决掉"
  },
@@ -107,14 +107,14 @@
  "29ed20dfa14c": {
   "who": "狐狸",
   "text": "……他說的是真的。系統紀錄裡寫著雙重生物認證。",
-  "style": "normal",
+  "style": "tense",
   "clarity": 0.89,
   "heard": "她说的是真的系统记录里写着双重生物认证"
  },
  "3903086a0f6f": {
   "who": "戰車",
   "text": "……這筆帳我記住了。所有人，準備防守！",
-  "style": "shout",
+  "style": "grim",
   "clarity": 0.93,
   "heard": "这笔账我记住了所有人准备防守"
  },
@@ -142,21 +142,21 @@
  "59770fca2a7d": {
   "who": "白鴉",
   "text": "……熱源在後撤。他們退了。",
-  "style": "normal",
+  "style": "tense",
   "clarity": 0.89,
   "heard": "热源在后撤他们退了"
  },
  "72810e7052e5": {
   "who": "狐狸",
   "text": "不是撤退，是重新部署。守夜人知道我們在這裡，我們得在天亮前離開。",
-  "style": "normal",
+  "style": "tense",
   "clarity": 1.0,
-  "heard": "不是撤退是重新部署守夜人知道我们在这里我们得在天亮前离开"
+  "heard": "不是撤退,是重新部署守夜人知道我们在这里,我们得在天亮前离开"
  },
  "eb511b0306ac": {
   "who": "情報官",
   "text": "……我明白。",
-  "style": "normal",
+  "style": "grim",
   "clarity": 1.0,
   "heard": "我明白"
  },
@@ -170,7 +170,7 @@
  "9eb8a8c0de1f": {
   "who": "白鴉",
   "text": "來了。第一組人從山下上來。",
-  "style": "normal",
+  "style": "tense",
   "clarity": 1.0,
   "heard": "来了第一组人从山下上来"
  },
@@ -184,9 +184,9 @@
  "79455eebef0c": {
   "who": "狐狸",
   "text": "電力恢復！鍋爐重新運轉了，幹得好！",
-  "style": "shout",
+  "style": "banter",
   "clarity": 1.0,
-  "heard": "电力恢复,锅炉重新运转了,干得好!"
+  "heard": "电力恢复,锅炉重新运转了,干得好。"
  },
  "21722fff508d": {
   "who": "白鴉",
@@ -324,28 +324,28 @@
  "286995be1ab0": {
   "who": "守夜人",
   "text": "（無線電）獵犬小隊，晚安。從溺水之城一路走到這裡，辛苦你們了。",
-  "style": "normal",
+  "style": "soft",
   "clarity": 1.0,
   "heard": "猎犬小队晚安从溺水之城一路走到这里辛苦你们了"
  },
  "1868990550a0": {
   "who": "守夜人",
   "text": "（無線電）好好享受最後的溫暖吧。",
-  "style": "normal",
+  "style": "soft",
   "clarity": 0.9,
   "heard": "好好享受最后的温暖吧"
  },
  "12c217b7fd1f": {
   "who": "戰車",
   "text": "（對情報官）你給我聽好，你的命現在是我的。開門之前敢耍花樣，我第一個斃了你。",
-  "style": "normal",
+  "style": "grim",
   "clarity": 1.0,
   "heard": "你给我听好你的命现在是我的开门之前敢耍花样我第一个毙了你"
  },
  "4a80e554866b": {
   "who": "守夜人",
   "text": "（無線電）遊戲到此為止。全員，壓上去。",
-  "style": "normal",
+  "style": "shout",
   "clarity": 1.0,
   "heard": "游戏到此为止全员压上去"
  },
@@ -366,23 +366,23 @@
  "ef9ad4260352": {
   "who": "狐狸",
   "text": "你上次也這樣說，結果回去就睡死了。",
-  "style": "normal",
+  "style": "banter",
   "clarity": 1.0,
   "heard": "你上次也这样说结果回去就睡死了"
  },
  "f72c1e8032e4": {
   "who": "戰車",
   "text": "……那次不算。",
-  "style": "normal",
+  "style": "banter",
   "clarity": 1.0,
   "heard": "那次不算"
  },
  "f73db5d8c5dc": {
   "who": "狐狸",
   "text": "白鴉，你那片鏡子再擦下去都要擦穿了。",
-  "style": "normal",
+  "style": "banter",
   "clarity": 0.94,
-  "heard": "白鸭 你那片镜子再擦下去都要擦穿了"
+  "heard": "白鸭你那片镜子再擦下去都要擦穿了"
  },
  "0a239d5209e6": {
   "who": "白鴉",
@@ -394,9 +394,9 @@
  "7b9b04335b40": {
   "who": "狐狸",
   "text": "……好啦，你繼續。",
-  "style": "normal",
-  "clarity": 0.8,
-  "heard": "好了,你继续"
+  "style": "banter",
+  "clarity": 1.0,
+  "heard": "好啦 你继续"
  },
  "ce8c778069f6": {
   "who": "狐狸",
@@ -408,14 +408,14 @@
  "781da9e0f3db": {
   "who": "戰車",
   "text": "所以我上廁所你也看得到？",
-  "style": "normal",
+  "style": "banter",
   "clarity": 1.0,
   "heard": "所以我上厕所你也看得到"
  },
  "2c52c3499962": {
   "who": "狐狸",
   "text": "看得到，而且我會截圖。",
-  "style": "normal",
+  "style": "banter",
   "clarity": 1.0,
   "heard": "看得到而且我会截图"
  },
@@ -443,21 +443,21 @@
  "c9356aa95b58": {
   "who": "狐狸",
   "text": "高度一萬米，外面零下五十度。誰要先跳？",
-  "style": "normal",
+  "style": "banter",
   "clarity": 1.0,
-  "heard": "高度一萬米 外面零下五十度 誰要先跳"
+  "heard": "高度一万米外面零下五十度谁要先跳"
  },
  "baaea235d8e1": {
   "who": "戰車",
   "text": "誰最重誰先，傘才不會被壓到。",
-  "style": "normal",
-  "clarity": 0.92,
-  "heard": "谁最重谁先散才不会被压到"
+  "style": "banter",
+  "clarity": 1.0,
+  "heard": "谁最重谁先伞才不会被压到"
  },
  "bc49efc64b79": {
   "who": "狐狸",
   "text": "那就是你啊。",
-  "style": "normal",
+  "style": "banter",
   "clarity": 1.0,
   "heard": "那就是你啊"
  },
@@ -471,21 +471,21 @@
  "0c3a3c929ac0": {
   "who": "戰車",
   "text": "這趟打完，我要吃三碗牛肉麵。",
-  "style": "normal",
+  "style": "banter",
   "clarity": 1.0,
   "heard": "这趟打完我要吃三碗牛肉面"
  },
  "82ba5cc1aec0": {
   "who": "狐狸",
   "text": "你上次說兩碗。",
-  "style": "normal",
+  "style": "banter",
   "clarity": 1.0,
-  "heard": "你上次说两碗"
+  "heard": "你上次说两碗?"
  },
  "3455fc99c4e1": {
   "who": "戰車",
   "text": "上次比較輕鬆。",
-  "style": "normal",
+  "style": "banter",
   "clarity": 1.0,
   "heard": "上次比较轻松"
  },
@@ -499,7 +499,7 @@
  "f446286ee3a1": {
   "who": "戰車",
   "text": "我先說，誰落地姿勢最醜，回去請喝一整晚。",
-  "style": "normal",
+  "style": "banter",
   "clarity": 1.0,
   "heard": "我先说谁落地姿势最丑回去请喝一整晚"
  },
@@ -520,9 +520,9 @@
  "6292a84ad460": {
   "who": "戰車",
   "text": "哇喔——這個高度看海景還不錯嘛！",
-  "style": "shout",
+  "style": "banter",
   "clarity": 0.92,
-  "heard": "哇哇,这个高度看海景还不错嘛"
+  "heard": "哇哦这个高度看海景还不错嘛"
  },
  "5b43817d0769": {
   "who": "白鴉",
@@ -541,14 +541,14 @@
  "2c93ec2973e8": {
   "who": "戰車",
   "text": "我落地超帥的，你們都沒看到。",
-  "style": "normal",
+  "style": "banter",
   "clarity": 1.0,
-  "heard": "我落地超帅的你们都没看到"
+  "heard": "我落地超帥的你们都没看到"
  },
  "a45c4a1490e3": {
   "who": "狐狸",
   "text": "……我有錄影。",
-  "style": "normal",
+  "style": "banter",
   "clarity": 1.0,
   "heard": "我有录影"
  },
@@ -569,21 +569,21 @@
  "af6eb25c11d1": {
   "who": "狐狸",
   "text": "等一下，我開脈衝掃描……看到了嗎？發光的是巡邏兵，燈座後面那條是供電電纜。打斷它，燈就瞎了。",
-  "style": "normal",
+  "style": "tense",
   "clarity": 0.92,
-  "heard": "等一下我开脉冲扫描看到了吗发光的是巡逻兵灯座后面那条是宫殿电缆打断它灯就瞎了"
+  "heard": "等一下 我开脉冲扫描看到了吗 发光的是巡逻兵灯座后面那条是宫殿电缆打断它 灯就瞎了"
  },
  "a6c17efd2eee": {
   "who": "狐狸",
   "text": "漂亮，全場斷電。現在換我們當鬼了。",
-  "style": "normal",
+  "style": "banter",
   "clarity": 1.0,
   "heard": "漂亮 全场断电 现在换我们当鬼了"
  },
  "4a56bdca62cb": {
   "who": "戰車",
   "text": "砲管都歪了，這下打不了鳥了。",
-  "style": "normal",
+  "style": "banter",
   "clarity": 1.0,
   "heard": "炮管都歪了这下打不了鸟了"
  },
@@ -597,9 +597,9 @@
  "4b0cfa54a29b": {
   "who": "狐狸",
   "text": "開了。歡迎光臨黑石海岸。",
-  "style": "normal",
-  "clarity": 1.0,
-  "heard": "开了欢迎光临黑石海岸"
+  "style": "banter",
+  "clarity": 0.9,
+  "heard": "开啦!欢迎光临黑石海岸"
  },
  "89ff7d2569a8": {
   "who": "狐狸",
@@ -611,7 +611,7 @@
  "de931f90705d": {
   "who": "戰車",
   "text": "一起啦，分頭行動的都死在電影第一幕。",
-  "style": "normal",
+  "style": "banter",
   "clarity": 0.94,
   "heard": "一起拉分头行动的都死在电影第一幕"
  },
@@ -702,9 +702,9 @@
  "cea6037447fd": {
   "who": "海神",
   "text": "……艦隊撤退。獵犬，任務失敗。",
-  "style": "normal",
-  "clarity": 1.0,
-  "heard": "艦隊撤退獵犬任務失敗"
+  "style": "grim",
+  "clarity": 0.9,
+  "heard": "舰队撤退猎拳 任务失败"
  },
  "e6ae4551c362": {
   "who": "海神",
@@ -716,30 +716,30 @@
  "2b707d6500a2": {
   "who": "戰車",
   "text": "這才叫煙火！",
-  "style": "shout",
+  "style": "banter",
   "clarity": 1.0,
   "heard": "这才叫烟火"
  },
  "1f8a61ac1338": {
   "who": "狐狸",
   "text": "等等……這能量讀數不對。是從山體裡面來的，而且在升高。",
-  "style": "normal",
-  "clarity": 1.0,
-  "heard": "等等,這能量讀數不對,是從山體裡面來的,而且在升高……"
+  "style": "tense",
+  "clarity": 0.86,
+  "heard": "等等这能量毒术不对是从山体里面来的而且在身高"
  },
  "8e40eed10d4a": {
   "who": "白鴉",
   "text": "海神，聽得到嗎？山裡面有東西——",
-  "style": "normal",
+  "style": "tense",
   "clarity": 1.0,
   "heard": "海神听得到吗山里面有东西"
  },
  "42dd5b0e6d4f": {
   "who": "海神",
   "text": "（劇烈雜訊）……訊號遭強電磁干擾……獵犬……",
-  "style": "normal",
-  "clarity": 1.0,
-  "heard": "讯号遭强 电磁干扰 猎犬"
+  "style": "shout",
+  "clarity": 0.9,
+  "heard": "讯号遭强电磁干扰猎拳"
  },
  "83621fb8a29b": {
   "who": "守夜人",
@@ -758,7 +758,7 @@
  "26649369ffbc": {
   "who": "守夜人",
   "text": "祝你們好夢。晚安。",
-  "style": "normal",
+  "style": "soft",
   "clarity": 1.0,
   "heard": "祝你们好梦晚安"
  },
@@ -772,9 +772,9 @@
  "d7d1bbb60209": {
   "who": "狐狸",
   "text": "不知道。但頻道全被蓋台了，連艦隊都叫不到。",
-  "style": "normal",
-  "clarity": 0.89,
-  "heard": "不知道但平道全被改台了连舰队都叫不到"
+  "style": "tense",
+  "clarity": 1.0,
+  "heard": "不知道但频道全被盖台了连舰队都叫不到"
  },
  "cce80f648ee3": {
   "who": "白鴉",
@@ -884,9 +884,9 @@
  "d0dc7c06e62a": {
   "who": "白鴉",
   "text": "探照燈在掃。別讓光照到你，會引來高射砲。",
-  "style": "normal",
-  "clarity": 0.88,
-  "heard": "探着灯再扫别让光照到你会引来高射炮"
+  "style": "tense",
+  "clarity": 0.94,
+  "heard": "探照灯再扫别让光照到你会引来高射炮"
  },
  "05ba64f88c61": {
   "who": "戰車",
@@ -905,7 +905,7 @@
  "7c4d0c25aa40": {
   "who": "白鴉",
   "text": "山裡藏著東西，剛才的干擾就是它。艦隊還在它的射程裡。",
-  "style": "normal",
+  "style": "tense",
   "clarity": 0.91,
   "heard": "山里藏着东西刚才的干扰就是他舰队还在他的射程里"
  },
@@ -919,9 +919,9 @@
  "4f88547e67d5": {
   "who": "狐狸",
   "text": "天亮之前……我們會找到它。",
-  "style": "normal",
-  "clarity": 1.0,
-  "heard": "天亮之前我们会找到它"
+  "style": "tense",
+  "clarity": 0.9,
+  "heard": "天亮之前我们会找到他"
  },
  "26be4fdee052": {
   "who": "白鴉",
@@ -933,9 +933,9 @@
  "49d58e85a14d": {
   "who": "戰車",
   "text": "倒了！這聲音真療癒。",
-  "style": "shout",
-  "clarity": 0.88,
-  "heard": "倒了! 这声音真疗愈!"
+  "style": "banter",
+  "clarity": 0.75,
+  "heard": "到了这声音真疗愈"
  },
  "381553c44533": {
   "who": "狐狸",
@@ -968,7 +968,7 @@
  "1fc29b03fc28": {
   "who": "白鴉",
   "text": "中央那座四周都是沙包，還有一挺機槍。先把守軍清掉，才裝得了 C4。",
-  "style": "normal",
+  "style": "tense",
   "clarity": 1.0,
   "heard": "中央那座四周都是沙包还有一挺机枪先把守军清掉才装得了C4"
  },
@@ -982,7 +982,7 @@
  "5cdfaee30278": {
   "who": "白鴉",
   "text": "燈塔頂上有反光，是狙擊手。我把他標出來了，你們把他打下來。",
-  "style": "normal",
+  "style": "tense",
   "clarity": 1.0,
   "heard": "灯塔顶上有反光是狙击手我把他标出来了你们把他打下来"
  },
@@ -1017,14 +1017,14 @@
  "a643d7456169": {
   "who": "狐狸",
   "text": "敵人的無線電變吵了，他們在往這裡調人。",
-  "style": "normal",
-  "clarity": 0.88,
-  "heard": "敌人的无限电变吵了他们再往这里调人"
+  "style": "tense",
+  "clarity": 1.0,
+  "heard": "敌人的无线电变吵了他们在往这里调人"
  },
  "91b37281928f": {
   "who": "白鴉",
   "text": "增援越來越密，別停下來。",
-  "style": "normal",
+  "style": "tense",
   "clarity": 1.0,
   "heard": "增援越来越密别停下来"
  },
@@ -1052,7 +1052,7 @@
  "dd5c9b15715f": {
   "who": "白鴉",
   "text": "東邊山下有熱源在移動。數量很多。",
-  "style": "normal",
+  "style": "tense",
   "clarity": 1.0,
   "heard": "东边山下有热源在移动数量很多"
  },
@@ -1108,14 +1108,14 @@
  "412664b45d51": {
   "who": "戰車",
   "text": "切我們電話線？這麼沒禮貌。",
-  "style": "normal",
+  "style": "banter",
   "clarity": 0.91,
-  "heard": "切我们电话线这么没礼貌"
+  "heard": "切 我们电话线这么没礼貌"
  },
  "99c14045bd64": {
   "who": "白鴉",
   "text": "箱子旁邊有人，還在剪。我從上面壓住他們。",
-  "style": "normal",
+  "style": "tense",
   "clarity": 0.94,
   "heard": "箱子旁边有人还在捡我从上面压住他们"
  },
@@ -1136,14 +1136,14 @@
  "cf56b7432c9a": {
   "who": "白鴉",
   "text": "望遠鏡拿穩，慢慢掃。找會冒煙、會發光的東西。",
-  "style": "normal",
+  "style": "tense",
   "clarity": 1.0,
   "heard": "望远镜拿稳慢慢扫找会冒烟会发光的东西"
  },
  "47ebdfc75c33": {
   "who": "狐狸",
   "text": "標到了。溫度高得離譜，那下面不是普通的發電機。",
-  "style": "normal",
+  "style": "tense",
   "clarity": 0.95,
   "heard": "飙到了温度高得离谱那下面不是普通的发电机"
  },
@@ -1157,7 +1157,7 @@
  "b8f56bad8e3c": {
   "who": "狐狸",
   "text": "三個都標到了……等等，它們在動。",
-  "style": "normal",
+  "style": "tense",
   "clarity": 0.83,
   "heard": "三个都飙到了等等他们在动"
  },
@@ -1185,14 +1185,14 @@
  "2ec5d2f6c7a6": {
   "who": "海神",
   "text": "（有線）大船太慢，躲不開。但只要它打偏一發，就有一艘護衛艇能趁空檔溜出去。",
-  "style": "normal",
-  "clarity": 0.93,
-  "heard": "大船太慢 躲不开但只要他打偏一发就有一艘护卫艇能趁空荡溜出去"
+  "style": "grim",
+  "clarity": 0.97,
+  "heard": "大船太慢躲不开但只要他打偏一发就有一艘护卫艇能趁空档溜出去"
  },
  "3b02cde755f4": {
   "who": "白鴉",
   "text": "南邊崖上有狙擊手在架槍。趁它還沒充能，先把他打掉。",
-  "style": "normal",
+  "style": "tense",
   "clarity": 0.95,
   "heard": "南边崖上有狙击手在架枪趁他还没充能先把他打掉"
  },
@@ -1241,14 +1241,14 @@
  "39efd01ee8d9": {
   "who": "海神",
   "text": "（有線）（爆炸聲）……勇氣號被擊中了。",
-  "style": "normal",
+  "style": "grim",
   "clarity": 1.0,
   "heard": "勇气号被击中了"
  },
  "ea8442e04ce7": {
   "who": "海神",
   "text": "（有線）北辰號……失去動力了。",
-  "style": "normal",
+  "style": "grim",
   "clarity": 0.88,
   "heard": "北辰昊失去动力了"
  },
@@ -1276,14 +1276,14 @@
  "78bf32556f81": {
   "who": "海神",
   "text": "（有線）它的充能越來越快……我們撐不了多久。",
-  "style": "normal",
-  "clarity": 1.0,
-  "heard": "它的充能越来越快我们撑不了多久"
+  "style": "grim",
+  "clarity": 0.93,
+  "heard": "他的充能越来越快我们撑不了多久"
  },
  "af98e0716c64": {
   "who": "守夜人",
   "text": "（無線電）謝謝你們的燈，獵犬。很亮。",
-  "style": "normal",
+  "style": "soft",
   "clarity": 1.0,
   "heard": "谢谢你们的灯猎犬很亮"
  },
@@ -1304,7 +1304,7 @@
  "affc6d32f4fe": {
   "who": "狐狸",
   "text": "我的掃描器……！",
-  "style": "shout",
+  "style": "grim",
   "clarity": 1.0,
   "heard": "我的扫描器"
  },
@@ -1332,28 +1332,28 @@
  "1d4947a8b8d3": {
   "who": "白鴉",
   "text": "打不準……可是船太近了，總會打中。",
-  "style": "normal",
+  "style": "grim",
   "clarity": 1.0,
   "heard": "打不准可是船太近了总会打中"
  },
  "9271716a747e": {
   "who": "海神",
   "text": "（有線）獵犬，夠了。快走。",
-  "style": "normal",
+  "style": "grim",
   "clarity": 1.0,
   "heard": "猎犬 够了 快走"
  },
  "f955a4af0c05": {
   "who": "海神",
   "text": "（有線）我把巨砲的資料和指揮部的最後命令，從這條線傳到你們的終端機了。帶著它。",
-  "style": "normal",
+  "style": "grim",
   "clarity": 0.97,
   "heard": "我把巨炮的资料和指挥部的最后命令从这条线传到你们的终端机了带着它"
  },
  "204dfdabab2c": {
   "who": "狐狸",
   "text": "下載完了。",
-  "style": "normal",
+  "style": "grim",
   "clarity": 1.0,
   "heard": "下载完了"
  },
@@ -1367,35 +1367,35 @@
  "754bcfbb92a4": {
   "who": "白鴉",
   "text": "他走了。",
-  "style": "normal",
+  "style": "grim",
   "clarity": 1.0,
   "heard": "他走了"
  },
  "8faa7b922858": {
   "who": "戰車",
   "text": "……全員都在？",
-  "style": "normal",
+  "style": "grim",
   "clarity": 1.0,
-  "heard": "全員都在"
+  "heard": "全员都在"
  },
  "18ccf47667e0": {
   "who": "白鴉",
   "text": "都在。",
-  "style": "normal",
+  "style": "grim",
   "clarity": 1.0,
   "heard": "都在"
  },
  "7d83254caa93": {
   "who": "狐狸",
   "text": "（敲了敲掃描器）掃描器完了。但終端機還在……海神沉沒前傳過來的檔案，下載完了。",
-  "style": "normal",
+  "style": "grim",
   "clarity": 0.92,
-  "heard": "扫描器完了但终端机还在海神城墨前传过来的档案下载完了"
+  "heard": "扫描器完了但终端机还在海神城目前传过来的档案下载完了"
  },
  "69a44c0f1fd0": {
   "who": "狐狸",
   "text": "裡面有一段錄音。我放出來。",
-  "style": "normal",
+  "style": "grim",
   "clarity": 1.0,
   "heard": "里面有一段录音我放出来"
  },
@@ -1430,9 +1430,9 @@
  "cc9e5d980df7": {
   "who": "海神",
   "text": "（錄音）獵犬……祝好運。海神，通話結束。",
-  "style": "normal",
-  "clarity": 0.91,
-  "heard": "猎犬 祝好运海神 童话结束"
+  "style": "grim",
+  "clarity": 1.0,
+  "heard": "猎犬 祝好运海神 通话结束"
  },
  "8d51a635d82b": {
   "who": "戰車",
@@ -1451,14 +1451,14 @@
  "a2d11579328f": {
   "who": "守夜人",
   "text": "（無線電）艦隊沒了，獵犬。現在這片海岸上，只剩你們這幾盞小燈。",
-  "style": "normal",
-  "clarity": 0.91,
-  "heard": "剑队没了猎权现在这片海岸上只剩你们这几盏小灯"
+  "style": "soft",
+  "clarity": 1.0,
+  "heard": "舰队没了猎犬现在这片海岸上只剩你们这几盏小灯"
  },
  "e857d999cd7c": {
   "who": "守夜人",
   "text": "（無線電）長夜才剛開始。晚安。",
-  "style": "normal",
+  "style": "soft",
   "clarity": 1.0,
   "heard": "长夜才刚开始晚安"
  },
@@ -1486,16 +1486,16 @@
  "f3077ccbebb8": {
   "who": "海神",
   "text": "（錄音）……沒有船逃出去。你們手上這份檔案，是巨砲資料唯一的備份。",
-  "style": "normal",
+  "style": "grim",
   "clarity": 1.0,
   "heard": "没有船逃出去你们手上这份档案是巨炮资料唯一的备份"
  },
  "0bb2c6f2da22": {
   "who": "狐狸",
   "text": "通了！海神，這裡是獵犬，聽得到嗎？",
-  "style": "shout",
-  "clarity": 0.92,
-  "heard": "通了 海参 这里是猎犬 听得到吗"
+  "style": "banter",
+  "clarity": 1.0,
+  "heard": "通了海神这里是猎犬听得到吗"
  },
  "841f59a62f17": {
   "who": "海神",
@@ -1521,16 +1521,16 @@
  "c383e7e248f4": {
   "who": "狐狸",
   "text": "……斷了。有線線路也是死的。",
-  "style": "normal",
+  "style": "tense",
   "clarity": 0.9,
-  "heard": "断了有限线路也是死的"
+  "heard": "断了有些线路也是死的"
  },
  "dd042daef8ba": {
   "who": "狐狸",
   "text": "不是壞掉，是被人切斷的。斷口在崖下。",
-  "style": "normal",
+  "style": "tense",
   "clarity": 0.93,
-  "heard": "不是坏掉,是被人切断的。断口在牙下。"
+  "heard": "不是壞掉,是被人切斷的。断口在牙下。"
  },
  "b743886cbfcb": {
   "who": "白鴉",
@@ -1542,7 +1542,7 @@
  "16dc27bf871d": {
   "who": "狐狸",
   "text": "……那是電磁軌道砲。整座山就是它的砲座。",
-  "style": "normal",
+  "style": "tense",
   "clarity": 1.0,
   "heard": "那是电磁轨道炮整座山就是它的炮座"
  },
@@ -1563,7 +1563,7 @@
  "8f6181371acc": {
   "who": "海神",
   "text": "（有線）命中……不，等一下。",
-  "style": "normal",
+  "style": "grim",
   "clarity": 1.0,
   "heard": "命中不等一下"
  },
