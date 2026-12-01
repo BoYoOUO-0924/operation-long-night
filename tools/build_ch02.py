@@ -531,15 +531,17 @@ s2 = [
     f"execute if score #st ln matches 300.. if score #tm ln matches 300 positioned {xyz(SPAWN['south'])} run function {NS}/sq/south",
     "execute as @e[tag=c2_zone] at @s run particle minecraft:dust 0.4 0.8 1 3 ~ ~ ~ 4 3 4 0 2 force @a",
 ]
-for nm, c in CLUES:
+for ci_, (nm, c) in enumerate(CLUES):
     fn(f"scope_{nm}", [*scoped(f"c2_clue_{nm}", c, R=4.5, step=3),
                         f"execute if score #hit ln matches 1 run scoreboard players add #mk_{nm} ln 1",
-                        f"execute if score #hit ln matches 1 run title @a[tag=ln_scope] actionbar {jtext({'text': '鎖定中……', 'color': '#7FD8FF'})}",
+                        *[f"execute if score #hit ln matches 1 if score #mk_{nm} ln matches {lo}..{hi} run title @a[tag=ln_scope] actionbar "
+                          f"{jtext({'text': '鎖定中 ' + bar + ' 穩住……', 'color': '#7FD8FF'})}"
+                          for lo, hi, bar in ((0, 9, '▮▯▯▯'), (10, 19, '▮▮▯▯'), (20, 29, '▮▮▮▯'), (30, 39, '▮▮▮▮'))],
                         f"execute if score #hit ln matches 0 run scoreboard players set #mk_{nm} ln 0",
                         f"execute if score #mk_{nm} ln matches 40.. run function {NS}/mark_{nm}"])
     s2 += [f"execute if score #scope ln matches 1 if score #mk_{nm} ln matches 0..39 if entity @a[tag=ln_scope] run function {NS}/scope_{nm}",
-           f"execute if score #st ln matches 1000 if score #mk_{nm} ln matches 0..39 run {event('evt_hint_' + nm)}",
-           f"execute if score #st ln matches 1600 if score #mk_{nm} ln matches 0..39 run summon block_display {c[0]} {c[1] - 2} {c[2]} "
+           f"execute if score #st ln matches {1000 + 300 * ci_} if score #mk_{nm} ln matches 0..39 run {event('evt_hint_' + nm)}",
+           f"execute if score #st ln matches 1900 if score #mk_{nm} ln matches 0..39 run summon block_display {c[0]} {c[1] - 2} {c[2]} "
            f'{{Tags:["ln","c2_hintglow"],Glowing:1b,glow_color_override:16766720,view_range:12f,block_state:{{Name:"minecraft:glass"}},'
            "transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[-1.5f,0f,-1.5f],scale:[3f,4f,3f]}}"]
     fn(f"mark_{nm}", [
@@ -584,7 +586,8 @@ fn("s3", [
 # ---- 4 葬禮：三次充能，探照燈照瞎瞄準器
 CHARGE = [12 * TPS, 9 * TPS, 7 * TPS]
 GAP = 35 * TPS
-WAIT = 15 * TPS
+WAIT = 20 * TPS
+PRACTICE = 5 * TPS                             # 第一次坐上探照燈後，先給 5 秒找瞄準鏡頭再開始充能
 BLIND = 3 * TPS
 END_SHIELD = 20 * TPS
 fn("to_s4", [
@@ -603,7 +606,6 @@ fn("to_s4", [
     label("c2_seatlbl", (SEAT[0] - 0.5, SEAT[1], SEAT[2] - 0.5), "探照燈（右鍵操作）", "#F0E0A0", dy=2.4),
     "lnhud music @a ch05_battle 40",
     f"function {NS}/to_roof",
-    f"function {NS}/sniper",
 ])
 end_f = dialogue("funeral")
 # 反擊失敗：飛彈從各艦飛向巨砲，在護盾上炸開
@@ -644,7 +646,7 @@ for ci in range(1, 4):
         "execute as @a at @s run playsound minecraft:entity.warden.sonic_charge master @s ~ ~ ~ 1.5 0.5",
         "lnhud tint @a 5060A0FF 30 flash",
         *([event("evt_charge1")] if ci == 1 else []),
-        f"function {NS}/sniper",                 # 狙擊手被打掉了 → 每次充能重新上一個
+        *([f"function {NS}/sniper"] if ci > 1 else []),   # 狙擊手第一發之後才出現；被打掉了 → 每次充能重新上一個
         "scoreboard players set #sn ln -20",
         f"execute unless entity @a[tag=c2_op] run {event('evt_nolight')}",
         "execute as @e[tag=c2_glow] run data merge entity @s {block_state:{Name:\"minecraft:sea_lantern\"}}",
@@ -658,7 +660,8 @@ for ci in range(1, 4):
         "scoreboard players operation #tm ln = #pt ln", "scoreboard players set #k ln 20", "scoreboard players operation #tm ln %= #k ln",
         f"execute if score #tm ln matches 0 as @a at @s run playsound minecraft:block.beacon.ambient master @s ~ ~ ~ 2 {0.5 + 0.4 * ci / 3:.2f}",
         f"execute if score #blinded ln matches 0 if entity @a[tag=c2_op] run function {NS}/beam_check",
-        f"execute if entity @a[tag=c2_op] if entity @e[tag=c2_sniper] run function {NS}/laser",
+        *([f"execute if entity @a[tag=c2_op] if entity @e[tag=c2_sniper] run function {NS}/laser"] if ci > 1 else []),
+        f"execute as @e[tag=c2_lens] at @s run particle minecraft:dust 0.3 0.8 1 4 ~ ~ ~ 1.2 1.2 1.2 0 6 force @a",   # 瞄準鏡頭發亮
         "execute unless entity @a[tag=c2_op] run scoreboard players set #sn ln -20",
         f"execute if score #pt ln matches {CHARGE[ci - 1]}.. run function {NS}/fire{ci}",
     ])
@@ -695,7 +698,7 @@ for ci in range(1, 4):
         f"scoreboard players set #sk{ci} ln 1",
         event(f"evt_hit{ci}"),
     ])
-fn("after1", [event("evt_after1")])
+fn("after1", [event("evt_after1"), f"function {NS}/sniper"])
 fn("after2", [event("evt_after2")])
 # 狙擊手：紅點穩穩照在燈座上 3 秒（嗶聲越來越快）就開一槍，把人打下燈座。只有這一槍會把人打下來。
 SN_AIM = 60
@@ -721,9 +724,12 @@ fn("sniper", [f"execute unless entity @e[tag=c2_sniper] run " + enemy(A["sniper"
               "execute as @e[tag=c2_sniper,tag=ln_new] run data merge entity @s {NoAI:1b}",
               "team join ln_red @e[tag=ln_new]", "effect give @e[tag=ln_new] glowing infinite 0 true", "tag @e[tag=ln_new] remove ln_new", DRESS_LATER])
 fn("beam_check", [
-    *scoped("c2_lens", (PIV[0], GY + LENS_H, PIV[2]), who="@a[tag=c2_op]", R=8, flag="#bh"),
+    *scoped("c2_lens", (PIV[0], GY + LENS_H, PIV[2]), who="@a[tag=c2_op]", R=10, flag="#bh"),
     "execute if score #bh ln matches 1 run scoreboard players add #bl ln 1",
-    f"execute if score #bh ln matches 1 as @a[tag=c2_op] run title @s actionbar {jtext([{'text': '照到瞄準器了！穩住……', 'color': '#FFF0A0'}])}",
+    f"execute if score #bh ln matches 0 as @a[tag=c2_op] run title @s actionbar {jtext({'text': '把光束移到巨砲砲管上方、發藍光的瞄準鏡頭', 'color': '#F0E0A0'})}",
+    *[f"execute if score #bh ln matches 1 if score #bl ln matches {lo}..{hi} as @a[tag=c2_op] run title @s actionbar "
+      f"{jtext({'text': '照到瞄準鏡頭了！' + bar + ' 穩住……', 'color': '#FFF0A0'})}"
+      for lo, hi, bar in ((0, 14, '▮▯▯▯'), (15, 29, '▮▮▯▯'), (30, 44, '▮▮▮▯'), (45, BLIND, '▮▮▮▮'))],
     f"execute if score #bh ln matches 1 as @e[tag=c2_lens] at @s run particle minecraft:end_rod ~ ~ ~ 1 1 1 0.05 3 force @a",
     f"execute if score #bl ln matches {BLIND}.. run function {NS}/blinded",
 ])
@@ -741,14 +747,15 @@ s4 = [
     f"function {NS}/embers",
     f"function {NS}/light",
     f"execute if score #ph ln matches 1 run scoreboard players add #pt ln 1",
-    f"execute if score #ph ln matches 1 if score #lit ln matches 1 run function {NS}/charge1_go",
     f"execute if score #ph ln matches 1 if score #pt ln matches {WAIT}.. run function {NS}/charge1_go",
     *[f"execute if score #ph ln matches 2 if score #ci ln matches {ci} run function {NS}/charge{ci}" for ci in (1, 2, 3)],
     "execute if score #ph ln matches 3 run function " + NS + "/gap",
     f"execute if score #lit ln matches 0 if entity @a[tag=c2_op] run function {NS}/first_light",
 ]
 fn("s4", s4)
-fn("first_light", ["scoreboard players set #lit ln 1", f"function {NS}/wave"])
+fn("first_light", ["scoreboard players set #lit ln 1", f"function {NS}/wave",
+                   f"execute if score #pt ln matches ..{WAIT - PRACTICE - 1} run scoreboard players set #pt ln {WAIT - PRACTICE}",
+                   f"title @a[tag=c2_op] actionbar {jtext({'text': '先找到巨砲：砲管上方發藍光的瞄準鏡頭', 'color': '#F0E0A0'})}"])
 fn("wave", [
     "execute store result score #alive ln if entity @e[tag=ln_enemy]",
     "scoreboard players operation #extra ln = #esc ln",
@@ -879,7 +886,8 @@ fn("aim_fire", [
     "execute as @e[tag=c2_aim] at @s run particle minecraft:block cobbled_deepslate ~ ~ ~ 2 1 2 0 80 force @a",
     "execute as @e[tag=c2_aim] at @s run playsound lnai:sfx.boom master @a ~ ~ ~ 6 0.6",
     "execute as @e[tag=c2_aim] at @s run playsound minecraft:entity.warden.sonic_boom master @a ~ ~ ~ 3 1.2",
-    *[f"execute as @e[tag=c2_aim] at @s run fill ~-2 ~-2 ~-2 ~2 ~1 ~2 air replace minecraft:{m}" for m in MAT],
+    *[f"execute as @e[tag=c2_aim] at @s run fill ~-1 ~-2 ~-1 ~1 ~1 ~1 air replace minecraft:{m}" for m in MAT],
+    "execute as @e[tag=c2_aim] at @s if block ~ ~-1 ~ air run setblock ~ ~-1 ~ cobbled_deepslate",   # 踏腳石
     "execute as @e[tag=c2_aim] at @s as @a[gamemode=adventure,distance=..3] run function " + NS + "/beam_hit",
     "execute as @a at @s run lnhud tint @s 30A0D0FF 8 flash",
 ])

@@ -11,7 +11,6 @@ bossbar set ln:obj color blue
 execute as @a at @s run playsound minecraft:entity.warden.sonic_charge master @s ~ ~ ~ 1.5 0.5
 lnhud tint @a 5060A0FF 30 flash
 function ln:ch02/evdlg/evt_charge1
-function ln:ch02/sniper
 scoreboard players set #sn ln -20
 execute unless entity @a[tag=c2_op] run function ln:ch02/evdlg/evt_nolight
 execute as @e[tag=c2_glow] run data merge entity @s {block_state:{Name:"minecraft:sea_lantern"}}

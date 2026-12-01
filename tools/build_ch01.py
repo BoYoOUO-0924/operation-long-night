@@ -68,7 +68,9 @@ def say_line(who, text):
         return [f"tellraw @a {jtext([{'text': '（提示）', 'color': color}, {'text': text, 'color': 'gray', 'italic': True}])}"]
     dur = max(70, min(240, 40 + len(text) * 5))
     hexc = SUB_COLOR.get(color, "#E4E2DA").lstrip("#")
-    return [f'lnhud say @a {hexc} {dur} "{who}" {text}']
+    talk = 10 + 4 * sum(1 for ch in text if ch.isalnum())          # 語音大約的長度（tick）
+    return [f'lnhud say @a {hexc} {dur} "{who}" {text}',
+            f"execute unless score #talk ln matches {talk}.. run scoreboard players set #talk ln {talk}"]
 
 
 def dialogue(key):
@@ -182,7 +184,7 @@ for route, (x, z) in SPAWNS.items():
     lines += [f"spreadplayers {x} {z} 1 5 false @e[tag=ln_new]", DRESS_LATER, "team join ln_red @e[tag=ln_new]"]
     for i, text in enumerate(L["callouts"][route]):
         for cmd in say_line(L["callout_speakers"][route], text):
-            lines.append(f"execute if score #flip ln matches {i} if score #callout ln matches 1 run {cmd}")
+            lines.append(f"execute if score #flip ln matches {i} if score #callout ln matches 1 unless score #talk ln matches 1.. run {cmd}")
     lines += ["scoreboard players add #comp ln 1", "execute if score #comp ln matches 3.. run scoreboard players set #comp ln 0",
               "scoreboard players add #flip ln 1", "execute if score #flip ln matches 2.. run scoreboard players set #flip ln 0",
               "tag @e[tag=ln_new] add ln_fresh", "tag @e[tag=ln_new] remove ln_new"]
@@ -501,10 +503,15 @@ fn("s2", [
 ])
 for nm, sc, fx in (("cable", "#cable", "electric_spark"), ("barrels", "#bar", "lava")):
     fn(f"hit_{nm}", [
+        # 隱形豬的身體卡在方塊裡會一直受窒息傷害：只有 HurtByTimestamp 變了（被玩家／生物打中）才算命中
         "execute store result score #h ln run data get entity @s Health",
-        f"execute if score #h ln matches ..999 run scoreboard players add {sc} ln 1",
-        f"execute if score #h ln matches ..999 at @s run particle minecraft:{fx} ~ ~0.5 ~ 0.3 0.3 0.3 0.2 15 force @a",
-        f"execute if score #h ln matches ..999 at @s run playsound minecraft:block.anvil.land master @a ~ ~ ~ 0.6 1.8",
+        "execute store result score #hb ln run data get entity @s HurtByTimestamp",
+        "scoreboard players set #real ln 0",
+        "execute if score #h ln matches ..999 if score #hb ln matches 1.. unless score @s ln = #hb ln run scoreboard players set #real ln 1",
+        "scoreboard players operation @s ln = #hb ln",
+        f"execute if score #real ln matches 1 run scoreboard players add {sc} ln 1",
+        f"execute if score #real ln matches 1 at @s run particle minecraft:{fx} ~ ~0.5 ~ 0.3 0.3 0.3 0.2 15 force @a",
+        f"execute if score #real ln matches 1 at @s run playsound minecraft:block.anvil.land master @a ~ ~ ~ 0.6 1.8",
         "execute if score #h ln matches ..999 run data modify entity @s Health set value 1000f",
     ])
 fn("scan_first", ["scoreboard players set #scan ln 1", event("evt_scan"), f"function {NS}/scan",
@@ -1071,6 +1078,7 @@ fn("wipe", [
 ])
 fn("tick", [
     "scoreboard players add #t ln 1",
+    "execute if score #talk ln matches 1.. run scoreboard players remove #talk ln 1",
     *[f"execute if score #stage ln matches {i} run function {NS}/s{i}" for i in (1, 2, 3, 4, 5, 9)],
 ])
 # 雷達階段第一次進入時才設定 9 分鐘；失敗重來時不會再被蓋掉

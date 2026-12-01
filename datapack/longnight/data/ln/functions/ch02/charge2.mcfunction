@@ -10,5 +10,6 @@ scoreboard players operation #tm ln %= #k ln
 execute if score #tm ln matches 0 as @a at @s run playsound minecraft:block.beacon.ambient master @s ~ ~ ~ 2 0.77
 execute if score #blinded ln matches 0 if entity @a[tag=c2_op] run function ln:ch02/beam_check
 execute if entity @a[tag=c2_op] if entity @e[tag=c2_sniper] run function ln:ch02/laser
+execute as @e[tag=c2_lens] at @s run particle minecraft:dust 0.3 0.8 1 4 ~ ~ ~ 1.2 1.2 1.2 0 6 force @a
 execute unless entity @a[tag=c2_op] run scoreboard players set #sn ln -20
 execute if score #pt ln matches 180.. run function ln:ch02/fire2
