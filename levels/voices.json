@@ -1,17 +1,25 @@
 {
- "_說明": "角色聲音設定。tools/make_voices.py 用 voice_en（英文描述，AI 比較聽得懂）設計每個角色的參考音檔，再用 Base 模型照參考音檔念所有台詞；voice 是給人看的中文說明。每段參考音檔做 6 次、每句台詞最多做 4 次，用本機語音辨識挑最清楚的一次。要重做某個角色的聲音：刪掉 voice/ref/ 裡該角色的檔案再執行。台詞會先轉成簡體再交給 AI（繁體字會被念成粵語腔），遊戲字幕仍是繁體。括號裡的舞台說明（例如（無線電））不念；speak_replace 是只改「念出來的字」、不改字幕的替換表（例如俄文改成中文音譯）。標了（無線電）的台詞在遊戲裡一律用對講機音質播放。",
+ "_說明": "角色聲音設定。tools/make_voices.py 用 voice_en（英文描述，AI 比較聽得懂）設計每個角色的參考音檔，再用 Base 模型照參考音檔念所有台詞；voice 是給人看的中文說明。每段參考音檔做 6 次、每句台詞最多做 4 次，用本機語音辨識挑最清楚的一次。要重做某個角色的聲音：刪掉 voice/ref/ 裡該角色的檔案再執行。台詞會先轉成簡體再交給 AI（繁體字會被念成粵語腔），遊戲字幕仍是繁體。括號裡的舞台說明（例如（無線電））不念；speak_replace 是只改「念出來的字」、不改字幕的替換表（例如俄文改成中文音譯）。標了（無線電）的台詞在遊戲裡一律用對講機音質播放。 語氣：每句台詞的語氣寫在 style_override（台詞 → 語氣），沒寫的照舊用「有驚嘆號＝shout」。normal 以外的語氣，會用該角色 normal 參考音檔的聲音特徵，只借用語氣參考音檔的念法，避免換語氣像換了一個人。ref_texts 是各語氣參考音檔念的句子（沒寫就用 ref_text）。",
  "characters": {
   "戰車": {
    "voice": "三十多歲的男性軍人，聲音低沉沙啞、粗獷有力，說話快、脾氣暴躁、不耐煩",
    "ref_text": "少廢話，動作快一點，不想死在這裡就給我跟上。",
    "styles": {
     "normal": "語氣不耐煩、粗聲粗氣",
-    "shout": "在槍聲中大聲吼叫、急促緊張"
+    "shout": "在槍聲中大聲吼叫、急促緊張",
+    "banter": "輕鬆調侃、咧嘴笑、有點臭屁",
+    "grim": "低沉、壓著火氣、咬著牙"
    },
    "voice_en": "A male soldier in his thirties with a deep, rough, gravelly voice. Impatient and gruff.",
    "styles_en": {
     "normal": "Annoyed and gruff.",
-    "shout": "Shouting loudly over gunfire, urgent and tense."
+    "shout": "Shouting loudly over gunfire, urgent and tense.",
+    "banter": "Joking and teasing with a grin, relaxed and cocky, laughing a little.",
+    "grim": "Low, heavy and restrained, holding back anger through clenched teeth."
+   },
+   "ref_texts": {
+    "banter": "哈，就這點程度？回去記得請我喝一杯啊。",
+    "grim": "……這筆帳，我會一筆一筆跟他們算清楚。"
    }
   },
   "白鴉": {
@@ -19,12 +27,20 @@
    "ref_text": "保持安靜，我在高處盯著，有動靜我會先告訴你們。",
    "styles": {
     "normal": "冷靜、低聲、平穩",
-    "shout": "壓低聲音但很急迫地警告隊友"
+    "shout": "壓低聲音但很急迫地警告隊友",
+    "tense": "壓得很低的聲音、專注、幾乎是氣音",
+    "grim": "低沉緩慢、壓抑的哀傷"
    },
    "voice_en": "A calm male sniper around thirty with a low, steady voice. Speaks little, slow and composed.",
    "styles_en": {
     "normal": "Calm, quiet and steady.",
-    "shout": "Urgent warning to teammates, tense but controlled."
+    "shout": "Urgent warning to teammates, tense but controlled.",
+    "tense": "Whispering very quietly and tensely, focused, barely above a breath.",
+    "grim": "Low, slow and heavy with grief, quiet and restrained."
+   },
+   "ref_texts": {
+    "tense": "別出聲。三點鐘方向，有人在動。慢慢退後。",
+    "grim": "……他走了。我們能做的，就是繼續往前走。"
    }
   },
   "狐狸": {
@@ -32,12 +48,23 @@
    "ref_text": "訊號又斷了，給我兩分鐘，我把這台破機器修好給你們看。",
    "styles": {
     "normal": "自信、輕快、語速快",
-    "shout": "緊張地大聲喊、上氣不接下氣"
+    "shout": "緊張地大聲喊、上氣不接下氣",
+    "banter": "俏皮、帶笑、調侃",
+    "tense": "小聲、不安、專注，像察覺到危險",
+    "grim": "難過、聲音發抖、有點哽咽"
    },
    "voice_en": "A young woman in her twenties, a confident tech specialist with a bright, clear voice. Quick and a little playful.",
    "styles_en": {
     "normal": "Confident and light.",
-    "shout": "Nervous, shouting loudly and out of breath."
+    "shout": "Nervous, shouting loudly and out of breath.",
+    "banter": "Playful and teasing, cheerful with a smile and a little laugh.",
+    "tense": "Quiet, uneasy and focused, speaking softly as if sensing danger.",
+    "grim": "Sad and shaken, voice quiet and slightly choked."
+   },
+   "ref_texts": {
+    "banter": "嘿嘿，被我抓到了吧？我早就截圖存起來囉。",
+    "tense": "等等……這個訊號不對勁，有東西在靠近我們。",
+    "grim": "……對不起，我什麼都沒辦法做。"
    }
   },
   "情報官": {
@@ -45,12 +72,17 @@
    "ref_text": "拜託……先停一下好嗎，我的腳已經凍得沒有知覺了。",
    "styles": {
     "normal": "又冷又累、發抖、喘氣",
-    "shout": "驚慌失措、拚命求饒地大喊"
+    "shout": "驚慌失措、拚命求饒地大喊",
+    "grim": "小聲、認命、洩了氣"
    },
    "voice_en": "A nervous middle-aged male officer in his forties, slightly high-pitched and tired, shivering from the cold.",
    "styles_en": {
     "normal": "Cold, exhausted and trembling, slightly out of breath.",
-    "shout": "Panicked, desperately pleading at the top of his voice."
+    "shout": "Panicked, desperately pleading at the top of his voice.",
+    "grim": "Quiet, defeated and resigned, almost a whisper."
+   },
+   "ref_texts": {
+    "grim": "……我知道，這一切都是我的錯。"
    }
   },
   "守夜人": {
@@ -58,12 +90,17 @@
    "ref_text": "你們走不出這座山的，雪會替我把你們全部埋起來。",
    "styles": {
     "normal": "冰冷、緩慢、帶著嘲諷",
-    "shout": "低沉而憤怒地下令"
+    "shout": "低沉而憤怒地下令",
+    "soft": "輕柔緩慢、像哄人睡覺，底下是冰冷的威脅"
    },
    "voice_en": "A villainous male commander around fifty with a very deep, slow, cold and commanding voice.",
    "styles_en": {
     "normal": "Cold, slow and mocking.",
-    "shout": "Deep and furious, giving orders."
+    "shout": "Deep and furious, giving orders.",
+    "soft": "Soft, gentle and slow like a lullaby, but cold and menacing underneath."
+   },
+   "ref_texts": {
+    "soft": "睡吧，孩子們。外面很冷，夜還很長。晚安。"
    }
   },
   "海神": {
@@ -71,12 +108,17 @@
    "ref_text": "獵犬小隊，這裡是海神。艦隊已經就位，等你們的消息。",
    "styles": {
     "normal": "沉穩、冷靜、簡潔下令",
-    "shout": "在砲火聲中加重語氣、急迫但不慌亂"
+    "shout": "在砲火聲中加重語氣、急迫但不慌亂",
+    "grim": "疲憊沉重、像在訣別"
    },
    "voice_en": "A male naval fleet commander in his fifties, a heavy smoker with a very raspy, gravelly, hoarse voice, rough texture on every word, calm and authoritative.",
    "styles_en": {
     "normal": "Calm, steady and concise, like giving orders over the radio.",
-    "shout": "Urgent and forceful over the sound of artillery, but never panicked."
+    "shout": "Urgent and forceful over the sound of artillery, but never panicked.",
+    "grim": "Exhausted and heavy, solemn like a final farewell, slow and quiet."
+   },
+   "ref_texts": {
+    "grim": "……獵犬，聽好。這可能是我最後一次跟你們通話了。"
    }
   }
  },
@@ -102,7 +144,224 @@
    "text": "撐住！我過來了！"
   }
  ],
- "style_override": {},
+ "style_override": {
+  "我先說，誰落地姿勢最醜，回去請喝一整晚。": "banter",
+  "先擔心你自己別掛在崖上。信標在沙灘，對準綠光。": "normal",
+  "風往北吹，往南邊偏一點。": "normal",
+  "哇喔——這個高度看海景還不錯嘛！": "banter",
+  "你被照到了！往旁邊閃！": "shout",
+  "全員落地。沒人摔斷腿吧？": "normal",
+  "我落地超帥的，你們都沒看到。": "banter",
+  "……我有錄影。": "banter",
+  "我找個高點掩護你們，往上走。": "normal",
+  "上面那門防空砲還在打我們的運輸機，先把它拆了。": "normal",
+  "等一下，我開脈衝掃描……看到了嗎？發光的是巡邏兵，燈座後面那條是供電電纜。打斷它，燈就瞎了。": "tense",
+  "漂亮，全場斷電。現在換我們當鬼了。": "banter",
+  "砲管都歪了，這下打不了鳥了。": "banter",
+  "外圍清空。主陣地大門的電子鎖我來開……十秒。": "normal",
+  "開了。歡迎光臨黑石海岸。": "banter",
+  "三座我都標在羅盤上了。分頭還是一起，隊長你決定。": "normal",
+  "一起啦，分頭行動的都死在電影第一幕。": "banter",
+  "C4 裝好了，倒數二十五秒！守住！": "shout",
+  "西邊有車！一台武裝皮卡衝過來了！": "shout",
+  "迫擊砲！別站著不動！": "shout",
+  "皮卡停了，槍手下車了！": "shout",
+  "倒了！這聲音真療癒。": "banter",
+  "中央那座四周都是沙包，還有一挺機槍。先把守軍清掉，才裝得了 C4。": "tense",
+  "中央清空！快裝 C4！": "shout",
+  "我頂前面，你們顧左右！": "shout",
+  "中央雷達離線！": "shout",
+  "燈塔頂上有反光，是狙擊手。我把他標出來了，你們把他打下來。": "tense",
+  "好槍法。上樓梯，動作快。": "normal",
+  "C4 裝好了，倒數二十秒！守住樓梯口！": "shout",
+  "制高點清空。": "normal",
+  "他們要拆 C4！攔住那個發光的！": "shout",
+  "C4 被拆了！再裝一次！": "shout",
+  "收到，第一座雷達離線。艦隊加速推進。": "normal",
+  "敵人的無線電變吵了，他們在往這裡調人。": "tense",
+  "只剩最後一座了，獵犬。艦隊主砲裝填完畢。": "normal",
+  "增援越來越密，別停下來。": "tense",
+  "三座全倒！海神，盲區清除了，把這片海岸炸上天吧！": "shout",
+  "獵犬，還有三分鐘。時間到艦隊只能撤退。": "normal",
+  "……艦隊撤退。獵犬，任務失敗。": "grim",
+  "所有雷達離線。艦隊開火——獵犬，離開砲台！": "shout",
+  "這才叫煙火！": "banter",
+  "等等……這能量讀數不對。是從山體裡面來的，而且在升高。": "tense",
+  "海神，聽得到嗎？山裡面有東西——": "tense",
+  "（劇烈雜訊）……訊號遭強電磁干擾……獵犬……": "shout",
+  "雷達？你們以為我需要那種過時的玩具？": "normal",
+  "歡迎來到黑石海岸，獵犬小隊。謝謝你們替我把艦隊……請進了射程。": "normal",
+  "祝你們好夢。晚安。": "soft",
+  "這傢伙是誰？他怎麼會在我們的頻道上？": "normal",
+  "不知道。但頻道全被蓋台了，連艦隊都叫不到。": "tense",
+  "上北邊的懸崖觀測站，用那裡的有線線路警告艦隊。快！": "shout",
+  "追兵從後面上來了！別停，邊跑邊打！": "shout",
+  "震動越來越強了，整片山壁要塌了！快！": "shout",
+  "……還活著就站起來。再一次，跟緊我！": "shout",
+  "到了。快接線！": "shout",
+  "南邊岩棚有人上來！": "shout",
+  "南側，一組敵人！": "shout",
+  "西邊台地，敵人從山上下來了！": "shout",
+  "西側有動靜！": "shout",
+  "北邊有一組人！": "shout",
+  "北崖那邊，敵人增援！": "shout",
+  "大門裡面湧出來了！": "shout",
+  "門內有敵人！": "shout",
+  "燈塔那邊有人！": "shout",
+  "南岬，敵人！": "shout",
+  "我掃一下……看到了嗎？發光那條就是電纜。斷口在崖邊下面。": "normal",
+  "切我們電話線？這麼沒禮貌。": "banter",
+  "箱子旁邊有人，還在剪。我從上面壓住他們。": "tense",
+  "斷口在鐵階梯下面的平台。從東邊平台沿著崖邊往下走。": "normal",
+  "我的掃描器只抓得到大概方向，要你們用眼睛確認。在西南邊雪山的北坡。": "normal",
+  "望遠鏡拿穩，慢慢掃。找會冒煙、會發光的東西。": "tense",
+  "標到了。溫度高得離譜，那下面不是普通的發電機。": "tense",
+  "（有線）收到第二個座標。我們的電腦在比對……": "normal",
+  "三個都標到了……等等，它們在動。": "tense",
+  "中間那片山坡上，有一排冒白煙的鐵柵。": "normal",
+  "偏左邊，一條黑色電纜通進山裡，接頭在閃藍光。": "normal",
+  "偏右邊、比較近的山壁上有一道黑色的縫，每隔幾秒透出藍光。": "normal",
+  "（有線）大船太慢，躲不開。但只要它打偏一發，就有一艘護衛艇能趁空檔溜出去。": "grim",
+  "它在充能！快，燈對準那顆鏡頭！跟著它轉！": "shout",
+  "探照燈沒人！誰去屋頂！": "shout",
+  "照到了！它看不見了！": "shout",
+  "（有線）（水柱）……沒打中！護衛艇，趁現在脫離！": "shout",
+  "（有線）又一艘出去了。幹得好，獵犬。": "normal",
+  "（有線）（爆炸聲）……勇氣號被擊中了。": "grim",
+  "（有線）北辰號……失去動力了。": "grim",
+  "（有線）鐵錨號被擊中！": "shout",
+  "（無線電）一盞燈？在懸崖上？……我看到你們了。": "normal",
+  "（無線電）先處理大的，再處理你們。": "normal",
+  "南邊崖上有狙擊手在架槍。趁它還沒充能，先把他打掉。": "tense",
+  "狙擊手的紅點照滿三秒就會開槍！嗶聲變快就先下來躲！": "shout",
+  "（有線）它的充能越來越快……我們撐不了多久。": "grim",
+  "（無線電）謝謝你們的燈，獵犬。很亮。": "soft",
+  "它在轉向……它看到我們的燈了！離開觀測站！": "shout",
+  "後門出去有鐵階梯，下面有個海蝕洞！": "shout",
+  "我的掃描器……！": "grim",
+  "命比較值錢！走！": "shout",
+  "起來！命比較值錢！": "shout",
+  "我們……不能停下來休息嗎？我真的走不動了。": "normal",
+  "走不動就用爬的。不想凍死就跟上。": "normal",
+  "保持隊形，從東側的車庫進去。": "normal",
+  "МЕТЕОСТАНЦИЯ №7……蘇聯時期的高山氣象站。發電機早就停了，但地熱鍋爐好像還在運轉。": "normal",
+  "總算有點溫度了。我先把這傢伙帶進無線電室看著。": "normal",
+  "我上瞭望塔。這種天氣什麼都看不清楚，但總比沒有好。": "normal",
+  "我的掃描器在海岸那次砲擊就壞了。車庫裡應該有備用零件箱，幫我找找看，箱子上有個按鈕。": "normal",
+  "找到了？快拿來無線電室，我在西邊。": "normal",
+  "就是這個。接上電源……掃描器重新啟動。": "normal",
+  "等等。有訊號……就在這個房間裡。": "tense",
+  "是軍用追蹤器的頻率——在他身上。": "tense",
+  "你這個混帳！從溺水之城開始，你就一直在替他們帶路？": "shout",
+  "不、不是！我根本不知道他們把那東西放進我身體裡……": "shout",
+  "東邊山下有熱源在移動。數量很多。": "tense",
+  "那就在他們到之前，先把叛徒解決掉。": "grim",
+  "你殺了我，就永遠進不了總控室！光有密鑰沒用，還需要我的視網膜和聲紋！": "shout",
+  "……他說的是真的。系統紀錄裡寫著雙重生物認證。": "tense",
+  "（無線電）獵犬小隊，晚安。從溺水之城一路走到這裡，辛苦你們了。": "soft",
+  "（無線電）好好享受最後的溫暖吧。": "soft",
+  "……這筆帳我記住了。所有人，準備防守！": "grim",
+  "我在塔上掩護。他們有熱成像，別在窗邊待太久。": "normal",
+  "掃描器每 15 秒掃一次，我會報敵人的方向。": "normal",
+  "……熱源在後撤。他們退了。": "tense",
+  "不是撤退，是重新部署。守夜人知道我們在這裡，我們得在天亮前離開。": "tense",
+  "（對情報官）你給我聽好，你的命現在是我的。開門之前敢耍花樣，我第一個斃了你。": "grim",
+  "……我明白。": "grim",
+  "方舟的入口就在這座山底下。下一站——地下。": "normal",
+  "來了。第一組人從山下上來。": "tense",
+  "發電機停了！鍋爐的循環泵沒電，這裡很快就會結冰！": "shout",
+  "手指快凍僵了……再不修好，我們撐不了多久！": "shout",
+  "電力恢復！鍋爐重新運轉了，幹得好！": "banter",
+  "（無線電）遊戲到此為止。全員，壓上去。": "shout",
+  "主力部隊！東邊有武裝皮卡，還有迫擊砲——找掩護！": "shout",
+  "皮卡上的機槍手在幫迫擊砲報座標！先幹掉他，砲擊就會停！": "shout",
+  "機槍手倒了！他們的砲擊沒人指揮了！": "shout",
+  "東邊山坡，一組人摸上來了！": "shout",
+  "車庫外面有動靜，東邊！": "shout",
+  "北側山脊下方，有一組在移動！": "shout",
+  "北邊！他們想繞到側面！": "shout",
+  "南邊高地有人，小心觀測場那邊！": "shout",
+  "南側斜坡，一整組人壓下來了！": "shout",
+  "西門外有人！他們從高處繞過來了！": "shout",
+  "西邊，正對西門！": "shout",
+  "東北角！天線塔那邊有一組！": "shout",
+  "他們從東北包夾過來了！": "shout",
+  "獵犬小隊，這裡是海神。你們已經進入黑石海岸上空。": "normal",
+  "艦隊正在接近。那三座雷達不倒，我們就是瞎子。": "normal",
+  "三座雷達都標進你們的目鏡了：北崖、砲台中央、燈塔頂上。": "normal",
+  "看到沙灘上的綠點了嗎？那是紅外線信標，只有我們的目鏡看得到。": "normal",
+  "探照燈在掃。別讓光照到你，會引來高射砲。": "tense",
+  "線路是通的！海神、海神，這裡是獵犬，聽得到嗎？": "shout",
+  "（雜訊）……獵犬……有線線路……收到。說吧。": "normal",
+  "山裡藏著東西，剛才的干擾就是它。艦隊還在它的射程裡。": "tense",
+  "我需要座標。給我一個目標，獵犬。": "normal",
+  "天亮之前……我們會找到它。": "tense",
+  "鏡頭關起來了……它用鐵蓋擋住燈，在燒過載盲射！": "shout",
+  "打不準……可是船太近了，總會打中。": "grim",
+  "（有線）獵犬，夠了。快走。": "grim",
+  "（有線）我把巨砲的資料和指揮部的最後命令，從這條線傳到你們的終端機了。帶著它。": "grim",
+  "下載完了。": "grim",
+  "……海神？海神！": "shout",
+  "他走了。": "grim",
+  "……全員都在？": "grim",
+  "都在。": "grim",
+  "（敲了敲掃描器）掃描器完了。但終端機還在……海神沉沒前傳過來的檔案，下載完了。": "grim",
+  "裡面有一段錄音。我放出來。": "grim",
+  "（錄音）這是海神，轉達指揮部斷訊前的最後命令。": "normal",
+  "（錄音）啟動長夜預案。任何倖存單位，都要設法摧毀那門巨砲。第二波艦隊七十二小時後抵達。": "normal",
+  "（錄音）三艘護衛艇都趁那陣強光脫離了。等它們出了干擾範圍，指揮部就會知道巨砲的一切。": "normal",
+  "（錄音）還有一件事。北邊河口的港市，從三天前開始有一個我方情報員在發求救訊號。他說他知道怎麼關掉那門砲。": "normal",
+  "（錄音）獵犬……祝好運。海神，通話結束。": "grim",
+  "三天前？那座城市一個禮拜前就淪陷了。": "normal",
+  "所以才要去問他。": "normal",
+  "（無線電）艦隊沒了，獵犬。現在這片海岸上，只剩你們這幾盞小燈。": "soft",
+  "（無線電）長夜才剛開始。晚安。": "soft",
+  "……港市沿著海岸往北四十公里。": "normal",
+  "七十二小時。夠了。走吧。": "normal",
+  "（錄音）有護衛艇趁那陣強光脫離了。只要有一艘撐出干擾範圍，巨砲的資料就能帶回指揮部。": "normal",
+  "（錄音）……沒有船逃出去。你們手上這份檔案，是巨砲資料唯一的備份。": "grim",
+  "通了！海神，這裡是獵犬，聽得到嗎？": "banter",
+  "（有線）……獵犬！線又通了。艦隊這邊所有無線電都被蓋台，這條海底電纜是唯一的聯絡管道。": "shout",
+  "（有線）有東西在鎖定艦隊，但我們看不到是什麼。給我座標。": "normal",
+  "（有線）……獵犬，座標……我需要……": "normal",
+  "……斷了。有線線路也是死的。": "tense",
+  "不是壞掉，是被人切斷的。斷口在崖下。": "tense",
+  "那就把它接回來。": "normal",
+  "……那是電磁軌道砲。整座山就是它的砲座。": "tense",
+  "我們炸了一整晚的雷達，結果正主在這裡？": "normal",
+  "（有線）看到了。全艦，目標座標已傳送，開火！": "shout",
+  "（有線）命中……不，等一下。": "grim",
+  "是護盾！飛彈根本打不進去！": "shout",
+  "（無線電）你們看起來很驚訝。換我了。": "normal",
+  "難怪他說不需要雷達……它是靠砲管上面那顆鏡頭在瞄準！": "shout",
+  "屋頂有探照燈。把它照瞎。": "normal",
+  "媽的，軌道全被炸爛了……大家都還喘著氣嗎？": "normal",
+  "體溫掉太快了！兩點鐘方向山腰有座舊氣象站，先衝進去生火！": "shout",
+  "МЕТЕОСТАНЦИЯ №7……蘇聯時期的高山氣象站。": "normal",
+  "皮卡停了，槍手下車了！東邊車庫外！": "shout",
+  "我和狐狸跟著你，你往哪打我們就往哪打。白鴉在塔上掩護。": "normal",
+  "撐住！我過來了！": "shout",
+  "這批彈鏈誰裝的？三發就卡一次，回去我要找後勤算帳。": "normal",
+  "你上次也這樣說，結果回去就睡死了。": "banter",
+  "……那次不算。": "banter",
+  "白鴉，你那片鏡子再擦下去都要擦穿了。": "banter",
+  "起霧一次，就少一個人回家。": "normal",
+  "……好啦，你繼續。": "banter",
+  "腕部終端校準好了，等一下你們的位置我都看得到。": "normal",
+  "所以我上廁所你也看得到？": "banter",
+  "看得到，而且我會截圖。": "banter",
+  "隊長，等一下落地你先走，我在後面顧你。": "normal",
+  "你看得到的地方，我都看得到。": "normal",
+  "通訊斷了就照備案走，別逞強喔。": "normal",
+  "高度一萬米，外面零下五十度。誰要先跳？": "banter",
+  "誰最重誰先，傘才不會被壓到。": "banter",
+  "那就是你啊。": "banter",
+  "我同意。": "normal",
+  "這趟打完，我要吃三碗牛肉麵。": "banter",
+  "你上次說兩碗。": "banter",
+  "上次比較輕鬆。": "banter",
+  "我請。活著回來的話。": "normal"
+ },
  "accent_en": "Speaks Mandarin Chinese with a Taiwanese accent (Taiwan Guoyu), every word clearly articulated.",
  "speak_replace": {
   "МЕТЕОСТАНЦИЯ №7": "梅捷奧斯坦齊亞，七號",

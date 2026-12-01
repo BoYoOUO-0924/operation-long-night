@@ -47,6 +47,11 @@ def spoken(text):
     return t.strip()
 
 
+def ref_text(c, style):
+    """參考音檔念的句子：各語氣可以有自己的句子（ref_texts），沒有就用 ref_text"""
+    return c.get("ref_texts", {}).get(style, c["ref_text"])
+
+
 def style_of(who, text):
     o = CFG.get("style_override", {}).get(text)
     if o:
@@ -165,8 +170,8 @@ def main():
             instruct = f"{c['voice_en']} {accent} Tone of this line: {c['styles_en'][s]}"
             best = None
             for k in range(REF_TAKES):
-                wavs, sr = vd.generate_voice_design(text=to_simplified(c["ref_text"]), language="Chinese", instruct=instruct)
-                lang, p, txt, sim = check(wavs[0], sr, c["ref_text"])
+                wavs, sr = vd.generate_voice_design(text=to_simplified(ref_text(c, s)), language="Chinese", instruct=instruct)
+                lang, p, txt, sim = check(wavs[0], sr, ref_text(c, s))
                 score = sim if lang == "zh" else 0
                 if best is None or score > best[0]:
                     best = (score, wavs[0], sr, txt)
@@ -185,7 +190,8 @@ def main():
     done = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
     todo = {i: d for i, d in lines.items()
             if (not args.only or d["who"] == args.only)
-            and (args.redo or i not in done or not (SND / f"{i}.ogg").exists())}
+            and (args.redo or i not in done or not (SND / f"{i}.ogg").exists()
+                 or done[i].get("style") != d["style"])}          # 語氣改了就重做
     print(f"台詞共 {len(lines)} 句，這次要產生 {len(todo)} 句")
 
     if todo:
@@ -194,8 +200,17 @@ def main():
         for i, d in todo.items():
             key = (d["who"], d["style"] if d["style"] in chars[d["who"]]["styles"] else "normal")
             if key not in prompts:
-                prompts[key] = base.create_voice_clone_prompt(
-                    ref_audio=str(REF / f"{key[0]}_{key[1]}.wav"), ref_text=to_simplified(chars[key[0]]["ref_text"]), x_vector_only_mode=False)
+                c = chars[key[0]]
+                items = base.create_voice_clone_prompt(
+                    ref_audio=str(REF / f"{key[0]}_{key[1]}.wav"), ref_text=to_simplified(ref_text(c, key[1])), x_vector_only_mode=False)
+                if key[1] not in ("normal", "shout"):
+                    # 新語氣：聲音特徵用這個角色 normal 參考音檔的，只借用語氣參考音檔的念法（不然換語氣像換了一個人）
+                    nk = (key[0], "normal")
+                    if nk not in prompts:
+                        prompts[nk] = base.create_voice_clone_prompt(
+                            ref_audio=str(REF / f"{key[0]}_normal.wav"), ref_text=to_simplified(ref_text(c, "normal")), x_vector_only_mode=False)
+                    items[0].ref_spk_embedding = prompts[nk][0].ref_spk_embedding
+                prompts[key] = items
             best = None
             for k in range(LINE_TAKES):
                 wavs, sr = base.generate_voice_clone(text=to_simplified(spoken(d["text"])), language="Chinese", voice_clone_prompt=prompts[key])
