@@ -295,9 +295,9 @@ GUN = [  # (方塊, 平移, 大小, 額外 tag)
     ("light_blue_stained_glass", (-1.5, 10, 4), (3, 1.4, 40), "c2_glow"),
     *[("iron_block", (-4.5, 8.8, zz), (9, 4.2, 1), "") for zz in (10, 18, 26, 34)],
     ("polished_deepslate", (-4, 8.5, 41), (8, 4, 4), ""),
-    ("iron_block", (-2.2, LENS_H - 2, -3.5), (4.4, 4, 4), ""),
-    ("light_blue_stained_glass", (-1.7, LENS_H - 1.6, 0.5), (3.4, 3.2, 0.4), "c2_lensface"),
-    ("sea_lantern", (-1, LENS_H - 1, 0.2), (2, 2, 0.3), "c2_lensface"),
+    ("iron_block", (-3.5, LENS_H - 3.2, -3.5), (7, 6.4, 4), ""),
+    ("light_blue_stained_glass", (-2.8, LENS_H - 2.6, 0.5), (5.6, 5.2, 0.4), "c2_lensface"),
+    ("sea_lantern", (-1.8, LENS_H - 1.8, 0.2), (3.6, 3.6, 0.3), "c2_lensface"),
 ]
 
 
@@ -320,8 +320,11 @@ BEAM_SEG = [(0, 20, 0.7, 15, "white"), (20, 40, 1.1, 12, "white"), (60, 50, 1.6,
             (110, 50, 2.2, 6, "light_gray"), (160, 40, 2.8, 4, "gray")]
 
 
+SPOT_D = round(math.dist((SEAT[0], SEAT[1] + 1.6, SEAT[2]), (GX + 0.5, GY + LENS_H, GZ + 0.5)))   # 光圈畫在巨砲的距離
+
+
 def beam_spawn():
-    return [disp(LAMP, f"{col}_stained_glass", ["c2_beam"], (-w / 2, -w / 2, z0), (w, w, ln), rot=(30, -10), br=br, vr=12)
+    return [disp((LAMP[0], 40, LAMP[2]), "white_stained_glass", ["c2_spot"], (-2.5, -2.5, 0), (5, 5, 0.15), br=15, vr=16)] + [disp(LAMP, f"{col}_stained_glass", ["c2_beam"], (-w / 2, -w / 2, z0), (w, w, ln), rot=(30, -10), br=br, vr=12)
             for z0, ln, w, br, col in BEAM_SEG]
 
 
@@ -646,6 +649,7 @@ for ci in range(1, 4):
         "execute as @a at @s run playsound minecraft:entity.warden.sonic_charge master @s ~ ~ ~ 1.5 0.5",
         "lnhud tint @a 5060A0FF 30 flash",
         *([event("evt_charge1")] if ci == 1 else []),
+        f"lnhud waypoint @a {PIV[0]} {GY + LENS_H} {PIV[2]}",
         *([f"function {NS}/sniper"] if ci > 1 else []),   # 狙擊手第一發之後才出現；被打掉了 → 每次充能重新上一個
         "scoreboard players set #sn ln -20",
         f"execute unless entity @a[tag=c2_op] run {event('evt_nolight')}",
@@ -669,6 +673,7 @@ for ci in range(1, 4):
     miss_line = line(mz, miss, 5, "minecraft:end_rod", "0.1 0.1 0.1 0 2")
     fn(f"fire{ci}", [
         "scoreboard players set #ph ln 3", "scoreboard players set #pt ln 0",
+        f"lnhud waypoint @a {xyz(SEAT)}",
         "execute as @e[tag=c2_glow] run data merge entity @s {block_state:{Name:\"minecraft:light_blue_stained_glass\"}}",
         f"particle minecraft:flash {mz[0]:.1f} {mz[1]:.1f} {mz[2]:.1f} 0 0 0 0 1 force @a",
         "execute as @a at @s run playsound minecraft:entity.warden.sonic_boom master @s ~ ~ ~ 2 0.6",
@@ -754,8 +759,9 @@ s4 = [
 ]
 fn("s4", s4)
 fn("first_light", ["scoreboard players set #lit ln 1", f"function {NS}/wave",
+                   f"lnhud waypoint @a {PIV[0]} {GY + LENS_H} {PIV[2]}",
                    f"execute if score #pt ln matches ..{WAIT - PRACTICE - 1} run scoreboard players set #pt ln {WAIT - PRACTICE}",
-                   f"title @a[tag=c2_op] actionbar {jtext({'text': '先找到巨砲：砲管上方發藍光的瞄準鏡頭', 'color': '#F0E0A0'})}"])
+])
 fn("wave", [
     "execute store result score #alive ln if entity @e[tag=ln_enemy]",
     "scoreboard players operation #extra ln = #esc ln",
@@ -776,9 +782,16 @@ fn("gap", [
 fn("light", [
     f"execute as @e[tag=c2_seatbtn] if data entity @s interaction run function {NS}/seat_click",
     f"execute as @a[tag=c2_op] run tp @s {SEAT[0]} {SEAT[1]} {SEAT[2]}",
-    f"execute as @a[tag=c2_op] at @s anchored eyes run tp @e[tag=c2_beam] ^ ^-0.3 ^0.8 ~ ~",
+    # 有人操作時：玻璃光束收起來（從後面順著看會整片擋住畫面），改成從燈頭射出的光點線＋落點的光圈
+    f"execute if entity @a[tag=c2_op] run tp @e[tag=c2_beam] {LAMP[0]} 40 {LAMP[2]}",
+    *[f"execute as @a[tag=c2_op] at @s anchored eyes positioned ^ ^-1 ^0.8 run particle minecraft:dust 1 0.97 0.8 {1.0 if k < 60 else 3.0} ^ ^ ^{k} 0 0 0 0 1 force @a"
+      for k in [*range(2, 60, 4), *range(60, 200, 8)]],
+    f"execute as @a[tag=c2_op] at @s anchored eyes run tp @e[tag=c2_spot] ^ ^ ^{SPOT_D} ~ ~",
+    f"execute unless entity @a[tag=c2_op] run tp @e[tag=c2_spot] {LAMP[0]} 40 {LAMP[2]}",
     f"execute as @a[tag=c2_op,scores={{ln_snk=1..}}] run function {NS}/seat_off",
-    f"execute as @a[tag=c2_op] run title @s actionbar {jtext({'text': '探照燈：光束跟著視線　對準巨砲的瞄準器（發藍光）　可以用望遠鏡放大　蹲下離開', 'color': '#F0E0A0'})}",
+    f"execute if score #ph ln matches 1 as @a[tag=c2_op] run title @s actionbar {jtext({'text': '先找到巨砲：導航點那裡、砲管上方發藍光的鏡頭。充能開始後照住它 3 秒（蹲下離開）', 'color': '#F0E0A0'})}",
+    f"execute if score #ph ln matches 2 if score #blinded ln matches 1 as @a[tag=c2_op] run title @s actionbar {jtext({'text': '瞄準鏡頭照瞎了！這一發會打偏', 'color': '#A0FFA0'})}",
+    f"execute if score #ph ln matches 3 as @a[tag=c2_op] run title @s actionbar {jtext({'text': '巨砲冷卻中：可以先下去清敵人、打狙擊手，上方進度條滿了會再充能', 'color': '#F0E0A0'})}",
     "scoreboard players set @a ln_snk 0",
     "scoreboard players set @a ln_dmg 0",
     f"execute unless entity @a[tag=c2_op] as @e[tag=c2_beam] run tp @s {xyz(LAMP)} 200 -25",

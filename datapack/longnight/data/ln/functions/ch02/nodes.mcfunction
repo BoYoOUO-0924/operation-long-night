@@ -1,6 +1,6 @@
 # 由 tools/build_ch02.py 自動產生，請勿手動修改
 kill @e[tag=c2_node]
-summon marker 21.5 115.2 1267.5 {Tags:["ln","c2_node","c2_n0"]}
+summon marker 21.5 116.2 1267.5 {Tags:["ln","c2_node","c2_n0"]}
 summon marker 26.5 111.2 1266.5 {Tags:["ln","c2_node","c2_n1"]}
 summon marker 33.5 111.2 1270.5 {Tags:["ln","c2_node","c2_n2"]}
 summon marker 40.5 111.2 1274.5 {Tags:["ln","c2_node","c2_n3"]}

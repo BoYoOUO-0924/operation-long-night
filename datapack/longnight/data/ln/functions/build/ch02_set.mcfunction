@@ -501,6 +501,7 @@ setblock ~19 ~115 ~1266 smooth_stone_slab
 setblock ~25 ~115 ~1266 smooth_stone_slab
 fill ~26 ~115 ~1266 ~40 ~115 ~1266 air
 setblock ~19 ~115 ~1267 smooth_stone_slab
+setblock ~21 ~115 ~1267 polished_deepslate
 setblock ~25 ~115 ~1267 smooth_stone_slab
 fill ~26 ~115 ~1267 ~40 ~115 ~1267 air
 setblock ~19 ~115 ~1268 smooth_stone_slab

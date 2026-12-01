@@ -74,9 +74,10 @@ for z in range(OZ - 3, OZ + 4):
     s.blocks[(OX + 3, ROOF + 1, z)] = "smooth_stone_slab"
 # 探照燈座
 SEAT = [OX - 1, ROOF + 1, OZ + 1]                  # 站在燈後面、面向南邊的雪山
+s.blocks[(SEAT[0], ROOF + 1, SEAT[2])] = "polished_deepslate"   # 踏台：站高一格，眼睛在燈頭後上方（不然整個畫面被燈頭擋住）
 s.blocks[(SEAT[0], ROOF + 1, SEAT[2] + 1)] = "iron_block"
 s.blocks[(SEAT[0], ROOF + 2, SEAT[2] + 1)] = "redstone_lamp[lit=true]"
-A["seat"] = [SEAT[0] + 0.5, SEAT[1], SEAT[2] + 0.5]
+A["seat"] = [SEAT[0] + 0.5, SEAT[1] + 1, SEAT[2] + 0.5]
 A["lamp"] = [SEAT[0] + 0.5, ROOF + 2.5, SEAT[2] + 1.5]
 A["roof"] = [OX, ROOF + 1, OZ]
 
@@ -172,7 +173,7 @@ A["path_mat"] = PATH_MAT
 A["checkpoints"] = [[OX + 4.5, FLOOR, OZ + 0.5], [43.5, H1, 1255.5], [44.5, H2, 1292.5]]
 
 # ================================================================ 3. 巨砲位置與三個能量源線索（西側雪山）
-EYE = (A["seat"][0], A["seat"][1] + 1.6, A["seat"][2])
+EYE = (A["seat"][0], SEAT[1] + 1.6, A["seat"][2])          # 巨砲和線索的位置用原本的眼睛高度算，不跟著踏台變
 
 
 def los(b, skip=6):

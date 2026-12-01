@@ -9,7 +9,7 @@ execute if score #seg ln matches 2 run tp @e[tag=ln_ally] 44.5 79 1292.5
 execute if score #seg ln matches 0 run scoreboard players set #ai ln 0
 execute if score #seg ln matches 1 run scoreboard players set #ai ln 17
 execute if score #seg ln matches 2 run scoreboard players set #ai ln 51
-execute if score #seg ln matches 0 run tp @e[tag=c2_aim] 21.5 115 1267.5
+execute if score #seg ln matches 0 run tp @e[tag=c2_aim] 21.5 116 1267.5
 execute if score #seg ln matches 1 run tp @e[tag=c2_aim] 42.5 98 1261.5
 execute if score #seg ln matches 2 run tp @e[tag=c2_aim] 42.5 80.5 1287.5
 scoreboard players operation @a ln_cp = #seg ln

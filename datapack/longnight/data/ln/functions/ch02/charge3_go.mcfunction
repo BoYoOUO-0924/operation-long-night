@@ -10,6 +10,7 @@ bossbar set ln:obj name {"text": "", "font": "lnai:ui", "extra": [{"text": "х╖ич
 bossbar set ln:obj color blue
 execute as @a at @s run playsound minecraft:entity.warden.sonic_charge master @s ~ ~ ~ 1.5 0.5
 lnhud tint @a 5060A0FF 30 flash
+lnhud waypoint @a -11.5 167 1432.5
 function ln:ch02/sniper
 scoreboard players set #sn ln -20
 execute unless entity @a[tag=c2_op] run function ln:ch02/evdlg/evt_nolight

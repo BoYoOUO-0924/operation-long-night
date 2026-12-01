@@ -14,7 +14,7 @@ tp @a[gamemode=adventure] 23.5 111 1266.5 -90 0
 tp @e[tag=ln_baiya] 23.5 111 1265.3 -90 0
 tp @e[tag=ln_tank] 22.5 111 1267.5 -90 0
 tp @e[tag=ln_fox] 22.5 111 1265.5 -90 0
-summon marker 21.5 115 1267.5 {Tags:["ln","c2_aim"]}
+summon marker 21.5 116 1267.5 {Tags:["ln","c2_aim"]}
 bossbar set ln:obj visible false
 lnhud waypoint @a 42 64 1263
 lnhud music @a ch01_chase 30
