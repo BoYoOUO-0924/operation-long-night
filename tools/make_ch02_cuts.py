@@ -57,11 +57,13 @@ class Cut:
 # ====================================================================== 開場
 c = Cut()
 FLEET = [172, 66, 1380]
-c.key(0, [OX + 4.5, OY + 2.2, OZ + 0.5], FLEET, fov=58, handheld=0.4)
-c.key(8, [OX + 12, OY + 5, OZ + 2], FLEET, fov=50)
+# 鏡頭放在觀測站東邊的崖邊往外推：南邊那座岩丘（z 1277～1295，最高 y 133）和平台會擋住往艦隊的視線
+c.key(0, [OX + 18, OY + 3, OZ - 4], FLEET, fov=58, handheld=0.4)
+c.key(8, [OX + 27, OY + 6, OZ - 2], FLEET, fov=50)
 BATT = [20, 124, 1320]
-c.key(8, [OX + 9, OY + 9, OZ + 5], BATT, cut=True, fov=60, handheld=0.5)
-c.key(15, [OX + 7, OY + 7, OZ + 8], BATT, fov=56)
+# 從岩丘上方越過去看南邊冒煙的砲台（岩丘頂 y 133）
+c.key(8, [OX + 12, OY + 29, OZ + 4], BATT, cut=True, fov=60, handheld=0.5)
+c.key(15, [OX + 8, OY + 27, OZ + 9], BATT, fov=56)
 FOX = [OX - 0.8, OY + 0.9, OZ - 1.2]
 c.key(15, [OX + 1.5, OY + 1.7, OZ + 1.8], FOX, cut=True, fov=62, handheld=0.6)
 c.key(21, [OX + 1.0, OY + 1.6, OZ + 1.2], FOX, fov=56)
@@ -96,7 +98,7 @@ f.key(0, [BOXP[0] - 2.5, BOXP[1] + 1.6, BOXP[2] + 2.5], [BOXP[0] + 0.5, BOXP[1] 
 f.key(4, [BOXP[0] - 3.5, BOXP[1] + 2.2, BOXP[2] + 3.5], [BOXP[0] + 0.5, BOXP[1] + 0.8, BOXP[2] + 0.5], fov=56)
 ROOFV = [OX + 0.5, OY + 5.6, OZ + 3]
 f.key(4, [OX + 6, OY + 7, OZ + 6], ROOFV, cut=True, fov=58, handheld=0.4)
-f.key(12, [OX + 3, OY + 6.5, OZ + 6], [GX + 0.5, GY + 4, GZ + 0.5], fov=52)
+f.key(12, [OX + 1, OY + 9, OZ + 3], [GX + 0.5, GY + 4, GZ + 0.5], fov=52)
 f.key(14, "player", fov="player")
 f.at(0, f"particle minecraft:electric_spark {BOXP[0] + 0.5} {BOXP[1] + 1} {BOXP[2] + 0.5} 0.5 1 0.5 0.4 60 force @a")
 f.say(0.3, "狐狸", "通了！海神，這裡是獵犬，聽得到嗎？", 3.5)
@@ -116,8 +118,8 @@ r.key(12, [EYE[0] + 0.3, EYE[1] + 0.2, EYE[2]], [GUN[0], GUN[1] + 6, GUN[2]], fo
 r.key(16, [EYE[0] + 0.3, EYE[1] + 0.2, EYE[2]], [GUN[0], GUN[1] + 6, GUN[2]], fov=24)
 # 反擊：從屋頂側邊拉遠，巨砲和前方的護盾都在畫面裡，飛彈從海上飛來
 SHLD = [46, GY + 14, 1415]
-r.key(16, [OX + 6, OY + 9, OZ + 3], [(GX + SHLD[0]) / 2, GY + 10, (GZ + SHLD[2]) / 2], cut=True, fov=46, handheld=0.3)
-r.key(25, [OX + 8, OY + 10, OZ + 4], [(GX + SHLD[0]) / 2, GY + 10, (GZ + SHLD[2]) / 2], fov=40)
+r.key(16, [OX + 6, OY + 25, OZ + 2], [(GX + SHLD[0]) / 2, GY + 10, (GZ + SHLD[2]) / 2], cut=True, fov=46, handheld=0.3)
+r.key(25, [OX + 8, OY + 27, OZ + 4], [(GX + SHLD[0]) / 2, GY + 10, (GZ + SHLD[2]) / 2], fov=40)
 r.key(25, EYE, [GUN[0], GUN[1] + 8, GUN[2]], cut=True, fov=20, handheld=0.4)
 r.key(33, EYE, [GUN[0], GUN[1] + 8, GUN[2]], fov=26)
 r.key(34.5, "player", fov="player")
@@ -140,8 +142,8 @@ b = Cut()
 SEA = [175, 66, 1390]
 b.key(0, EYE, [GX + 0.5, GY + 16, GZ + 0.5], fov=30, handheld=0.3)
 b.key(2.5, EYE, [GX + 0.5, GY + 16, GZ + 0.5], fov=24)
-b.key(2.5, [OX + 5, OY + 6, OZ], SEA, cut=True, fov=48, handheld=0.4)
-b.key(17, [OX + 8, OY + 7, OZ + 2], [178, 64, 1450], fov=40)
+b.key(2.5, [OX + 24, OY + 6, OZ - 4], SEA, cut=True, fov=48, handheld=0.4)
+b.key(17, [OX + 28, OY + 7, OZ - 2], [178, 64, 1450], fov=40)
 # 最後一鏡：海平線上，逃走的護衛艇燈光還在（逃了幾艘就有幾盞）
 b.key(17, [OX + 9, OY + 8, OZ + 1], [222, 63, 1380], cut=True, fov=34, handheld=0.2)
 b.key(21, [OX + 9, OY + 8, OZ + 1], [222, 63, 1380], fov=30)

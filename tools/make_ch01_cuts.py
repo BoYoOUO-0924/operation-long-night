@@ -173,7 +173,8 @@ o.key(0, [OX - 1.3, OY + 1.9, OZ + 1.6], [OX + 2, OY + 1.0, OZ - 1.6], fov=62, h
 o.key(7, [OX - 0.9, OY + 1.8, OZ + 1.1], [OX + 2, OY + 1.0, OZ - 1.6], fov=58)
 # Shot 2 穿出東側窗戶、越過崖邊（7～14 秒）
 LOOK2 = [115, 80, 1400]
-o.key(7, [OX + 2.2, OY + 1.6, OZ], LOOK2, cut=True, fov=66, handheld=0.4)
+# 從觀測站東牆外開始往外拉（從屋內開始會先拍到東牆）
+o.key(7, [OX + 8, OY + 2, OZ - 2], LOOK2, cut=True, fov=66, handheld=0.4)
 o.key(10.5, [44, 121, 1261], LOOK2, fov=66)
 o.key(14, [54, 124, 1256], LOOK2, fov=62)
 # Shot 3 從艦隊旁邊回望海岸（14～24 秒）

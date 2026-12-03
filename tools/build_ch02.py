@@ -345,7 +345,7 @@ fn("cleanup", [
     f"schedule clear {NS}/to_lobby",
     f"schedule clear {NS}/outro",
 ])
-REFILL = [f"clear {P}", "function ln:ch01/loadout", f"execute if score #scope ln matches 1 run give {P} minecraft:spyglass",
+REFILL = [f"clear {P}", "function ln:ch01/loadout", f"execute if score #scope ln matches 1 run item replace entity {P} hotbar.5 with minecraft:spyglass",
           f"effect give {P} instant_health 1 9 true", f"tellraw @a {jtext({'text': '[長夜] 補給已重新發放。', 'color': 'gray'})}"]
 RADAR_BOXES = [BC["radar_a_box"], BC["radar_b_box"], BC["radar_c_box"], BC["radome_box"]]
 BOX_W = BC["box"]
@@ -512,7 +512,8 @@ fn("to_s2", [
     *goto(2),
     f"function {NS}/to_roof",
     "scoreboard players set #scope ln 1",
-    f"give {P} minecraft:spyglass",
+    # 快捷欄 1～5 是固定的（槍、手槍、刀、投擲、醫療），望遠鏡直接放第 6 格，不會掉進背包
+    f"item replace entity {P} hotbar.5 with minecraft:spyglass",
     event("evt_scope"),
     *bossbar("目標：用望遠鏡標記三個能量源（西南邊雪山的北坡）"),
     "lnhud waypoint @a clear",

@@ -2,7 +2,7 @@
 kill @e[tag=ln_enemy]
 clear @a[gamemode=adventure]
 function ln:ch01/loadout
-execute if score #scope ln matches 1 run give @a[gamemode=adventure] minecraft:spyglass
+execute if score #scope ln matches 1 run item replace entity @a[gamemode=adventure] hotbar.5 with minecraft:spyglass
 effect give @a[gamemode=adventure] instant_health 1 9 true
 tellraw @a {"text": "[長夜] 補給已重新發放。", "color": "gray", "font": "lnai:ui"}
 execute if score #stage ln matches 1 run tp @a[gamemode=adventure] 22.5 111 1266.5

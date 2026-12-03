@@ -2,4 +2,4 @@
 function ln:ch02/evdlg/evt_scope_0
 schedule function ln:ch02/evdlg/evt_scope_1 20t append
 schedule function ln:ch02/evdlg/evt_scope_2 160t append
-schedule function ln:ch02/evdlg/evt_scope_3 260t append
+schedule function ln:ch02/evdlg/evt_scope_3 40t append

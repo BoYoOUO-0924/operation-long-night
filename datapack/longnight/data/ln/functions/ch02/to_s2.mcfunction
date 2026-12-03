@@ -3,7 +3,7 @@ scoreboard players set #stage ln 2
 scoreboard players set #t ln 0
 function ln:ch02/to_roof
 scoreboard players set #scope ln 1
-give @a[gamemode=adventure] minecraft:spyglass
+item replace entity @a[gamemode=adventure] hotbar.5 with minecraft:spyglass
 function ln:ch02/evdlg/evt_scope
 bossbar set ln:obj name {"text": "目標：用望遠鏡標記三個能量源（西南邊雪山的北坡）", "font": "lnai:ui"}
 bossbar set ln:obj color yellow
