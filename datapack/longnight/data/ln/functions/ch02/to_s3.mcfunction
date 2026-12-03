@@ -6,4 +6,4 @@ kill @e[tag=c2_zone]
 kill @e[tag=c2_hintglow]
 tag @a remove ln_scope
 lnhud cutscene @a ln:ch02_reveal
-lnhud music @a ch05_suspense 40
+lnhud music @a ch02_reveal 40

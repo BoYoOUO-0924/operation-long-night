@@ -29,6 +29,12 @@ def main():
         if not src.exists():
             dl = Path.home() / "Downloads" / m["file"]
             if not dl.exists():
+                # Pixabay 的檔名不一定跟登記的一樣，用網址最後的曲目編號找
+                num = m["page"].rstrip("/").rsplit("-", 1)[-1]
+                hits = sorted((Path.home() / "Downloads").glob(f"*-{num}.mp3"))
+                if hits:
+                    dl = hits[0]
+            if not dl.exists():
                 print(f"找不到 {m['file']}，請從 {m['page']} 下載")
                 continue
             shutil.copy2(dl, src)

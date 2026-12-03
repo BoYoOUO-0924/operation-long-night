@@ -17,4 +17,4 @@ tp @e[tag=ln_fox] 22.5 111 1265.5 -90 0
 summon marker 21.5 116 1267.5 {Tags:["ln","c2_aim"]}
 bossbar set ln:obj visible false
 lnhud waypoint @a 42 64 1263
-lnhud music @a ch01_chase 30
+lnhud music @a ch02_escape 30

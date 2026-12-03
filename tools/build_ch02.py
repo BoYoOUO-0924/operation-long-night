@@ -568,7 +568,7 @@ fn("to_s3", [
     "kill @e[tag=ln_enemy]", "kill @e[tag=c2_zone]", "kill @e[tag=c2_hintglow]",
     "tag @a remove ln_scope",
     "lnhud cutscene @a ln:ch02_reveal",
-    "lnhud music @a ch05_suspense 40",
+    "lnhud music @a ch02_reveal 40",
 ])
 fn("s3", [
     f"function {NS}/embers",
@@ -607,7 +607,7 @@ fn("to_s4", [
     f"lnhud waypoint @a {xyz(SEAT)}",
     button("c2_seatbtn", SEAT, 1.2, 2.0),
     label("c2_seatlbl", (SEAT[0] - 0.5, SEAT[1], SEAT[2] - 0.5), "探照燈（右鍵操作）", "#F0E0A0", dy=2.4),
-    "lnhud music @a ch05_battle 40",
+    "lnhud music @a ch02_funeral 40",
     f"function {NS}/to_roof",
 ])
 end_f = dialogue("funeral")
@@ -874,7 +874,7 @@ fn("to_s6", [
     f'summon marker {ROUTE[0][0]} {ROUTE[0][1]} {ROUTE[0][2]} {{Tags:["ln","c2_aim"]}}',
     "bossbar set ln:obj visible false",
     f"lnhud waypoint @a {xyz(A['cave_mouth'])}",
-    "lnhud music @a ch01_chase 30",
+    "lnhud music @a ch02_escape 30",
 ])
 dialogue("s6")
 MUZ_OP = muzzle(YAW_OP)

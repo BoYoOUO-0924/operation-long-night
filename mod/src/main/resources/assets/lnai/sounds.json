@@ -143,78 +143,6 @@
    }
   ]
  },
- "music.ch05_ice": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "lnai:music/ch05_ice",
-    "stream": true
-   }
-  ]
- },
- "music.ch05_suspense": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "lnai:music/ch05_suspense",
-    "stream": true
-   }
-  ]
- },
- "music.ch05_battle": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "lnai:music/ch05_battle",
-    "stream": true
-   }
-  ]
- },
- "music.ch05_after": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "lnai:music/ch05_after",
-    "stream": true
-   }
-  ]
- },
- "music.ch01_drop": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "lnai:music/ch01_drop",
-    "stream": true
-   }
-  ]
- },
- "music.ch01_infil": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "lnai:music/ch01_infil",
-    "stream": true
-   }
-  ]
- },
- "music.ch01_battle": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "lnai:music/ch01_battle",
-    "stream": true
-   }
-  ]
- },
- "music.ch01_chase": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "lnai:music/ch01_chase",
-    "stream": true
-   }
-  ]
- },
  "voice.005c9c03991b": {
   "category": "voice",
   "sounds": [
@@ -4316,6 +4244,105 @@
    {
     "name": "lnai:voice/fc49e1c6fee4.radio",
     "stream": false
+   }
+  ]
+ },
+ "music.ch05_ice": {
+  "category": "music",
+  "sounds": [
+   {
+    "name": "lnai:music/ch05_ice",
+    "stream": true
+   }
+  ]
+ },
+ "music.ch05_suspense": {
+  "category": "music",
+  "sounds": [
+   {
+    "name": "lnai:music/ch05_suspense",
+    "stream": true
+   }
+  ]
+ },
+ "music.ch05_battle": {
+  "category": "music",
+  "sounds": [
+   {
+    "name": "lnai:music/ch05_battle",
+    "stream": true
+   }
+  ]
+ },
+ "music.ch05_after": {
+  "category": "music",
+  "sounds": [
+   {
+    "name": "lnai:music/ch05_after",
+    "stream": true
+   }
+  ]
+ },
+ "music.ch01_drop": {
+  "category": "music",
+  "sounds": [
+   {
+    "name": "lnai:music/ch01_drop",
+    "stream": true
+   }
+  ]
+ },
+ "music.ch01_infil": {
+  "category": "music",
+  "sounds": [
+   {
+    "name": "lnai:music/ch01_infil",
+    "stream": true
+   }
+  ]
+ },
+ "music.ch01_battle": {
+  "category": "music",
+  "sounds": [
+   {
+    "name": "lnai:music/ch01_battle",
+    "stream": true
+   }
+  ]
+ },
+ "music.ch01_chase": {
+  "category": "music",
+  "sounds": [
+   {
+    "name": "lnai:music/ch01_chase",
+    "stream": true
+   }
+  ]
+ },
+ "music.ch02_reveal": {
+  "category": "music",
+  "sounds": [
+   {
+    "name": "lnai:music/ch02_reveal",
+    "stream": true
+   }
+  ]
+ },
+ "music.ch02_funeral": {
+  "category": "music",
+  "sounds": [
+   {
+    "name": "lnai:music/ch02_funeral",
+    "stream": true
+   }
+  ]
+ },
+ "music.ch02_escape": {
+  "category": "music",
+  "sounds": [
+   {
+    "name": "lnai:music/ch02_escape",
+    "stream": true
    }
   ]
  }
