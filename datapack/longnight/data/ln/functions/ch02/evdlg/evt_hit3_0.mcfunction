@@ -1,2 +1,2 @@
 # 由 tools/build_ch02.py 自動產生，請勿手動修改
-lnhud say @a 5BA8B0 95 "海神" （有線）鐵錨號被擊中!
+lnhud say @a 5BA8B0 100 "海神" (有線) 鐵錨號被擊中!

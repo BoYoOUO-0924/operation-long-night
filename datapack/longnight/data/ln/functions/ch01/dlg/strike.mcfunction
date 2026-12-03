@@ -10,7 +10,7 @@ execute if score #t ln matches 400 run lnhud say @a 8CC08C 180 "狐狸" 等等�
 execute if score #t ln matches 400 run execute unless score #talk ln matches 98.. run scoreboard players set #talk ln 98
 execute if score #t ln matches 540 run lnhud say @a 7FC8D8 130 "白鴉" 海神, 聽得到嗎? 山裡面有東西——
 execute if score #t ln matches 540 run execute unless score #talk ln matches 58.. run scoreboard players set #talk ln 58
-execute if score #t ln matches 620 run lnhud say @a 5BA8B0 150 "海神" （劇烈雜訊）……訊號遭強電磁干擾……獵犬……
+execute if score #t ln matches 620 run lnhud say @a 5BA8B0 155 "海神" (劇烈雜訊) ……訊號遭強電磁干擾……獵犬……
 execute if score #t ln matches 620 run execute unless score #talk ln matches 66.. run scoreboard players set #talk ln 66
 execute if score #t ln matches 740 run lnhud say @a D05050 135 "守夜人" 雷達? 你們以為我需要那種過時的玩具?
 execute if score #t ln matches 740 run execute unless score #talk ln matches 74.. run scoreboard players set #talk ln 74

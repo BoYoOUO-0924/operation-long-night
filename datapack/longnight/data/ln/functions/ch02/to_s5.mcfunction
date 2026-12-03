@@ -9,4 +9,4 @@ bossbar set ln:obj visible false
 lnhud waypoint @a clear
 lnhud cutscene @a ln:ch02_barrage
 lnhud music @a ch05_after 40
-execute as @e[tag=c2_pivot] at @s run summon block_display ~ ~ ~ {Tags:["ln","c2_gun","c2_shutter"],Rotation:[-98.7f,0.0f],view_range:12f,brightness:{sky:6,block:6},block_state:{Name:"minecraft:iron_block"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[-2.0f,14.2f,0.9f],scale:[4.0f,3.6f,0.6f]}}
+execute as @e[tag=c2_pivot] at @s run summon block_display ~ ~ ~ {Tags:["ln","c2_gun","c2_shutter"],Rotation:[-98.7f,0.0f],view_range:12f,brightness:{sky:6,block:6},block_state:{Name:"minecraft:iron_block"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[-3.3f,12.9f,1.3f],scale:[6.6f,6.2f,0.6f]}}

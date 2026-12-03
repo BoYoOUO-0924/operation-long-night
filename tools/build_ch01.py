@@ -50,7 +50,8 @@ def surf(x, z):
 
 
 def norm(text):
-    return text.replace("：", ": ").replace("！", "! ").replace("，", ", ").replace("？", "? ")
+    return text.replace("：", ": ").replace("！", "! ").replace("，", ", ").replace("？", "? ")\
+        .replace("（", " (").replace("）", ") ").strip()   # 全形「（」在字型裡畫不出來
 
 
 SUB_COLOR = {"aqua": "#7FC8D8", "gold": "#E0B050", "green": "#8CC08C", "gray": "#B4B4B4",

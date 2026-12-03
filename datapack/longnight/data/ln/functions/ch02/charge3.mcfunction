@@ -3,7 +3,7 @@ scoreboard players add #pt ln 1
 execute store result bossbar ln:obj value run scoreboard players get #pt ln
 execute as @e[tag=c2_gun] at @s run tp @s ~ ~ ~ ~0.108 ~
 function ln:ch02/lens_follow
-particle minecraft:electric_spark 32.0 162.0 1425.8 1.5 1.5 1.5 0.3 6 force @a
+particle minecraft:electric_spark 43.9 162.0 1424.0 1.5 1.5 1.5 0.3 6 force @a
 scoreboard players operation #tm ln = #pt ln
 scoreboard players set #k ln 20
 scoreboard players operation #tm ln %= #k ln

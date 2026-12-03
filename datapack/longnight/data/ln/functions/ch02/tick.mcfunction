@@ -13,6 +13,7 @@ execute if score #sk1 ln matches 1.. run function ln:ch02/sink1
 execute if score #sk2 ln matches 1.. run function ln:ch02/sink2
 execute if score #sk3 ln matches 1.. run function ln:ch02/sink3
 execute if score #sk4 ln matches 1.. run function ln:ch02/sink4
+execute if score #sk5 ln matches 1.. run function ln:ch02/sink5
 execute if score #ek1 ln matches 1.. run function ln:ch02/flee1
 execute if score #ek2 ln matches 1.. run function ln:ch02/flee2
 execute if score #ek3 ln matches 1.. run function ln:ch02/flee3

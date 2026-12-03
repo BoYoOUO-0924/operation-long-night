@@ -51,7 +51,8 @@ def surf(x, z):
 
 
 def norm(text):
-    return text.replace("：", ": ").replace("！", "! ").replace("，", ", ").replace("？", "? ")
+    return text.replace("：", ": ").replace("！", "! ").replace("，", ", ").replace("？", "? ")\
+        .replace("（", " (").replace("）", ") ").strip()   # 全形「（」在字型裡畫不出來
 
 
 SUB_COLOR = {"aqua": "#7FC8D8", "gold": "#E0B050", "green": "#8CC08C", "gray": "#B4B4B4",
@@ -138,6 +139,16 @@ def line(a, b, step, particle, extra="0 0 0 0 1"):
             for i in range(n + 1)]
 
 
+def shot_beam(a, b, tag="c2_shot"):
+    """巨砲的射擊光束：從 a 到 b 的發光長條（幾 tick 後用 beam_off 收掉）"""
+    yaw = yaw_to(a, b)
+    pitch = -math.degrees(math.atan2(b[1] - a[1], math.hypot(b[0] - a[0], b[2] - a[2])))
+    d = math.dist(a, b)
+    return [disp(a, "light_blue_stained_glass", [tag], (-0.9, -0.9, 0), (1.8, 1.8, round(d, 1)), rot=(yaw, pitch),
+                 extra="Glowing:1b,glow_color_override:6737151,", vr=16),
+            disp(a, "sea_lantern", [tag], (-0.35, -0.35, 0), (0.7, 0.7, round(d, 1)), rot=(yaw, pitch), vr=16)]
+
+
 # ================================================================== 地點
 OBS = A["checkpoints"][0]
 OP_IN = (BC["observation_post"][0] + 0.5, BC["observation_post"][1], BC["observation_post"][2] + 0.5)
@@ -150,13 +161,14 @@ PIV = (GX + 0.5, GY, GZ + 0.5)
 LENS_H = A["lens_h"]
 SHIPS = A["ships"]
 ESC = A["escorts"]
+VAN = (141, 1386, "雷霆號")                     # 先鋒艦：巨砲現身後第一發就打沉它（在砲口正前方，巨砲不用轉）
 CAVE = A["cave"]
 HIDE_DY = 28                                   # 巨砲現身前埋在地下幾格
 FLEET_C = (172, 1377)
 YAW0 = yaw_to(PIV, (FLEET_C[0], 0, FLEET_C[1]))
 SHIP_YAW = [yaw_to(PIV, (x, 0, z)) for x, z, _ in SHIPS]
 YAW_OP = yaw_to(PIV, OBS)
-MUZ = 44                                       # 砲口在砲座前方幾格
+MUZ = 56                                       # 砲口在砲座前方幾格
 LENS_LOCAL = (0, LENS_H, -1)
 
 
@@ -246,7 +258,7 @@ def ship_disp(pos, block, tags, tr, sc, lit):
 
 
 fleet = []
-for k, (x, z, _) in enumerate(SHIPS, start=1):
+for k, (x, z, _) in enumerate(SHIPS + [VAN], start=1):
     for blk, tr, sc, half, lit in BIG:
         tags = [f"c2_ship{k}", f"c2_{half}{k}"] + ([f"c2_lamp{k}"] if lit else [])
         fleet.append(ship_disp((x + 0.5, 62, z + 0.5), blk, tags, tr, sc, lit))
@@ -259,8 +271,8 @@ for x, z in [(165, 1300), (175, 1350), (168, 1405), (178, 1455)]:
     clear_old += [f"fill {x - 3} 63 {z - 16} {x + 3} 76 {z + 16} air", f"fill {x - 3} 56 {z - 16} {x + 3} 62 {z + 16} water"]
 fn("fleet", clear_old + fleet)
 
-# 沉船：bow／stern 各自往上翹、慢慢沉，燈一盞一盞熄滅（#sk1～#sk4 計時）
-for k, (x, z, _) in enumerate(SHIPS, start=1):
+# 沉船：bow／stern 各自往上翹、慢慢沉，燈一盞一盞熄滅（#sk1～#sk4 計時；#sk5 是過場裡被打沉的先鋒艦）
+for k, (x, z, _) in enumerate(SHIPS + [VAN], start=1):
     c = (x + 0.5, 63, z + 0.5)
     fn(f"sink{k}", [
         "scoreboard players add #sk%d ln 1" % k,
@@ -287,33 +299,96 @@ for k in range(1, 4):
     ])
 
 # ================================================================== 巨砲（block_display，全部疊在同一個樞紐上一起轉）
-GUN = [  # (方塊, 平移, 大小, 額外 tag)
-    ("polished_blackstone_bricks", (-6, 0, -8), (12, 8, 14), ""),
-    ("deepslate_tiles", (-5, 8, -7), (10, 5, 11), ""),
-    ("netherite_block", (-3.5, 9.5, 2), (2, 2.5, 42), ""),
-    ("netherite_block", (1.5, 9.5, 2), (2, 2.5, 42), ""),
-    ("light_blue_stained_glass", (-1.5, 10, 4), (3, 1.4, 40), "c2_glow"),
-    *[("iron_block", (-4.5, 8.8, zz), (9, 4.2, 1), "") for zz in (10, 18, 26, 34)],
-    ("polished_deepslate", (-4, 8.5, 41), (8, 4, 4), ""),
-    ("iron_block", (-3.5, LENS_H - 3.2, -3.5), (7, 6.4, 4), ""),
-    ("light_blue_stained_glass", (-2.8, LENS_H - 2.6, 0.5), (5.6, 5.2, 0.4), "c2_lensface"),
-    ("sea_lantern", (-1.8, LENS_H - 1.8, 0.2), (3.6, 3.6, 0.3), "c2_lensface"),
+# 模型座標：+z 朝砲口、y 從地面算起。實體一開始就放在最終高度，用 transformation 往下藏 HIDE_DY 格，
+# 升起用 transformation 補間（1.20.1 的 tp 沒有補間，會一格一格跳）。
+# 角色：body 機身（月光冷色）、lit 常亮、strip1～7 能量燈條（升起後由後往前依序亮）、red 警示燈、
+#       glow 砲管能量芯（充能時變亮）、lensglass／lenscore 瞄準鏡頭（上鎖後才亮，照瞎時變白）
+BAR_Z0, BAR_L = 2, 52                          # 砲管從 z=2 到 z=54
+STRIP_Z = [2, 9.5, 17, 24.5, 32, 39.5, 47]     # 七段燈條（每段 7 格）
+TURRET = [
+    # 砲座：兩層鼓狀底座＋側邊電容鰭片
+    ("polished_deepslate", (-8, 0, -10), (16, 7, 18), "body"),
+    ("light_gray_concrete", (-8.15, 5.2, -10.15), (16.3, 0.5, 18.3), "body"),
+    ("deepslate_tiles", (-7, 7, -9), (14, 4, 15), "body"),
+    ("gray_concrete", (-9.5, 3, -6), (1.5, 7, 10), "body"),
+    ("gray_concrete", (8, 3, -6), (1.5, 7, 10), "body"),
+    ("cyan_terracotta", (-9.6, 4, -5), (0.2, 5, 8), "strip1"),
+    ("cyan_terracotta", (9.4, 4, -5), (0.2, 5, 8), "strip1"),
+    # 瞄準鏡頭（砲管後段上方）
+    ("deepslate_tiles", (-1.5, 11, -3), (3, 2, 3), "body"),
+    ("polished_deepslate", (-4, LENS_H - 3.5, -4), (8, 7, 5), "body"),
+    ("gray_concrete", (-4.4, LENS_H + 3.5, -4.2), (8.8, 0.6, 6.4), "body"),
+    ("gray_stained_glass", (-3, LENS_H - 2.8, 1), (6, 5.6, 0.4), "lensglass"),
+    ("black_concrete", (-2, LENS_H - 1.8, 0.8), (4, 3.6, 0.3), "lenscore"),
+    # 警示燈：砲座四角
+    *[("redstone_lamp[lit=false]", (x, 6.6, z), (0.9, 0.9, 0.9), "red") for x in (-8.45, 7.55) for z in (-10.45, 7.55)],
 ]
+BARREL = [   # 藏在山裡時砲管整根縮進砲座後方（往後 RETRACT 格），上鎖前才往前伸出來
+    # 砲管：上下兩條導軌夾著能量芯
+    ("polished_blackstone", (-2.5, 7.5, 0), (5, 2, 46), "body"),
+    ("gray_concrete", (-4.5, 9, BAR_Z0), (2.5, 4.5, BAR_L), "body"),
+    ("gray_concrete", (2, 9, BAR_Z0), (2.5, 4.5, BAR_L), "body"),
+    ("light_gray_concrete", (-4.5, 13.5, BAR_Z0), (2.5, 0.4, BAR_L), "body"),
+    ("light_gray_concrete", (2, 13.5, BAR_Z0), (2.5, 0.4, BAR_L), "body"),
+    ("light_blue_stained_glass", (-2, 9.6, BAR_Z0 + 1), (4, 3.3, BAR_L - 1), "glow"),
+    *[("polished_deepslate", (-5.5, 8.2, zz), (11, 6.2, 1.4), "body") for zz in (13, 24, 35, 46)],
+    # 砲口
+    ("polished_deepslate", (-5.5, 8, 54), (11, 7, 3.5), "body"),
+    ("cyan_terracotta", (-2.5, 9.8, 57.45), (5, 3, 0.1), "strip7"),
+    ("redstone_lamp[lit=false]", (-0.5, 15, 55), (1, 1, 1), "red"),
+]
+# 能量燈條：兩條導軌外側各一條，分七段
+for i, z0 in enumerate(STRIP_Z, start=1):
+    for x in (-4.65, 4.45):
+        BARREL.append(("cyan_terracotta", (x, 10.6, z0), (0.2, 1.2, 7), f"strip{i}"))
+GUN = TURRET + BARREL
+N_TURRET = len(TURRET)
+RETRACT = 42
+BODY_BR = (14, 0)                              # 機身亮度（天光, 方塊光）：月光冷色，不要暖黃
+LENS_GLOW = "Glowing:1b,glow_color_override:6737151,"
 
 
-def gun_spawn(y):
-    out = [f'summon marker {PIV[0]} {y} {PIV[2]} {{Tags:["ln","c2_gun","c2_pivot"],Rotation:[{YAW0:.1f}f,0f]}}',
-           f'summon marker {PIV[0]} {y + LENS_H} {PIV[2]} {{Tags:["ln","c2_lens"]}}']
-    for blk, tr, sc, tag in GUN:
-        tags = ["c2_gun"] + ([tag] if tag else [])
-        glow = "Glowing:1b,glow_color_override:6737151," if tag == "c2_lensface" else ""
-        out.append(disp((PIV[0], y, PIV[2]), blk, tags, tr, sc, rot=(YAW0, 0), br=15 if tag else 6, extra=glow, vr=12))
-    return out
+def gun_part(n, y, blk, tr, sc, role):
+    name, props = block_name(blk)
+    tg = ["ln", "c2_gun", f"c2_gp{n}", f"c2_{role}"] + (["c2_strip"] if role.startswith("strip") else []) + (["c2_lensface"] if role.startswith("lens") else [])
+    tags = ",".join(f'"{t}"' for t in tg)
+    sky, bl = BODY_BR if role == "body" else (15, 15)
+    state = f'block_state:{{Name:"minecraft:{name}"' + (f",{props}" if props else "") + "}"
+    return (f"summon block_display {PIV[0]} {y} {PIV[2]} {{Tags:[{tags}],Rotation:[{YAW0:.1f}f,0f],view_range:12f,"
+            f"brightness:{{sky:{sky},block:{bl}}},{state},"
+            f"transformation:{{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],"
+            f"translation:[{tr[0]}f,{tr[1] - HIDE_DY}f,{tr[2] - (RETRACT if n >= N_TURRET else 0)}f],scale:[{sc[0]}f,{sc[1]}f,{sc[2]}f]}}}}")
 
 
-fn("gun_hidden", gun_spawn(GY - HIDE_DY))
+def gun_spawn():
+    out = [f'summon marker {PIV[0]} {GY} {PIV[2]} {{Tags:["ln","c2_gun","c2_pivot"],Rotation:[{YAW0:.1f}f,0f]}}',
+           f'summon marker {PIV[0]} {GY + LENS_H} {PIV[2]} {{Tags:["ln","c2_lens"]}}']
+    return out + [gun_part(n, GY, *p) for n, p in enumerate(GUN)]
+
+
+def gun_pose(dy, dur, back, parts=None):
+    """模型移到 地面 + dy 的高度（砲管再往後縮 back 格），dur tick 補間過去"""
+    return [f"data merge entity @e[tag=c2_gp{n},limit=1] {{start_interpolation:0,interpolation_duration:{dur},"
+            f"transformation:{{translation:[{tr[0]}f,{tr[1] + dy}f,{tr[2] - (back if n >= N_TURRET else 0)}f]}}}}"
+            for n, (_, tr, _, _) in enumerate(GUN) if parts is None or n in parts]
+
+
+fn("gun_hidden", gun_spawn())
+fn("gun_rise_fast", gun_pose(-4, 50, RETRACT))  # 第二段：猛地衝出地面（砲管還縮在後面）
+fn("gun_rise_lock", gun_pose(0, 16, RETRACT))   # 第三段：頂到位
+fn("gun_extend", gun_pose(0, 24, 0, range(N_TURRET, len(GUN))))   # 砲管往前伸出來
+fn("gun_up", gun_pose(0, 0, 0))                 # 直接到位（測試用）
+for i in range(1, 8):
+    fn(f"gun_strip{i}", [f'execute as @e[tag=c2_strip{i}] run data merge entity @s {{block_state:{{Name:"minecraft:sea_lantern"}},brightness:{{sky:15,block:15}}}}'])
+fn("gun_lens_on", [
+    f'execute as @e[tag=c2_lensglass] run data merge entity @s {{block_state:{{Name:"minecraft:light_blue_stained_glass"}},{LENS_GLOW}brightness:{{sky:15,block:15}}}}',
+    'execute as @e[tag=c2_lenscore] run data merge entity @s {block_state:{Name:"minecraft:sea_lantern"}}',
+])
+fn("gun_red", ['execute as @e[tag=c2_red] run data merge entity @s {block_state:{Name:"minecraft:redstone_lamp",Properties:{lit:"true"}}}'])
+fn("gun_red_off", ['execute as @e[tag=c2_red] run data merge entity @s {block_state:{Name:"minecraft:redstone_lamp",Properties:{lit:"false"}}}'])
 fn("lens_follow", [f"execute as @e[tag=c2_pivot] at @s run tp @e[tag=c2_lens] ^{LENS_LOCAL[0]} ^{LENS_LOCAL[1]} ^{LENS_LOCAL[2]}"])
-SHIELD_P = (PIV[0] - math.sin(math.radians(YAW0)) * 60, GY + 14, PIV[2] + math.cos(math.radians(YAW0)) * 60)
+SHIELD_D = MUZ + 16
+SHIELD_P = (PIV[0] - math.sin(math.radians(YAW0)) * SHIELD_D, GY + 14, PIV[2] + math.cos(math.radians(YAW0)) * SHIELD_D)
 
 # ================================================================== 探照燈（屋頂，玩家站上去，光束跟著視線轉）
 BEAM_SEG = [(0, 20, 0.7, 15, "white"), (20, 40, 1.1, 12, "white"), (60, 50, 1.6, 9, "light_gray"),
@@ -324,7 +399,8 @@ SPOT_D = round(math.dist((SEAT[0], SEAT[1] + 1.6, SEAT[2]), (GX + 0.5, GY + LENS
 
 
 def beam_spawn():
-    return [disp((LAMP[0], 40, LAMP[2]), "white_stained_glass", ["c2_spot"], (-2.5, -2.5, 0), (5, 5, 0.15), br=15, vr=16)] + [disp(LAMP, f"{col}_stained_glass", ["c2_beam"], (-w / 2, -w / 2, z0), (w, w, ln), rot=(30, -10), br=br, vr=12)
+    # 光束一開始收在地下（S4 坐上探照燈、或沒人操作時才由 light 擺出來），過場和前兩段才不會被白色光柱擋住
+    return [disp((LAMP[0], 40, LAMP[2]), "white_stained_glass", ["c2_spot"], (-2.5, -2.5, 0), (5, 5, 0.15), br=15, vr=16)] + [disp((LAMP[0], 40, LAMP[2]), f"{col}_stained_glass", ["c2_beam"], (-w / 2, -w / 2, z0), (w, w, ln), rot=(30, -10), br=br, vr=12)
             for z0, ln, w, br, col in BEAM_SEG]
 
 
@@ -381,7 +457,7 @@ fn("start", [
     "bossbar set ln:obj visible false",
     "scoreboard players set #scope ln 0",
     "scoreboard players set #esc ln 0",
-    *[f"scoreboard players set #sk{k} ln 0" for k in range(1, 5)],
+    *[f"scoreboard players set #sk{k} ln 0" for k in range(1, 6)],
     *[f"scoreboard players set #ek{k} ln 0" for k in range(1, 4)],
     "scoreboard players set #run ln 2",
     "scoreboard players set #inch ln 1",
@@ -563,25 +639,113 @@ for ci_, (nm, c) in enumerate(CLUES):
     ])
 fn("s2", s2)
 # ---- 3 巨砲現身＋反擊失敗（過場 ch02_reveal 播鏡頭，這裡跑動畫；護盾那段從 SH0 開始）
-SH0 = 340
+SH0 = 512                                      # 艦隊反擊：SH0+20 發射飛彈、SH0+60～74 打在護盾上
+# 時間表（tick，和過場 ch02_reveal 同步）：
+#   10～100 第一段：山在震、雪崩、裂縫冒藍光     100 第二段：砲猛地衝出地面（50 tick）
+#   150 第三段：頂到位（16 tick）                190 上鎖：重響、蒸汽、警示燈；196～226 燈條由後往前亮
+#   240 瞄準鏡頭亮藍光                           400 充能、444 開火打沉先鋒艦雷霆號
+#   166 砲管往前伸出來（24 tick）
+R3_FAST, R3_LOCK, R3_EXT, R3_DONE, R3_LENS, R3_CHARGE, R3_FIRE = 100, 150, 166, 190, 240, 400, 444
+
+
+def ring(r, ang):
+    a = math.radians(ang)
+    x, z = PIV[0] + r * math.cos(a), PIV[2] + r * math.sin(a)
+    return (round(x, 1), surf(x, z), round(z, 1))
+
+
+# 雪崩：往下坡的北邊、東邊（角度 0 = 東、-90 = 北）
+AVAL = [ring(r, a) for r, a in ((15, -20), (22, -40), (18, -70), (26, -95), (14, 20), (24, 5), (30, -55))]
+CRACKS = [ring(r, a) for r, a in ((11, -150), (13, 40), (10, -60), (12, 120), (9, 170))]
+van_c = (VAN[0] + 0.5, 64, VAN[1] + 0.5)
+MZ0 = muzzle(YAW0)
+base = f"{PIV[0]} {GY + 1} {PIV[2]}"
+
+
+def at(t, *cmds):
+    lo, hi = (t, t) if isinstance(t, int) else t
+    rng = f"{lo}" if lo == hi else f"{lo}..{hi}"
+    return [f"execute if score #t ln matches {rng} run {c}" for c in cmds]
+
+
+def hear(sound, vol, pitch):
+    return f"execute as @a at @s run playsound {sound} master @s ~ ~ ~ {vol} {pitch}"
+
+
 fn("to_s3", [
     *goto(3),
-    "kill @e[tag=ln_enemy]", "kill @e[tag=c2_zone]", "kill @e[tag=c2_hintglow]",
+    "kill @e[tag=ln_enemy]", "kill @e[tag=c2_zone]", "kill @e[tag=c2_hintglow]", "kill @e[tag=c2_pillar]",
     "tag @a remove ln_scope",
+    f"tp @e[tag=c2_beam] {LAMP[0]} 40 {LAMP[2]}", f"tp @e[tag=c2_spot] {LAMP[0]} 40 {LAMP[2]}",   # 探照燈光束先收起來（S4 才開燈）
     "lnhud cutscene @a ln:ch02_reveal",
     "lnhud music @a ch02_reveal 40",
 ])
+crack_fx = []
+for i, c in enumerate(CRACKS):
+    t = 30 + i * 15
+    crack_fx += at(t, disp((c[0], c[1] - 2, c[2]), "light_blue_stained_glass", [f"c2_crk{i}"], (-0.4, 0, -0.4), (0.8, 26, 0.8),
+                           extra=LENS_GLOW, vr=16),
+                   f"particle minecraft:electric_spark {c[0]} {c[1] + 1} {c[2]} 0.6 2 0.6 0.5 60 force @a",
+                   f"particle minecraft:end_rod {c[0]} {c[1] + 2} {c[2]} 0.3 3 0.3 0.08 30 force @a",
+                   f"particle minecraft:cloud {c[0]} {c[1] + 1} {c[2]} 1 0.5 1 0.08 20 force @a",
+                   hear("minecraft:block.respawn_anchor.charge", 1.2, 0.5 + 0.08 * i))
+    crack_fx += at(t + 14, f"kill @e[tag=c2_crk{i}]")
+aval_fx = []
+for p in AVAL:
+    aval_fx += at((15, 110), f"particle minecraft:block snow_block {p[0]} {p[1] + 1.5} {p[2]} 4 1.5 4 0 30 force @a",
+                  f"particle minecraft:cloud {p[0]} {p[1] + 1.5} {p[2]} 4 1.2 4 0.06 8 force @a",
+                  f"particle minecraft:falling_dust snow_block {p[0]} {p[1] + 6} {p[2]} 5 3 5 0 10 force @a")
+red_blink = []
+for k in range(R3_DONE + 2, 960, 20):
+    red_blink += at(k, f"function {NS}/gun_red") + at(k + 10, f"function {NS}/gun_red_off")
 fn("s3", [
-    f"function {NS}/embers",
-    f"execute if score #t ln matches 20..80 run particle minecraft:block deepslate {PIV[0]} {GY + 3} {PIV[2]} 6 3 6 0 60 force @a",
-    f"execute if score #t ln matches 20..80 run particle minecraft:large_smoke {PIV[0]} {GY + 4} {PIV[2]} 6 3 6 0.05 20 force @a",
-    "execute if score #t ln matches 20 as @a at @s run playsound minecraft:entity.warden.emerge master @s ~ ~ ~ 2 0.5",
-    "execute if score #t ln matches 40 run kill @e[tag=c2_pillar]",
-    f"execute if score #t ln matches 60..259 as @e[tag=c2_gun] at @s run tp @s ~ ~{HIDE_DY / 200:.3f} ~",
-    f"execute if score #t ln matches 60..259 run particle minecraft:block deepslate {PIV[0]} {GY + 2} {PIV[2]} 7 1 7 0 25 force @a",
-    f"execute if score #t ln matches 200..320 run particle minecraft:electric_spark {PIV[0]} {GY + 11} {PIV[2]} 4 2 4 0.5 30 force @a",
-    "execute if score #t ln matches 200 as @a at @s run playsound minecraft:block.beacon.activate master @s ~ ~ ~ 2 0.5",
-    "execute if score #t ln matches 230 as @a at @s run playsound minecraft:entity.warden.sonic_charge master @s ~ ~ ~ 2 0.6",
+    # ---- 第一段：山在震、雪崩、裂縫冒藍光
+    *at(10, hear("minecraft:entity.warden.emerge", 2, 0.5), hear("lnai:sfx.boom", 1.2, 0.4)),
+    *at(55, hear("minecraft:entity.warden.emerge", 2, 0.4)),
+    *aval_fx, *crack_fx,
+    *at((15, 100), f"particle minecraft:block deepslate {base} 9 2 9 0 30 force @a"),
+    # ---- 第二段：衝出地面
+    *at(R3_FAST, f"function {NS}/gun_rise_fast", hear("lnai:sfx.boom", 2, 0.5), hear("minecraft:entity.ravager.roar", 2, 0.5),
+        f"particle minecraft:explosion_emitter {base} 4 1 4 0 3 force @a"),
+    *at(R3_FAST + 4, hear("minecraft:block.piston.extend", 2, 0.5)),
+    *at((R3_FAST, R3_LOCK), f"particle minecraft:block deepslate {base} 10 3 10 0 80 force @a",
+        f"particle minecraft:block snow_block {base} 10 4 10 0 60 force @a",
+        f"particle minecraft:large_smoke {base} 9 3 9 0.06 25 force @a",
+        f"particle minecraft:cloud {base} 10 3 10 0.12 12 force @a"),
+    # ---- 第三段：頂到位、上鎖
+    *at(R3_LOCK, f"function {NS}/gun_rise_lock", hear("minecraft:block.piston.extend", 2, 0.35)),
+    *at(R3_EXT, f"function {NS}/gun_extend", hear("minecraft:block.piston.extend", 2, 0.5), hear("minecraft:entity.iron_golem.repair", 2, 0.5)),
+    *at((R3_EXT, R3_DONE), f"particle minecraft:electric_spark {MZ0[0]:.1f} {MZ0[1]:.1f} {MZ0[2]:.1f} 6 2 6 0.3 4 force @a"),
+    *at((R3_LOCK, R3_DONE), f"particle minecraft:block deepslate {base} 9 1 9 0 25 force @a"),
+    *at(R3_DONE, hear("minecraft:block.anvil.land", 2, 0.5), hear("minecraft:block.iron_door.close", 2, 0.5), hear("lnai:sfx.boom", 1.6, 0.6),
+        f"particle minecraft:explosion {base} 8 0.5 8 0 12 force @a"),
+    *at((R3_DONE, R3_DONE + 50), f"particle minecraft:cloud {PIV[0]} {GY + 4} {PIV[2]} 9 1.5 9 0.15 18 force @a",
+        f"particle minecraft:campfire_cosy_smoke {PIV[0]} {GY + 6} {PIV[2]} 8 1 8 0.03 3 force @a"),
+    *at(R3_DONE + 2, hear("minecraft:block.fire.extinguish", 2, 0.5)),
+    *red_blink,
+    *[c for i in range(1, 8) for c in at(R3_DONE + 6 + (i - 1) * 5, f"function {NS}/gun_strip{i}",
+                                         hear("minecraft:block.beacon.power_select", 1.2, 0.5 + 0.12 * i))],
+    # ---- 瞄準鏡頭亮起
+    *at(R3_LENS, f"function {NS}/gun_lens_on", hear("minecraft:block.beacon.activate", 2, 0.5)),
+    *at((R3_LENS, R3_LENS + 30), f"execute as @e[tag=c2_lens] at @s run particle minecraft:electric_spark ~ ~ ~ 3 3 3 0.4 12 force @a"),
+    # ---- 第一發：打沉先鋒艦
+    *at(R3_CHARGE, 'execute as @e[tag=c2_glow] run data merge entity @s {block_state:{Name:"minecraft:sea_lantern"}}',
+        hear("minecraft:entity.warden.sonic_charge", 2, 0.6)),
+    *at((R3_CHARGE, R3_FIRE), f"particle minecraft:electric_spark {MZ0[0]:.1f} {MZ0[1]:.1f} {MZ0[2]:.1f} 2 2 2 0.4 12 force @a"),
+    *at(R3_FIRE, f"particle minecraft:flash {MZ0[0]:.1f} {MZ0[1]:.1f} {MZ0[2]:.1f} 0 0 0 0 1 force @a",
+        f"particle minecraft:explosion {MZ0[0]:.1f} {MZ0[1]:.1f} {MZ0[2]:.1f} 1 1 1 0 4 force @a",
+        hear("minecraft:entity.warden.sonic_boom", 2, 0.6), "lnhud tint @a 60C0E0FF 10 flash",
+        *line(MZ0, van_c, 5, "minecraft:end_rod", "0.1 0.1 0.1 0 2"), *shot_beam(MZ0, van_c),
+        *boom(van_c, vol=14), f"particle minecraft:flash {xyz(van_c)} 0 0 0 0 1 force @a",
+        "scoreboard players set #sk5 ln 1"),
+    *at(R3_FIRE + 12, "kill @e[tag=c2_shot]"),
+    # 雷霆號：連環爆炸、大火、黑煙柱（過場在海面上拍它）
+    *at((R3_FIRE, R3_FIRE + 220), f"particle minecraft:flame {van_c[0]} 66 {van_c[2]} 2 2 7 0.03 25 force @a",
+        f"particle minecraft:lava {van_c[0]} 66 {van_c[2]} 2 1 6 0 2 force @a",
+        f"particle minecraft:campfire_signal_smoke {van_c[0]} 68 {van_c[2]} 1.5 1 5 0.02 3 force @a"),
+    *[c for dt in (26, 52, 75) for c in at(R3_FIRE + dt, *boom((van_c[0], 66, van_c[2] + (dt % 3 - 1) * 6), vol=10))],
+    *at(R3_FIRE + 6, 'execute as @e[tag=c2_glow] run data merge entity @s {block_state:{Name:"minecraft:light_blue_stained_glass"}}'),
+    # ---- 艦隊反擊 → 護盾
     f"execute if score #t ln matches {SH0}..{SH0 + 100} run function {NS}/shield",
     f"execute if score #t ln matches {SH0 + 100} run kill @e[tag=c2_shield]",
     f"function {NS}/lens_follow",
@@ -610,25 +774,37 @@ fn("to_s4", [
     label("c2_seatlbl", (SEAT[0] - 0.5, SEAT[1], SEAT[2] - 0.5), "探照燈（右鍵操作）", "#F0E0A0", dy=2.4),
     "lnhud music @a ch02_funeral 40",
     f"function {NS}/to_roof",
+    f"function {NS}/gun_red",
 ])
 end_f = dialogue("funeral")
 # 反擊失敗：飛彈從各艦飛向巨砲，在護盾上炸開
 shield = []
 for k, (x, z, _) in enumerate(SHIPS):
     src = (x + 0.5, 70, z + 0.5)
+    # 飛彈本體：發光的長條，用 transformation 補間飛到護盾前（直線，和尾焰粒子同一條線）
+    myaw = yaw_to(src, SHIELD_P)
+    mpitch = -math.degrees(math.atan2(SHIELD_P[1] - src[1], math.hypot(SHIELD_P[0] - src[0], SHIELD_P[2] - src[2])))
+    md = math.dist(src, SHIELD_P)
+    shield.append(f"execute if score #t ln matches {SH0 + 20} run " + disp(src, "white_concrete", ["c2_msl", f"c2_msl{k}"], (-0.5, -0.5, 0), (1, 1, 4),
+                  rot=(myaw, mpitch), extra="Glowing:1b,glow_color_override:16744448,", vr=16))
+    shield.append(f"execute if score #t ln matches {SH0 + 21} run data merge entity @e[tag=c2_msl{k},limit=1] {{start_interpolation:0,interpolation_duration:{38 + k * 3},"
+                  f"transformation:{{translation:[-0.5f,-0.5f,{md - 4:.1f}f]}}}}")
     for i in range(20):
         f = i / 20
         p = tuple(src[j] + (SHIELD_P[j] - src[j]) * f for j in range(3))
-        shield.append(f"execute if score #t ln matches {SH0 + 20 + i * 2} run particle minecraft:firework {p[0]:.1f} {p[1] + 8 * math.sin(math.pi * f):.1f} {p[2]:.1f} 0.2 0.2 0.2 0.02 6 force @a")
-        shield.append(f"execute if score #t ln matches {SH0 + 20 + i * 2} run particle minecraft:flame {p[0]:.1f} {p[1] + 8 * math.sin(math.pi * f):.1f} {p[2]:.1f} 0.1 0.1 0.1 0 2 force @a")
+        shield.append(f"execute if score #t ln matches {SH0 + 20 + i * 2} run particle minecraft:firework {p[0]:.1f} {p[1]:.1f} {p[2]:.1f} 0.2 0.2 0.2 0.02 6 force @a")
+        shield.append(f"execute if score #t ln matches {SH0 + 20 + i * 2} run particle minecraft:large_smoke {p[0]:.1f} {p[1]:.1f} {p[2]:.1f} 0.2 0.2 0.2 0.01 3 force @a")
     shield.append(f"execute if score #t ln matches {SH0 + 20} run playsound minecraft:entity.firework_rocket.launch master @a {xyz(src)} 12 0.5")
+    shield.append(f"execute if score #t ln matches {SH0 + 20} run particle minecraft:large_smoke {xyz(src)} 1 1 1 0.05 30 force @a")
+for i, t in enumerate(SH0 + d for d in (60, 64, 69, 74)):
+    shield.append(f"execute if score #t ln matches {t} run kill @e[tag=c2_msl{i}]")
 for i, t in enumerate(SH0 + d for d in (60, 64, 69, 74)):
     off = ((i - 1.5) * 5, (i % 2) * 4 - 2, (i - 1.5) * 4)
     p = tuple(SHIELD_P[j] + off[j] for j in range(3))
     shield += [f"execute if score #t ln matches {t} run {c}" for c in boom(p, vol=14)]
     shield.append(f"execute if score #t ln matches {t} run " + disp(SHIELD_P, "light_blue_stained_glass", ["c2_shield"], (-16, -12, 0), (32, 26, 0.5),
                                                                        rot=(YAW0, 0), extra="Glowing:1b,glow_color_override:6737151,", vr=16))
-    shield.append(f"execute if score #t ln matches {t + 6} run kill @e[tag=c2_shield]")
+    shield.append(f"execute if score #t ln matches {t + 10} run kill @e[tag=c2_shield,limit=1,sort=arbitrary]")
 fn("shield", shield)
 
 # 充能：砲管轉向這次的目標船，鏡頭跟著移動；燈照在鏡頭上累計 3 秒 → 打偏
@@ -655,6 +831,7 @@ for ci in range(1, 4):
         "scoreboard players set #sn ln -20",
         f"execute unless entity @a[tag=c2_op] run {event('evt_nolight')}",
         "execute as @e[tag=c2_glow] run data merge entity @s {block_state:{Name:\"minecraft:sea_lantern\"}}",
+        f"function {NS}/gun_lens_on",          # 上一發被照瞎的鏡頭修好了
     ])
     fn(f"charge{ci}", [
         "scoreboard players add #pt ln 1",
@@ -687,7 +864,7 @@ for ci in range(1, 4):
         f"bossbar set ln:obj max {GAP}",
         *bossbar("目標：守住屋頂的探照燈，等它下一次充能", "blue"),
     ])
-    fn(f"miss{ci}", hit_line[:0] + miss_line + [
+    fn(f"miss{ci}", hit_line[:0] + miss_line + [*shot_beam(mz, miss), f"schedule function {NS}/beam_off 8t replace",
         f"particle minecraft:cloud {miss[0]} 66 {miss[2]} 1.5 6 1.5 0.05 160 force @a",
         f"particle minecraft:splash {miss[0]} 64 {miss[2]} 3 3 3 0 600 force @a",
         f"particle minecraft:explosion {miss[0]} 63 {miss[2]} 2 1 2 0 4 force @a",
@@ -698,7 +875,7 @@ for ci in range(1, 4):
         event("evt_blind1") if ci == 1 else f"execute if score #esc ln matches 1 run {event('evt_blind1')}",
         *([] if ci == 1 else [f"execute if score #esc ln matches 2.. run {event('evt_blind')}"]),
     ])
-    fn(f"hit{ci}", hit_line + [
+    fn(f"hit{ci}", hit_line + [*shot_beam(mz, ship_c), f"schedule function {NS}/beam_off 8t replace",
         *boom(ship_c, vol=14),
         f"particle minecraft:flash {xyz(ship_c)} 0 0 0 0 1 force @a",
         f"scoreboard players set #sk{ci} ln 1",
@@ -821,7 +998,7 @@ fn("to_s5", [
     "lnhud waypoint @a clear",
     "lnhud cutscene @a ln:ch02_barrage",
     "lnhud music @a ch05_after 40",
-    f"execute as @e[tag=c2_pivot] at @s run " + disp(("~", "~", "~"), "iron_block", ["c2_gun", "c2_shutter"], (-2.0, LENS_H - 1.8, 0.9), (4.0, 3.6, 0.6), rot=(SHIP_YAW[2], 0), br=6, vr=12),
+    f"execute as @e[tag=c2_pivot] at @s run " + disp(("~", "~", "~"), "iron_block", ["c2_gun", "c2_shutter"], (-3.3, LENS_H - 3.1, 1.3), (6.6, 6.2, 0.6), rot=(SHIP_YAW[2], 0), br=6, vr=12),
 ])
 s5 = [f"function {NS}/embers", f"function {NS}/lens_follow"]
 for i in range(3):
@@ -830,6 +1007,7 @@ for i in range(3):
     ship_c = (sx + 0.5, 64, sz + 0.5)
     mz = muzzle(SHIP_YAW[i])
     fire = [f"execute as @e[tag=c2_gun] at @s run tp @s ~ ~ ~ {SHIP_YAW[i]:.1f} 0", *line(mz, ship_c, 6, "minecraft:end_rod", "0.1 0.1 0.1 0 2"),
+            *shot_beam(mz, ship_c), f"schedule function {NS}/beam_off 8t replace",
             *boom(ship_c, vol=14), f"particle minecraft:flash {mz[0]:.1f} {mz[1]:.1f} {mz[2]:.1f} 0 0 0 0 1 force @a",
             "execute as @a at @s run playsound minecraft:entity.warden.sonic_boom master @s ~ ~ ~ 2 0.7", f"scoreboard players set #sk{i + 1} ln 1"]
     fn(f"barrage{i + 1}", fire)
@@ -837,7 +1015,9 @@ for i in range(3):
 sx, sz, _ = SHIPS[3]
 ship_c = (sx + 0.5, 64, sz + 0.5)
 mz = muzzle(SHIP_YAW[3])
+fn("beam_off", ["kill @e[tag=c2_shot]"])
 fn("barrage4", [f"execute as @e[tag=c2_gun] at @s run tp @s ~ ~ ~ {SHIP_YAW[3]:.1f} 0", *line(mz, ship_c, 6, "minecraft:end_rod", "0.1 0.1 0.1 0 2"),
+                *shot_beam(mz, ship_c), f"schedule function {NS}/beam_off 8t replace",
                 *boom(ship_c, vol=16), f"particle minecraft:flash {mz[0]:.1f} {mz[1]:.1f} {mz[2]:.1f} 0 0 0 0 1 force @a",
                 "execute as @a at @s run playsound minecraft:entity.warden.sonic_boom master @s ~ ~ ~ 2 0.5", "scoreboard players set #sk4 ln 1",
                 "lnhud tint @a 50FFFFFF 20 flash"])
@@ -1050,7 +1230,7 @@ fn("wipe6", [
 fn("tick", [
     "scoreboard players add #t ln 1",
     *[f"execute if score #stage ln matches {i} run function {NS}/s{i}" for i in (1, 2, 3, 4, 5, 6, 7, 10)],
-    *[f"execute if score #sk{k} ln matches 1.. run function {NS}/sink{k}" for k in range(1, 5)],
+    *[f"execute if score #sk{k} ln matches 1.. run function {NS}/sink{k}" for k in range(1, 6)],
     *[f"execute if score #ek{k} ln matches 1.. run function {NS}/flee{k}" for k in range(1, 4)],
 ])
 fn("s9", [f"function {NS}/embers"])

@@ -3,7 +3,7 @@ scoreboard players set #ph ln 3
 scoreboard players set #pt ln 0
 lnhud waypoint @a 21.5 116 1267.5
 execute as @e[tag=c2_glow] run data merge entity @s {block_state:{Name:"minecraft:light_blue_stained_glass"}}
-particle minecraft:flash 32.0 162.0 1425.8 0 0 0 0 1 force @a
+particle minecraft:flash 43.9 162.0 1424.0 0 0 0 0 1 force @a
 execute as @a at @s run playsound minecraft:entity.warden.sonic_boom master @s ~ ~ ~ 2 0.6
 lnhud tint @a 60C0E0FF 10 flash
 execute if score #blinded ln matches 1 run function ln:ch02/miss3

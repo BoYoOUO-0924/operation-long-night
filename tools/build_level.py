@@ -54,7 +54,8 @@ def surf(x, z):
 
 def norm(text):
     """全形標點在戰術字型裡間距會跑掉，換成半形。"""
-    return text.replace("：", ": ").replace("！", "! ").replace("，", ", ").replace("？", "? ")
+    return text.replace("：", ": ").replace("！", "! ").replace("，", ", ").replace("？", "? ")\
+        .replace("（", " (").replace("）", ") ").strip()   # 全形「（」在字型裡畫不出來
 
 
 # 名字顏色（字幕用比較柔和的寫實色）

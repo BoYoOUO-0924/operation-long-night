@@ -5,12 +5,13 @@
   Shot 2（8～15 秒） 轉回南邊：剛被炸過的砲台還在冒煙，腳下的低頻嗡鳴。
   Shot 3（15～24 秒）觀測站裡：狐狸拍話筒，沒聲音。鏡頭回到玩家眼睛。結束時 ln:ch02/begin。
   第一章結尾海神已經接上線、要座標；第二章開場線路被切斷，所以從斷訊開始。
-巨砲現身（約 15 秒）：屋頂往西南邊的雪山看，望遠鏡般拉近；動畫由 ln:ch02/s3 跑。結束時 ln:ch02/to_s4。
+巨砲現身（約 48 秒）：山崩、巨砲衝出地面、上鎖亮燈，第一發打沉先鋒艦，艦隊反擊打在護盾上；動畫由 ln:ch02/s3 跑。結束時 ln:ch02/to_s4。
 連射（約 18 秒）：屋頂往海面看，剩下的大船一艘艘被打沉；動畫由 ln:ch02/s5 跑。結束時 ln:ch02/to_s6。
 
 執行：python tools/make_ch02_cuts.py，再執行 python tools/build_level.py（編進資料包）
 """
 import json
+import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -108,33 +109,80 @@ f.at(4, "function ln:ch02/to_roof")
 f.at(13.8, "function ln:ch02/to_s2")
 f.dump("ch02_fixed", letterbox=0.11, fade_in=10, fade_out=0, protect=True, freeze=["ln_ally"])
 
-# ====================================================================== 巨砲現身＋反擊失敗（護盾）
+# ====================================================================== 巨砲現身＋第一發＋反擊失敗（護盾），約 48 秒
+# 動畫由 ln:ch02/s3 跑（時間表寫在 build_ch02.py 的 SH0 上面），這裡只管鏡頭、字幕和震動。字幕時間照語音長度排，不重疊。
+#   0～4.8     屋頂 → 山坡空拍：山在震、雪崩、裂縫冒藍光
+#   4.8～11    山腳仰角：砲衝出地面（5 秒）、頂到位（7.5 秒）、砲管往前伸出來、上鎖（9.5 秒）、燈條由後往前亮
+#   11～14.9   沿著砲管推到瞄準鏡頭（12 秒亮藍光）
+#   14.9～20.6 回到屋頂：隊友的背影在前景，巨砲在遠方（探照燈燈座留在畫面外）
+#   20.6～23.4 巨砲後上方，砲管指著海面：充能（20 秒）、開火（22.2 秒）
+#   23.4～27.2 海面：先鋒艦雷霆號連環爆炸、起火，後面的艦隊發射飛彈（26.6 秒）
+#   27.2～32   側面：飛彈打在護盾上（28.6 秒）
+#   32～40.2   屋頂望遠：瞄準鏡頭特寫（守夜人）
+#   40.2～45   瞄準鏡頭近拍（狐狸）
+#   45～47.7   白鴉和探照燈
 r = Cut()
+YAW0 = -math.degrees(math.atan2(172 - (GX + 0.5), 1377 - (GZ + 0.5)))
+FW = (-math.sin(math.radians(YAW0)), math.cos(math.radians(YAW0)))     # 砲口方向（水平）
+NS_ = (FW[1], -FW[0])                                                    # 砲管北側（觀測站那一側）
+if NS_[1] > 0:
+    NS_ = (-NS_[0], -NS_[1])
+
+
+def gun_pt(fwd, side, h):
+    """巨砲模型座標 → 世界座標（fwd 沿砲管、side 往北側、h 從地面算）"""
+    return [round(GX + 0.5 + FW[0] * fwd + NS_[0] * side, 1), GY + h, round(GZ + 0.5 + FW[1] * fwd + NS_[1] * side, 1)]
+
+
 EYE = [SEAT[0], SEAT[1] + 1.7, SEAT[2]]
 GUN = [GX + 0.5, GY + 8, GZ + 0.5]
-r.key(0, EYE, GUN, fov=60, handheld=0.3)
-r.key(3, EYE, GUN, fov=22)
-r.key(12, [EYE[0] + 0.3, EYE[1] + 0.2, EYE[2]], [GUN[0], GUN[1] + 6, GUN[2]], fov=18, handheld=0.5)
-r.key(16, [EYE[0] + 0.3, EYE[1] + 0.2, EYE[2]], [GUN[0], GUN[1] + 6, GUN[2]], fov=24)
-# 反擊：從屋頂側邊拉遠，巨砲和前方的護盾都在畫面裡，飛彈從海上飛來
-SHLD = [46, GY + 14, 1415]
-r.key(16, [OX + 6, OY + 25, OZ + 2], [(GX + SHLD[0]) / 2, GY + 10, (GZ + SHLD[2]) / 2], cut=True, fov=46, handheld=0.3)
-r.key(25, [OX + 8, OY + 27, OZ + 4], [(GX + SHLD[0]) / 2, GY + 10, (GZ + SHLD[2]) / 2], fov=40)
-r.key(25, EYE, [GUN[0], GUN[1] + 8, GUN[2]], cut=True, fov=20, handheld=0.4)
-r.key(33, EYE, [GUN[0], GUN[1] + 8, GUN[2]], fov=26)
-r.key(34.5, "player", fov="player")
-r.shake(1, 40, 0.8)
-r.shake(5, 120, 0.5)
-r.shake(20, 30, 0.6)
-r.say(9.5, "狐狸", "……那是電磁軌道砲。整座山就是它的砲座。", 3.5)
-r.say(12.2, "戰車", "我們炸了一整晚的雷達，結果正主在這裡？", 3)
-r.say(14.6, "海神", "（有線）看到了。全艦，目標座標已傳送，開火！", 2.6)
-r.say(21.4, "海神", "（有線）命中……不，等一下。", 2.2)
-r.say(23.4, "狐狸", "是護盾！飛彈根本打不進去！", 2.4)
-r.say(25.8, "守夜人", "（無線電）你們看起來很驚訝。換我了。", 2.8)
-r.say(28.6, "狐狸", "難怪他說不需要雷達……它是靠砲管上面那顆鏡頭在瞄準！", 3.2)
-r.say(31.8, "白鴉", "屋頂有探照燈。把它照瞎。", 2.6)
-r.at(34.3, "function ln:ch02/to_s4")
+LENS = gun_pt(1, 0, A["lens_h"])
+VANP = [141.5, 64, 1386.5]
+r.key(0, [EYE[0] + 0.5, EYE[1] + 1.2, EYE[2] - 0.5], GUN, fov=48, handheld=0.5)
+r.key(2.4, [EYE[0] + 0.5, EYE[1] + 1.2, EYE[2] - 0.5], GUN, fov=40)
+r.key(2.4, [8, 150, 1386], [GX + 0.5, GY - 2, GZ + 0.5], cut=True, fov=56, handheld=0.6)
+r.key(4.8, [4, 150, 1390], [GX + 0.5, GY - 2, GZ + 0.5], fov=52)
+r.key(4.8, [18, 126, 1417], [GX + 0.5, GY + 2, GZ + 0.5], cut=True, fov=70, handheld=0.8)
+r.key(8.5, [16, 128, 1414], [GX + 0.5, GY + 9, GZ + 0.5], fov=70)
+r.key(11, [13, 130, 1410], gun_pt(20, 0, 11), fov=66)
+r.key(11, gun_pt(40, 10, 18), LENS, cut=True, fov=48, handheld=0.3)
+r.key(14.9, gun_pt(12, 8, 18.5), LENS, fov=40)
+# 戰車和白鴉分站視線兩側，巨砲夾在兩人中間
+ROOFCAM = [24.3, 117.0, 1262.0]
+r.key(14.9, ROOFCAM, [GX + 0.5, 133, GZ + 0.5], cut=True, fov=42, handheld=0.3)
+r.key(20.6, [ROOFCAM[0], ROOFCAM[1] + 0.1, ROOFCAM[2] + 0.6], [GX + 0.5, 135, GZ + 0.5], fov=37)
+# 從砲管北側後上方看：砲管斜斜指向雷霆號（正後方的話船會被砲塔擋住）
+r.key(20.6, gun_pt(-12, 14, 32), VANP, cut=True, fov=58, handheld=0.4)
+r.key(23.4, gun_pt(-14, 15, 33), VANP, fov=54)
+r.key(23.4, [125, 70, 1395], [VANP[0], 66, VANP[2]], cut=True, fov=62, handheld=0.5)
+r.key(27.2, [122, 72, 1399], [VANP[0] + 8, 67, VANP[2] - 3], fov=66)
+r.key(27.2, gun_pt(30, 45, 10), gun_pt(64, 0, 13), cut=True, fov=70, handheld=0.4)
+r.key(32, gun_pt(27, 47, 12), gun_pt(62, 0, 13), fov=66)
+r.key(32, [EYE[0], EYE[1] + 1.0, EYE[2]], LENS, cut=True, fov=18, handheld=0.4)
+r.key(40.2, [EYE[0], EYE[1] + 1.0, EYE[2]], LENS, fov=13)
+r.key(40.2, gun_pt(10, -6, 15), LENS, cut=True, fov=50, handheld=0.3)
+r.key(45, gun_pt(7, -5, 16), LENS, fov=44)
+BAIYA = [22.5, 115, 1268.3]
+r.key(45, [23.0, 117.0, 1271.6], [23.0, 116.4, 1268.2], cut=True, fov=58, handheld=0.3)
+r.key(47.6, [23.2, 117.0, 1271.2], [23.0, 116.4, 1268.2], fov=54)
+r.key(47.8, "player", fov="player")
+# 隊友站到屋頂南側的矮牆後、面向巨砲（S4 開始時 to_roof 會放回原位）
+r.at(0, f"tp @e[tag=ln_baiya] {BAIYA[0]} {BAIYA[1]} {BAIYA[2]} 11 0", "tp @e[tag=ln_tank] 24.3 115 1268.2 11 0", "tp @e[tag=ln_fox] 20.5 115 1265.5 11 -5")
+r.shake(0.5, 90, 0.5)
+r.shake(5.0, 50, 1.1)
+r.shake(9.5, 12, 1.6)
+r.shake(22.2, 12, 1.3)
+r.shake(28.6, 16, 0.7)
+r.say(11.4, "狐狸", "……那是電磁軌道砲。整座山就是它的砲座。", 3.3)
+r.say(14.9, "戰車", "我們炸了一整晚的雷達，結果正主在這裡？", 3.8)
+r.say(18.8, "海神", "（有線）看到了。全艦，鎖定目標，準備——", 3.5)
+r.say(24.0, "海神", "（有線）雷霆號被擊沉了！全艦開火！", 2.6)
+r.say(29.6, "海神", "（有線）命中……不，等一下。", 2.0)
+r.say(31.8, "狐狸", "是護盾！飛彈根本打不進去！", 3.1)
+r.say(35.1, "守夜人", "（無線電）這只是打招呼。接下來，一艘一艘來。", 5.0)
+r.say(40.4, "狐狸", "難怪他說不需要雷達……它是靠砲管上面那顆鏡頭在瞄準！", 4.5)
+r.say(45.2, "白鴉", "屋頂有探照燈。把它照瞎。", 2.2)
+r.at(47.6, "function ln:ch02/to_s4")
 r.dump("ch02_reveal", letterbox=0.11, fade_in=10, fade_out=0, protect=True, freeze=["ln_ally"])
 
 # ====================================================================== 連射（過載盲射：鐵蓋擋住燈，打不準，但船太近了）

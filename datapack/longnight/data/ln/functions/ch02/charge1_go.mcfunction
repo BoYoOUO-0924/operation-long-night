@@ -15,3 +15,4 @@ lnhud waypoint @a -11.5 167 1432.5
 scoreboard players set #sn ln -20
 execute unless entity @a[tag=c2_op] run function ln:ch02/evdlg/evt_nolight
 execute as @e[tag=c2_glow] run data merge entity @s {block_state:{Name:"minecraft:sea_lantern"}}
+function ln:ch02/gun_lens_on

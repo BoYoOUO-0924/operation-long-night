@@ -6,4 +6,4 @@ execute if score #t ln matches 410 run tellraw @a {"text": "", "font": "lnai:ui"
 execute if score #t ln matches 410 run lnhud objective @a 沿著山坡往上走, 從氣象站東側的車庫進入。
 execute if score #t ln matches 410 run execute as @a at @s run playsound lnai:sfx.objective master @s ~ ~ ~ 0.8 1
 execute if score #t ln matches 410 run lnhud waypoint @a 133 136 961
-execute if score #t ln matches 1510 run tellraw @a {"text": "", "font": "lnai:ui", "extra": [{"text": "（提示）", "color": "dark_aqua"}, {"text": "氣象站在山坡上方（西邊）, 車庫門口有閃爍的琥珀色燈。", "color": "gray", "italic": true}]}
+execute if score #t ln matches 1510 run tellraw @a {"text": "", "font": "lnai:ui", "extra": [{"text": "（提示）", "color": "dark_aqua"}, {"text": "氣象站在山坡上方 (西邊) , 車庫門口有閃爍的琥珀色燈。", "color": "gray", "italic": true}]}

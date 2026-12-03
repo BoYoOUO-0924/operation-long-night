@@ -45,7 +45,9 @@ public final class Hud {
 
     // ---------- 字型與繪圖小工具 ----------
     static String norm(String s) {
-        return s.replace("：", ": ").replace("！", "! ").replace("，", ", ").replace("？", "? ");
+        // 全形左括號「（」在遊戲字型裡畫不出來（右括號可以），兩個都換成半形，成對才好看
+        return s.replace("：", ": ").replace("！", "! ").replace("，", ", ").replace("？", "? ")
+                .replace("（", " (").replace("）", ") ").trim();
     }
 
     static MutableComponent t(String s) { return Component.literal(norm(s)).withStyle(st -> st.withFont(LnAi.FONT)); }

@@ -8,7 +8,7 @@ execute if score #t ln matches 480 run lnhud say @a 7FC8D8 120 "白鴉" 東邊�
 execute if score #t ln matches 560 run lnhud say @a E0B050 130 "戰車" 那就在他們到之前, 先把叛徒解決掉。
 execute if score #t ln matches 650 run lnhud say @a B4B4B4 225 "情報官" 你殺了我, 就永遠進不了總控室! 光有密鑰沒用, 還需要我的視網膜和聲紋!
 execute if score #t ln matches 790 run lnhud say @a 8CC08C 155 "狐狸" ……他說的是真的。系統紀錄裡寫著雙重生物認證。
-execute if score #t ln matches 890 run lnhud say @a D05050 205 "守夜人" （無線電）獵犬小隊, 晚安。從溺水之城一路走到這裡, 辛苦你們了。
-execute if score #t ln matches 1040 run lnhud say @a D05050 120 "守夜人" （無線電）好好享受最後的溫暖吧。
+execute if score #t ln matches 890 run lnhud say @a D05050 210 "守夜人" (無線電) 獵犬小隊, 晚安。從溺水之城一路走到這裡, 辛苦你們了。
+execute if score #t ln matches 1040 run lnhud say @a D05050 125 "守夜人" (無線電) 好好享受最後的溫暖吧。
 execute if score #t ln matches 1120 run lnhud say @a E0B050 140 "戰車" ……這筆帳我記住了。所有人, 準備防守!
 execute if score #t ln matches 1220 run lnhud say @a 7FC8D8 155 "白鴉" 我在塔上掩護。他們有熱成像, 別在窗邊待太久。
